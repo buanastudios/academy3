@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Back-Office Cockpit | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Admin Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-purple-900/60 border border-purple-500/40 flex items-center justify-center text-purple-300 font-bold">
+          🏛️
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-purple-400 uppercase tracking-wider">Executive Administration</div>
+        </div>
+      </a>
+      
+      <nav class="hidden lg:flex items-center gap-1 bg-brand-surface p-1 rounded-xl text-xs font-bold">
+        <a href="admin-dashboard.html" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white">Metrics</a>
+        <a href="admin-students.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Students (SIS)</a>
+        <a href="admin-curriculum.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Curriculum</a>
+        <a href="admin-dojo.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Dojo Operations</a>
+        <a href="admin-marketing.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Growth & CMS</a>
+        <a href="admin-finance.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Finance & Taxes</a>
+        <a href="admin-settings.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Settings</a>
+      </nav>
+    </div>
+
+    <!-- Admin Profile -->
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <div class="text-xs font-extrabold text-white">Dr. Raden H. Buana</div>
+        <div class="text-[10px] text-purple-400 font-mono">Chancellor & SuperAdmin</div>
+      </div>
+      <a href="login.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface hover:bg-slate-800 border border-white/10 text-slate-300">
+        Exit Back-Office
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Subnav Bar -->
+  <div class="lg:hidden bg-brand-surface border-b border-white/10 px-4 py-2.5 flex items-center justify-between text-xs font-bold overflow-x-auto gap-2">
+    <a href="admin-dashboard.html" class="text-purple-400 whitespace-nowrap">Metrics</a>
+    <a href="admin-students.html" class="text-slate-300 whitespace-nowrap">Students</a>
+    <a href="admin-curriculum.html" class="text-slate-300 whitespace-nowrap">Curriculum</a>
+    <a href="admin-dojo.html" class="text-slate-300 whitespace-nowrap">Dojo</a>
+    <a href="admin-marketing.html" class="text-slate-300 whitespace-nowrap">Marketing</a>
+    <a href="admin-finance.html" class="text-slate-300 whitespace-nowrap">Finance</a>
+    <a href="admin-settings.html" class="text-slate-300 whitespace-nowrap">Settings</a>
+  </div>
+
+  <!-- Main Cockpit Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Top Executive KPIs -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <div class="card-glass rounded-2xl p-6 border border-purple-500/30 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>Monthly Recurring Revenue (MRR)</span>
+          <span class="text-emerald-400">+18.4%</span>
+        </div>
+        <div class="text-3xl font-black text-white font-mono" id="mrr-val">Rp 148.500.000</div>
+        <div class="text-[11px] text-slate-400">PT Buana Studios Consolidated</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-emerald-500/30 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>Active Enrolled Students</span>
+          <span class="text-emerald-400">Capacity 82%</span>
+        </div>
+        <div class="text-3xl font-black text-emerald-400 font-mono">412 Students</div>
+        <div class="text-[11px] text-slate-400">Global Online + Offline Bandung</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-amber-500/30 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>Bandung Dojo Members</span>
+          <span class="text-amber-400">Full Mats</span>
+        </div>
+        <div class="text-3xl font-black text-amber-300 font-mono">98 Members</div>
+        <div class="text-[11px] text-slate-400">Saturday & Sunday Cohorts</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-blue-500/30 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>Cohort Retention Rate</span>
+          <span class="text-blue-400">Target >90%</span>
+        </div>
+        <div class="text-3xl font-black text-blue-300 font-mono">96.4%</div>
+        <div class="text-[11px] text-slate-400">Zero Course Abandonment SLA</div>
+      </div>
+
+    </div>
+
+    <!-- Operational Controls Grid -->
+    <div class="grid lg:grid-cols-12 gap-8">
+      
+      <!-- Left: Recent Enrollment Stream -->
+      <div class="lg:col-span-8 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <h3 class="text-lg font-extrabold text-white">Live Admissions & Transactions</h3>
+          <a href="admin-students.html" class="text-xs font-bold text-purple-400 hover:underline">Manage All Students →</a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400">
+                <th class="pb-3">Transaction ID</th>
+                <th class="pb-3">Student Name</th>
+                <th class="pb-3">Plan</th>
+                <th class="pb-3">Amount</th>
+                <th class="pb-3">Method</th>
+                <th class="pb-3 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 font-mono">
+              <tr>
+                <td class="py-3 text-slate-400">TXN-88019</td>
+                <td class="py-3 font-bold text-white font-sans">Zayd Al-Harithi</td>
+                <td class="py-3 text-emerald-400 font-sans">Fellowship Pass</td>
+                <td class="py-3 font-bold text-white">Rp 550.000</td>
+                <td class="py-3 text-slate-300 font-sans">BCA Virtual Account</td>
+                <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Settled</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 text-slate-400">TXN-88020</td>
+                <td class="py-3 font-bold text-white font-sans">Aisyah Humaira</td>
+                <td class="py-3 text-purple-400 font-sans">TOAFL Arabic</td>
+                <td class="py-3 font-bold text-white">Rp 350.000</td>
+                <td class="py-3 text-slate-300 font-sans">QRIS Instant</td>
+                <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Settled</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 text-slate-400">TXN-88021</td>
+                <td class="py-3 font-bold text-white font-sans">Irfan Suryanegara</td>
+                <td class="py-3 text-amber-400 font-sans">Bandung Dojo Pass</td>
+                <td class="py-3 font-bold text-white">Rp 250.000</td>
+                <td class="py-3 text-slate-300 font-sans">Mandiri VA</td>
+                <td class="py-3 text-right"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Settled</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Fast Operational Actions -->
+      <div class="lg:col-span-4 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+        <h3 class="text-lg font-extrabold text-white border-b border-white/10 pb-4">Executive Quick Tools</h3>
+
+        <div class="space-y-3">
+          <a href="admin-marketing.html" class="block p-3.5 rounded-xl bg-brand-surface border border-white/5 hover:border-purple-500/40 transition-colors">
+            <div class="text-xs font-bold text-white">📢 Broadcast Announcement</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Edit top urgency bar banner</div>
+          </a>
+
+          <a href="admin-curriculum.html" class="block p-3.5 rounded-xl bg-brand-surface border border-white/5 hover:border-purple-500/40 transition-colors">
+            <div class="text-xs font-bold text-white">📚 Course & Question Bank Engine</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Add TOAFL/TOEFL questions</div>
+          </a>
+
+          <a href="admin-dojo.html" class="block p-3.5 rounded-xl bg-brand-surface border border-white/5 hover:border-purple-500/40 transition-colors">
+            <div class="text-xs font-bold text-white">🥋 Bandung Mat Capacity Manager</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Adjust Saturday/Sunday tatami caps</div>
+          </a>
+
+          <a href="admin-finance.html" class="block p-3.5 rounded-xl bg-brand-surface border border-white/5 hover:border-purple-500/40 transition-colors">
+            <div class="text-xs font-bold text-white">💰 Tax Invoices & Payouts</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">PT Buana Studios corporate export</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+</body>
+</html>

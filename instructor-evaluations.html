@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Evaluations & Oral Grading | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="instructor-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Faculty Studio</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">
+        Oral Recitation & Academic Essay Grading Queue
+      </span>
+    </div>
+
+    <span class="text-xs text-amber-400 font-bold font-mono">3 Submissions Pending</span>
+  </header>
+
+  <!-- Grading Queue Workspace -->
+  <main class="max-w-5xl mx-auto px-4 py-8 w-full space-y-6">
+    
+    <!-- Submission Item 1 -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[10px] font-bold text-purple-400 uppercase">Arabic Oral Recitation & I'rab</span>
+          <h3 class="text-base font-extrabold text-white">Surah Maryam Grammatical Parsing</h3>
+          <div class="text-xs text-slate-400">Student: <strong class="text-white">Zayd Al-Harithi</strong> (BUANA-2026-8819) • Submitted 2h ago</div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Pending Review</span>
+      </div>
+
+      <!-- Audio Player Simulation -->
+      <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="alert('Playing 2:14 student oral recitation audio submission...')" class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">
+            ▶
+          </button>
+          <div>
+            <div class="text-xs font-bold text-white">zayd_alharithi_ajrumiyyah_ch4.mp3</div>
+            <div class="text-[11px] text-slate-400">Duration: 02:14 • Crystal Clear Audio</div>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-slate-400">44.1 kHz FLAC</span>
+      </div>
+
+      <!-- Rubric Grading Form -->
+      <div class="grid sm:grid-cols-3 gap-4 text-xs pt-2">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Makharij & Phonetics (0-100)</label>
+          <input type="number" value="95" class="w-full bg-brand-surface border border-white/10 rounded-xl p-2.5 text-white font-mono">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">I'rab Grammatical Accuracy (0-100)</label>
+          <input type="number" value="92" class="w-full bg-brand-surface border border-white/10 rounded-xl p-2.5 text-white font-mono">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Pacing & Hesitation (0-100)</label>
+          <input type="number" value="88" class="w-full bg-brand-surface border border-white/10 rounded-xl p-2.5 text-white font-mono">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-slate-300 font-bold text-xs mb-1">Instructor Private Feedback & Action Items</label>
+        <textarea rows="2" class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-400" placeholder="e.g. Excellent articulation of the Kasrah on the diptote. Watch out for the long vowel elongation on verse 4."></textarea>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="approveGrading(this)" class="px-6 py-2.5 rounded-xl font-extrabold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg transition-all">
+          Approve & Dispatch Grade to Student Profile ✓
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • Faculty Studio • PT Buana Studios
+  </footer>
+
+  <script>
+    function approveGrading(btn) {
+      btn.innerText = '✓ Grade Dispatched';
+      btn.classList.remove('bg-emerald-600');
+      btn.classList.add('bg-slate-700', 'text-slate-400');
+      alert('Grade and feedback successfully registered to Zayd Al-Harithi\'s academic transcript!');
+    }
+  </script>
+</body>
+</html>

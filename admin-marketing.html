@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing CMS & Growth Engine | BUANA ACADEMY ADMIN</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📢</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="admin-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Executive Cockpit</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">Marketing CMS & Growth Engine</span>
+    </div>
+
+    <button onclick="saveCmsChanges()" class="px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-colors">
+      Publish Live CMS Changes 🚀
+    </button>
+  </header>
+
+  <!-- Marketing CMS Workspace -->
+  <main class="max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
+    
+    <!-- Announcement Bar Banner Editor -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Global Top Urgency Banner</h3>
+          <p class="text-xs text-slate-400">Controls the marquee notice displayed at the top of all guest pages.</p>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-bold text-emerald-400 cursor-pointer">
+          <input type="checkbox" id="banner-active" checked class="accent-emerald-500">
+          <span>Banner Active</span>
+        </label>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <label class="block text-slate-300 font-bold">Banner Copy Text</label>
+        <input type="text" id="banner-text" value="Admissions Open for the 2026 Academic Year • Live Online Cohorts & Bandung Dojo • Priority Application Window Closes Soon" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-400">
+      </div>
+    </div>
+
+    <!-- Active Promo Codes & Discounts -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Discount & Scholarship Vouchers</h3>
+          <p class="text-xs text-slate-400">Manage campaign codes for direct-response marketing funnels.</p>
+        </div>
+        <button onclick="alert('New discount code generated!')" class="text-xs font-bold text-purple-400 hover:underline">+ Add Voucher Code</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        
+        <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-white text-sm">BUANA2026</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">15% Off</span>
+          </div>
+          <p class="text-slate-400">Early bird admission discount applied across all online & hybrid tracks.</p>
+          <div class="text-[10px] text-slate-500 font-mono">Usage: 38 / 100 Redemptions</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-white text-sm">HUFFADH100</span>
+            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold text-[10px]">100% Scholarship</span>
+          </div>
+          <p class="text-slate-400">Full tuition waiver for certified 30-Juz Mutqin Quran memorizers.</p>
+          <div class="text-[10px] text-slate-500 font-mono">Usage: 12 / 20 Seats</div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function saveCmsChanges() {
+      const bannerText = document.getElementById('banner-text').value;
+      const bannerActive = document.getElementById('banner-active').checked;
+      window.BuanaState.state.settings.announcementText = bannerText;
+      window.BuanaState.state.settings.announcementActive = bannerActive;
+      window.BuanaState.saveState();
+      alert('CMS changes published successfully across all public and student landing pages!');
+    }
+  </script>
+</body>
+</html>

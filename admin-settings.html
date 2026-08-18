@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Settings & RBAC Configuration | BUANA ACADEMY ADMIN</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="admin-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Executive Cockpit</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">System Configuration & Security</span>
+    </div>
+
+    <button onclick="savePlatformSettings()" class="px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-colors">
+      Save System Settings ⚙️
+    </button>
+  </header>
+
+  <!-- Settings Grid -->
+  <main class="max-w-5xl mx-auto px-4 py-8 w-full space-y-8">
+    
+    <!-- Multi-Language & Localization -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Localization & Trilingual Support</h3>
+        <p class="text-xs text-slate-400">Configure enabled regional dialect options (English, Bahasa Indonesia, Basa Sunda).</p>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-brand-surface border border-white/5 cursor-pointer">
+          <input type="checkbox" checked class="accent-purple-500">
+          <span class="font-bold text-white">English (EN) — Primary Academic International Standard</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-brand-surface border border-white/5 cursor-pointer">
+          <input type="checkbox" checked class="accent-purple-500">
+          <span class="font-bold text-white">Bahasa Indonesia (ID) — National Regional Curriculum</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-brand-surface border border-white/5 cursor-pointer">
+          <input type="checkbox" checked class="accent-purple-500">
+          <span class="font-bold text-white">Basa Sunda (SU) — Regional West Java & Priangan Heritage</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Notification & WhatsApp Webhook Engine -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Automated WhatsApp & Email Gateway</h3>
+        <p class="text-xs text-slate-400">Trigger instant reminders for live Zoom classes and weekend Bandung dojo sparring.</p>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">WhatsApp Cloud API Webhook URL</label>
+          <input type="text" value="https://api.buana.studio/v1/webhooks/whatsapp" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-purple-400">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Live Halaqah Reminder Lead Time</label>
+          <select class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-400">
+            <option>30 Minutes Before Live Zoom Room Opens</option>
+            <option>1 Hour Before Live Zoom Room Opens</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role-Based Access Control (RBAC) -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Role-Based Access Control (RBAC)</h3>
+        <p class="text-xs text-slate-400">Administrative and instructor permissions table.</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 text-xs text-slate-300 space-y-2">
+        <div class="flex justify-between">
+          <span class="font-bold text-white">Student Role:</span>
+          <span>View LMS, Submit Quizzes, Language Lab, Book Dojo Mats</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-bold text-white">Instructor Role:</span>
+          <span>Access Faculty Studio, Grade Recitations, Scan Dojo QR Passes</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-bold text-white">SuperAdmin Role:</span>
+          <span>Full SIS Directory, Pricing, Marketing CMS, Tax Ledger, System Config</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function savePlatformSettings() {
+      alert('Platform configurations and security policies saved successfully to PT Buana Studios master cluster!');
+    }
+  </script>
+</body>
+</html>

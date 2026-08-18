@@ -1,662 +1,585 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academy | by BUANA STUDIOS</title>
-  <meta name="description" content="Buana Academy offers a comprehensive educational experience in Islamic studies, free and accessible online to everyone worldwide, based on the Quran and Sunnah. Powered by Buana Studios.">
+  <title>BUANA ACADEMY | Classical Wisdom. Modern Engineering. Physical Discipline.</title>
+  <meta name="description" content="BUANA ACADEMY by BUANA STUDIOS — A premier hybrid academy uniting TOAFL classical Arabic fluency, TOEFL academic English, authentic Sharia, software engineering, and disciplined martial arts (BJJ & Aikido).">
   
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
-  
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="./css/main.css">
-</head>
-<body>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
 
-  <!-- Top Announcement & Quick Login Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-announcement">
-        <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" class="badge-tag" style="text-decoration:none;">Buana Studios</a>
-        <span>Admissions now open for the 2026 Academic Year • 100% Free Online</span>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              'teal-light': '#10b981',
+              'teal-glow': 'rgba(13, 126, 99, 0.25)',
+              gold: '#c2882b',
+              'gold-light': '#fbbf24',
+              'gold-glow': 'rgba(194, 136, 43, 0.25)',
+              cream: '#faf7f2',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+            arabic: ['"Tajawal"', '"Amiri"', 'serif'],
+            quran: ['"Amiri"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-glow {
+      background: radial-gradient(circle at 50% 20%, rgba(13, 126, 99, 0.2) 0%, rgba(11, 19, 41, 0) 70%);
+    }
+    .card-glass {
+      background: rgba(19, 34, 71, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-glass-hover:hover {
+      background: rgba(23, 42, 87, 0.9);
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-3px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gold-border-glow {
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      box-shadow: 0 0 25px rgba(194, 136, 43, 0.15);
+    }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #c2882b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-teal {
+      background: linear-gradient(135deg, #a7f3d0 0%, #34d399 50%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- 1. Top Urgency Announcement Bar -->
+  <div class="bg-gradient-to-r from-brand-navy via-brand-dark to-brand-navy border-b border-white/10 text-xs py-2 px-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-teal/30 text-emerald-300 border border-brand-teal/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          2026 Academic Year
+        </span>
+        <span class="text-slate-300 font-medium">
+          Priority Application Window Open • Global Online Cohorts & Offline Bandung Dojo
+        </span>
       </div>
-      <div class="top-actions">
-        <a href="login.html?portal=male" class="login-link-item">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
-          Male Login
+      <div class="flex items-center gap-3 text-slate-400 text-xs">
+        <a href="login.html?role=student" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Student Portal
         </a>
-        <span style="opacity: 0.3;">|</span>
-        <a href="login.html?portal=female" class="login-link-item">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
-          Female Login
+        <span class="text-white/20">|</span>
+        <a href="login.html?role=instructor" class="hover:text-amber-300 transition-colors flex items-center gap-1 font-medium">
+          Faculty Studio
         </a>
-        <span style="opacity: 0.3;">|</span>
-        <a href="lms.html" class="login-link-item" style="color: #34d399; font-weight: 700;">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-          Direct LMS Demo
+        <span class="text-white/20">|</span>
+        <a href="login.html?role=admin" class="hover:text-purple-300 transition-colors flex items-center gap-1 font-medium">
+          Executive Admin
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Main Navigation Header -->
-  <header class="site-header">
-    <div class="container nav-container">
-      <!-- Brand Logo -->
-      <div class="brand-logo">
-        <a href="index.html" class="brand-symbol">
-          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <!-- 2. Master Navigation Bar -->
+  <header class="bg-brand-navy/95 backdrop-blur-md border-b border-white/10 sticky top-9 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-teal to-brand-navy border border-emerald-500/30 flex items-center justify-center text-white shadow-lg shadow-emerald-950/50 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
           </svg>
-        </a>
-        <div class="brand-text">
-          <a href="index.html" class="brand-title"><span>ACADEMY</span></a>
-          <div class="brand-subtitle">
-            by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; text-underline-offset: 2px;">BUANA STUDIOS</a>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-lg text-white font-sans">BUANA</span>
+            <span class="font-extrabold tracking-tight text-lg text-emerald-400 font-sans">ACADEMY</span>
+          </div>
+          <span class="text-[10px] font-bold text-amber-400 tracking-wider uppercase">
+            by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-400/50 hover:text-amber-300">BUANA STUDIOS</a>
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="index.html" class="text-white hover:text-emerald-400 transition-colors" data-i18n="nav_home">Home</a>
+        
+        <!-- Programs Dropdown Menu -->
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-emerald-400 transition-colors py-2">
+            <span data-i18n="nav_programs">Programs</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 top-full hidden group-hover:block w-72 p-2 bg-brand-surface border border-white/10 rounded-xl shadow-2xl space-y-1">
+            <a href="programs-languages.html" class="block p-2.5 rounded-lg hover:bg-slate-800 transition-colors">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span class="text-purple-400">📜</span> Dual Lingua (TOAFL & TOEFL)
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Classical Arabic & Academic English</p>
+            </a>
+            <a href="programs-combat.html" class="block p-2.5 rounded-lg hover:bg-slate-800 transition-colors">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span class="text-amber-400">🥋</span> Buana Combat Arts Dojo
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">BJJ Ground Defense & Aikido Ukemi</p>
+            </a>
+            <a href="programs-tech.html" class="block p-2.5 rounded-lg hover:bg-slate-800 transition-colors">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span class="text-blue-400">💻</span> Full-Stack & Cloud Bootcamp
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Linux, Laravel, TypeScript & Cloud</p>
+            </a>
           </div>
         </div>
+
+        <a href="#continuum" class="hover:text-emerald-400 transition-colors" data-i18n="nav_continuum">Continuum</a>
+        <a href="pricing.html" class="hover:text-emerald-400 transition-colors" data-i18n="nav_tuition">Tuition</a>
+        <a href="about.html" class="hover:text-emerald-400 transition-colors" data-i18n="nav_about">About</a>
+        <a href="contact.html" class="hover:text-emerald-400 transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Action Items & Language Selector -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Multi-Language Switcher (EN / ID / SU) -->
+        <div class="flex items-center bg-brand-surface border border-white/10 rounded-lg p-1 text-xs font-bold text-slate-400">
+          <button type="button" class="px-2 py-0.5 rounded transition-all" data-lang-btn="EN" onclick="buanaI18n.setLanguage('EN')">EN</button>
+          <button type="button" class="px-2 py-0.5 rounded transition-all" data-lang-btn="ID" onclick="buanaI18n.setLanguage('ID')">ID</button>
+          <button type="button" class="px-2 py-0.5 rounded transition-all" data-lang-btn="SU" onclick="buanaI18n.setLanguage('SU')">SU</button>
+        </div>
+
+        <!-- Student Portal Link -->
+        <a href="portal-dashboard.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-slate-300 bg-brand-surface hover:bg-slate-800 border border-white/10 transition-colors">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span data-i18n="nav_portal">Portal</span>
+        </a>
+
+        <!-- Primary CTA -->
+        <a href="register.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-brand-teal to-emerald-600 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-950/60 border border-emerald-400/30 transition-all hover:scale-105 active:scale-95">
+          <span data-i18n="nav_apply">Apply Now</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-toggle" class="lg:hidden p-2 rounded-lg bg-brand-surface border border-white/10 text-slate-300">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+
       </div>
 
-      <!-- Desktop Navigation Links -->
-      <ul class="nav-menu">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#subjects" class="nav-link">The 7 Subjects</a></li>
-        <li><a href="#roadmap" class="nav-link">Learning Path</a></li>
-        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
-      </ul>
+    </div>
 
-      <!-- Action Buttons -->
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-outline btn-sm">Participant Login</a>
-        <a href="lms.html" class="btn btn-primary btn-sm">Enter LMS Portal</a>
-        <button class="mobile-toggle" aria-label="Toggle navigation menu">
-          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
-          </svg>
-        </button>
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-white/10 bg-brand-navy px-6 py-5 space-y-3 text-sm font-semibold">
+      <a href="index.html" class="block text-emerald-400">Home</a>
+      <a href="programs-languages.html" class="block text-slate-300">Programs: Languages (TOAFL / TOEFL)</a>
+      <a href="programs-combat.html" class="block text-slate-300">Programs: Bandung Combat Arts (BJJ)</a>
+      <a href="programs-tech.html" class="block text-slate-300">Programs: Full-Stack & Cloud</a>
+      <a href="pricing.html" class="block text-slate-300">Tuition & Plans</a>
+      <a href="about.html" class="block text-slate-300">About Buana</a>
+      <a href="contact.html" class="block text-slate-300">Contact & Dojo Map</a>
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+        <a href="login.html" class="text-xs text-amber-300 font-bold">Login to Portal →</a>
+        <a href="portal-dashboard.html" class="text-xs text-emerald-400 font-bold">Student Dashboard →</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero-section pattern-bg">
-    <div class="container">
-      <div class="hero-grid">
-        <!-- Hero Text -->
-        <div class="hero-text-col">
-          <div class="hero-badge">
-            <svg fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-            An Initiative by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color: #6ee7b7; text-decoration: underline; margin-left: 4px; font-weight: 700;">BUANA STUDIOS</a>
+  <!-- 3. Hero Section (Direct-Response Conversion Focused) -->
+  <section class="relative pt-12 pb-24 overflow-hidden hero-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Direct-Response Pitch -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-emerald-500/30 text-emerald-400 text-xs font-extrabold tracking-wide uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span data-i18n="hero_badge">INTEGRATED INTELLECT, REVELATION & PHYSICAL DISCIPLINE</span>
           </div>
-          <h1 class="hero-title-main">
-            Buana Academy Program<br>
-            <span>Learn the Basics of Islam</span>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Rooted in Sacred Tradition.<br>
+            <span class="text-gradient-teal">Engineered for the Global Frontier.</span>
           </h1>
-          <p class="hero-description">
-            Embark on a 2-year learning journey with Buana Academy's free online program, engineered by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; font-weight:700; text-decoration:underline;">Buana Studios</a>. Master the core principles, jurisprudence, hadith, and teachings of Islam taught by reputable scholars, from anywhere in the world.
-          </p>
-          <div class="hero-cta-group">
-            <a href="login.html" class="btn btn-primary btn-lg">
-              Register for Free
-              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </a>
-            <a href="lms.html" class="btn btn-navy btn-lg" style="border: 1px solid rgba(255,255,255,0.2);">
-              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              Explore LMS Classroom
-            </a>
-          </div>
-          <div class="hero-trust-badges">
-            <div class="trust-item">
-              <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>100% Free Tuition</span>
-            </div>
-            <div class="trust-item">
-              <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>Quran & Sunnah Grounded</span>
-            </div>
-            <div class="trust-item">
-              <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>Verified Certificate</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Hero Glass Card Showcase -->
-        <div class="hero-visual">
-          <div class="hero-glass-card">
-            <div class="glass-header">
-              <div class="portal-preview-title">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                </svg>
-                Buana LMS Interactive Classroom
-              </div>
-              <div class="live-indicator">
-                <div class="pulse-dot"></div>
-                Online Cohort
-              </div>
-            </div>
-
-            <div class="portal-subject-mini-list">
-              <a href="lms.html?subject=aqeedah" class="mini-subject-card">
-                <div class="mini-subject-info">
-                  <div class="mini-badge-icon" style="background: #1e538c;">AQ</div>
-                  <div>
-                    <div class="mini-subject-name">Aqeedah (Islamic Creed)</div>
-                    <div class="mini-subject-tag">Tawheed & The Pillars of Iman</div>
-                  </div>
-                </div>
-                <svg width="18" height="18" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </a>
-
-              <a href="lms.html?subject=fiqh" class="mini-subject-card">
-                <div class="mini-subject-info">
-                  <div class="mini-badge-icon" style="background: #0d7e63;">FQ</div>
-                  <div>
-                    <div class="mini-subject-name">Fiqh (Jurisprudence)</div>
-                    <div class="mini-subject-tag">Purification, Salah & Zakat</div>
-                  </div>
-                </div>
-                <svg width="18" height="18" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </a>
-
-              <a href="lms.html?subject=seerah" class="mini-subject-card">
-                <div class="mini-subject-info">
-                  <div class="mini-badge-icon" style="background: #a85d1e;">SR</div>
-                  <div>
-                    <div class="mini-subject-name">Seerah (Prophetic Biography)</div>
-                    <div class="mini-subject-tag">Life & Virtues of the Prophet ﷺ</div>
-                  </div>
-                </div>
-                <svg width="18" height="18" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </a>
-
-              <a href="lms.html?subject=tafsir" class="mini-subject-card">
-                <div class="mini-subject-info">
-                  <div class="mini-badge-icon" style="background: #2563eb;">TF</div>
-                  <div>
-                    <div class="mini-subject-name">Tafsir (Quranic Exegesis)</div>
-                    <div class="mini-subject-tag">Al-Fatihah, Ayat Al-Kursi, Juz Amma</div>
-                  </div>
-                </div>
-                <svg width="18" height="18" fill="none" stroke="#94a3b8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </a>
-            </div>
+          <!-- Arabic Hadith Banner -->
+          <div class="font-quran text-lg sm:text-xl text-amber-300/90 font-bold tracking-wide">
+            « الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ »
           </div>
 
-          <!-- Floating Badge -->
-          <div class="hero-floating-stat">
-            <div class="stat-icon">
-              <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="stat-number">120,000+</div>
-              <div class="stat-label">Students Globally Enrolled</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Program Key Metrics Bar -->
-  <div class="metrics-bar-section">
-    <div class="container">
-      <div class="metrics-grid">
-        <div class="metric-item">
-          <div class="metric-icon-wrap">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5>4 Semesters</h5>
-            <span>2 Years Duration</span>
-          </div>
-        </div>
-
-        <div class="metric-item">
-          <div class="metric-icon-wrap">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5>12 Weeks</h5>
-            <span>Per Semester</span>
-          </div>
-        </div>
-
-        <div class="metric-item">
-          <div class="metric-icon-wrap">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5>100% Free</h5>
-            <span>Online Anywhere</span>
-          </div>
-        </div>
-
-        <div class="metric-item">
-          <div class="metric-icon-wrap">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5>15 Hours</h5>
-            <span>Per Week Study</span>
-          </div>
-        </div>
-
-        <div class="metric-item">
-          <div class="metric-icon-wrap">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5>August 23</h5>
-            <span>Next Semester Start</span>
-          </div>
-        </div>
-
-        <div class="metric-item">
-          <div class="metric-icon-wrap" style="background: rgba(194, 136, 43, 0.15); color: var(--accent-gold);">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <div class="metric-info">
-            <h5 id="countdown-days" class="countdown-value">Calculating...</h5>
-            <span>Registration Opens In</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- About Buana Academy Section -->
-  <section id="about" class="section-padding">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text-content">
-          <span class="section-tag">About Buana Academy</span>
-          <h3 class="section-title">Authentic Islamic Knowledge by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:var(--brand-teal); text-decoration:underline;">BUANA STUDIOS</a></h3>
-          <p>
-            Buana Academy is a premier global educational initiative by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:var(--brand-teal); font-weight:700;">Buana Studios</a>, providing structured, high-quality Islamic education to seekers of knowledge worldwide. Founded to bridge the gap between traditional scholarship and modern digital learning, our curriculum is vetted by senior scholars and based strictly on the understanding of the pious predecessors (Ahl as-Sunnah wa'l-Jama'ah).
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="hero_sub">
+            A premier hybrid academy uniting classical Arabic fluency (TOAFL), academic English (TOEFL), authentic Sharia, software engineering, and disciplined martial arts (BJJ & Aikido).
           </p>
 
-          <div class="about-features-list">
-            <div class="about-feature-item">
-              <div class="feature-check">✓</div>
-              <div class="feature-item-text">
-                <h6>Verified Scholars</h6>
-                <p>Curriculum taught by recognized authorities in Sharia.</p>
-              </div>
+          <!-- Dual Conversion CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-brand-teal to-emerald-600 hover:from-emerald-600 hover:to-teal-500 shadow-xl shadow-emerald-950/70 border border-emerald-400/40 transition-all hover:scale-105 active:scale-95">
+              <span data-i18n="hero_cta_primary">Apply for Live Cohorts</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="programs-combat.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-bold text-slate-200 bg-brand-surface hover:bg-slate-800 border border-white/15 transition-all">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span data-i18n="hero_cta_secondary">Book Dojo Experience</span>
+            </a>
+          </div>
+
+          <!-- Proof Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 text-xs font-bold text-slate-300">
+            <div class="flex items-center gap-2 bg-brand-surface/60 border border-white/5 px-3 py-2 rounded-lg">
+              <span class="text-purple-400">📜</span>
+              <span data-i18n="pill_toafl_scale">TOAFL 600-Scale</span>
             </div>
-            <div class="about-feature-item">
-              <div class="feature-check">✓</div>
-              <div class="feature-item-text">
-                <h6>Structured Progression</h6>
-                <p>Carefully sequenced 4-semester academic syllabus.</p>
-              </div>
+            <div class="flex items-center gap-2 bg-brand-surface/60 border border-white/5 px-3 py-2 rounded-lg">
+              <span class="text-blue-400">🌐</span>
+              <span data-i18n="pill_toefl_scale">TOEFL 120-Scale</span>
             </div>
-            <div class="about-feature-item">
-              <div class="feature-check">✓</div>
-              <div class="feature-item-text">
-                <h6>Multi-Language Tracks</h6>
-                <p>Available in English, Arabic, and French.</p>
-              </div>
+            <div class="flex items-center gap-2 bg-brand-surface/60 border border-white/5 px-3 py-2 rounded-lg">
+              <span class="text-amber-400">🥋</span>
+              <span data-i18n="pill_bandung_dojo">Bandung Dojo</span>
             </div>
-            <div class="about-feature-item">
-              <div class="feature-check">✓</div>
-              <div class="feature-item-text">
-                <h6>Buana Studios LMS</h6>
-                <p>Assessments, notes, gradebook & discussion boards.</p>
-              </div>
+            <div class="flex items-center gap-2 bg-brand-surface/60 border border-white/5 px-3 py-2 rounded-lg">
+              <span class="text-emerald-400">🎓</span>
+              <span data-i18n="pill_verified_diploma">Verified Diploma</span>
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem;">
-            <a href="login.html" class="btn btn-primary">Join Today</a>
-            <a href="lms.html" class="btn btn-outline">Preview Curriculum</a>
+        </div>
+
+        <!-- Right Interactive Hub Preview -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md card-glass rounded-3xl p-6 shadow-2xl gold-border-glow space-y-4">
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-xs font-extrabold uppercase text-white tracking-wider">Live Academy Cohort</span>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                Admissions 2026
+              </span>
+            </div>
+
+            <!-- Program 1 Preview -->
+            <a href="programs-languages.html" class="block p-3.5 rounded-xl bg-brand-surface/80 border border-white/10 hover:border-purple-500/40 transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-purple-900 text-purple-300 text-[10px] flex items-center justify-center font-bold">ع</span>
+                  TOAFL Arabic & TOEFL English
+                </span>
+                <span class="text-[10px] font-bold text-purple-400">Online Global</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Weekly live halaqah & standardized CEFR evaluation.</p>
+            </a>
+
+            <!-- Program 2 Preview -->
+            <a href="programs-combat.html" class="block p-3.5 rounded-xl bg-brand-surface/80 border border-white/10 hover:border-amber-500/40 transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-amber-900 text-amber-300 text-[10px] flex items-center justify-center font-bold">🥋</span>
+                  Buana Combat Arts (BJJ & Aikido)
+                </span>
+                <span class="text-[10px] font-bold text-amber-400">Bandung Dojo</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Weekend mat sparring & physical composure conditioning.</p>
+            </a>
+
+            <!-- Quick Direct Access -->
+            <div class="pt-2 flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">Have an account?</span>
+              <a href="login.html" class="font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                Enter LMS Classroom →
+              </a>
+            </div>
+
           </div>
         </div>
 
-        <div class="about-visual-col">
-          <div id="open-video-modal" class="about-video-preview">
-            <div class="video-backdrop-art">
-              <div class="play-button-pulse">
-                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <h4 style="color:#fff; margin-bottom: 0.25rem;">Watch Introduction Video</h4>
-              <p style="color:#cbd5e1; font-size: 0.85rem;">Discover the vision of Buana Academy (3 min)</p>
-            </div>
-          </div>
-        </div>
       </div>
+
     </div>
   </section>
 
-  <!-- The 7 Core Program Subjects Section -->
-  <section id="subjects" class="section-padding subjects-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Curriculum Breakdown</span>
-        <h2 class="section-title">The Seven Core Islamic Subjects</h2>
-        <p class="section-subtitle">A comprehensive and balanced academic foundation designed to nurture righteous belief, worship, moral character, and language skills.</p>
-      </div>
-
-      <!-- Subject Filter Tabs -->
-      <div class="subjects-nav-tabs">
-        <button class="subject-tab-btn active" data-filter="all">All 7 Subjects</button>
-        <button class="subject-tab-btn" data-filter="aqeedah">Aqeedah</button>
-        <button class="subject-tab-btn" data-filter="fiqh">Fiqh</button>
-        <button class="subject-tab-btn" data-filter="seerah">Seerah</button>
-        <button class="subject-tab-btn" data-filter="tafsir">Tafsir</button>
-        <button class="subject-tab-btn" data-filter="hadith">Hadith</button>
-        <button class="subject-tab-btn" data-filter="tarbiyah">Tarbiyah</button>
-        <button class="subject-tab-btn" data-filter="arabic">Arabic</button>
-      </div>
-
-      <!-- Subject Cards Grid (Populated dynamically) -->
-      <div id="subjects-grid-container" class="subjects-grid">
-        <!-- Injected via js/main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Dual TOAFL & TOEFL Immersive Language Integration Feature Section -->
-  <section class="section-padding" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" style="background:#f3e8ff; color:#9333ea;">Integrated Language Competency</span>
-        <h2 class="section-title">Immersive TOAFL & TOEFL Post-Chapter Testing</h2>
-        <p class="section-subtitle">
-          Every chapter is paired with standardized language evaluations. As you master Islamic sciences, your Classical Arabic (TOAFL) and Academic English (TOEFL) proficiency advances progressively to graduation.
+  <!-- 4. Active Cohorts Grid (The 3 Core Offerings) -->
+  <section id="cohorts" class="py-20 bg-brand-navy/60 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-3.5 py-1 rounded-full">
+          Featured Active Pathways
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Select Your Discipline. Commit to the Standard.
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Choose specialized online language immersion or physical mat brotherhood in Bandung.
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem;">
+      <div class="grid md:grid-cols-3 gap-8">
         
-        <!-- TOAFL Card -->
-        <div style="background: #ffffff; border: 1.5px solid #e9d5ff; border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.07);">
-          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:12px; background:#f3e8ff; color:#9333ea; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem;">
-              📜
+        <!-- Track 1: Languages -->
+        <div class="card-glass rounded-3xl p-7 flex flex-col justify-between card-glass-hover border border-purple-500/30">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-950/80 text-purple-300 border border-purple-500/40 uppercase">
+                ONLINE • GLOBAL
+              </span>
+              <span class="text-xs font-bold text-slate-400">12 Months</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Dual Lingua: TOAFL & TOEFL Accelerator</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Command the language of classical Islamic revelation and articulate ideas globally through rigorous 600-scale TOAFL and 120-scale TOEFL training.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2">✓ Classical Morphology & Kitab Gundul</li>
+              <li class="flex items-center gap-2">✓ Scholarly Academic English Translation</li>
+              <li class="flex items-center gap-2">✓ 2x / Week Live Zoom Halaqah</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-2xl font-black text-white">Rp 350.000<span class="text-xs text-slate-400 font-normal"> / mo</span></span>
+              <span class="text-xs font-bold text-purple-400">Batch 4 Open</span>
+            </div>
+            <a href="programs-languages.html" class="block w-full py-3 rounded-xl font-bold text-xs text-white bg-purple-600 hover:bg-purple-500 text-center transition-colors">
+              Explore Language Wing →
+            </a>
+          </div>
+        </div>
+
+        <!-- Track 2: Combat Arts -->
+        <div class="card-glass rounded-3xl p-7 flex flex-col justify-between card-glass-hover border border-amber-500/30">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-500/40 uppercase">
+                OFFLINE • BANDUNG CAMPUS
+              </span>
+              <span class="text-xs font-bold text-slate-400">Weekly Mats</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Buana Combat Arts Dojo</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Cultivate composure under duress. Train in Brazilian Jiu-Jitsu (BJJ leverage ground control) and Aikido ukemi break-falls in a safe, ego-free brotherhood.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2">✓ Positional Dominance & Submissions</li>
+              <li class="flex items-center gap-2">✓ Kinetic Redirection & Balance Recovery</li>
+              <li class="flex items-center gap-2">✓ Islamic Martial Ethics (*Furuusiyyah*)</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-2xl font-black text-white">Rp 250.000<span class="text-xs text-slate-400 font-normal"> / mo</span></span>
+              <span class="text-xs font-bold text-amber-400">Sat & Sun Sessions</span>
+            </div>
+            <a href="programs-combat.html" class="block w-full py-3 rounded-xl font-bold text-xs text-brand-dark bg-amber-400 hover:bg-amber-300 text-center transition-colors">
+              Explore Bandung Dojo →
+            </a>
+          </div>
+        </div>
+
+        <!-- Track 3: Hybrid Fellowship -->
+        <div class="card-glass rounded-3xl p-7 flex flex-col justify-between card-glass-hover border-2 border-emerald-500/50 bg-gradient-to-b from-brand-surface to-brand-navy">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500 text-brand-dark uppercase">
+                ★ FELLOWSHIP PASS
+              </span>
+              <span class="text-xs font-bold text-emerald-300">All-Inclusive</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">The Scholar-Warrior Fellowship</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              The complete holistic immersion: Online Arabic & English Language mastery, Sharia foundations, plus unlimited weekend sparring at the Bandung Dojo.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-200 mb-6 font-medium">
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Full Online TOAFL & TOEFL Immersion</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> 2x / Week Bandung Dojo Mat Access</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Verified Multi-Discipline Credentials</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-2xl font-black text-emerald-400">Rp 550.000<span class="text-xs text-slate-400 font-normal"> / mo</span></span>
+              <span class="text-xs font-bold text-amber-300">Save 30%</span>
+            </div>
+            <a href="register.html?track=fellowship" class="block w-full py-3 rounded-xl font-extrabold text-xs text-white bg-emerald-600 hover:bg-emerald-500 text-center transition-colors">
+              Claim Fellowship Pass →
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. The Academic Continuum (PAUD to Higher Ed) -->
+  <section id="continuum" class="py-24 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400 bg-amber-950/60 border border-amber-500/30 px-3.5 py-1 rounded-full">
+          Educational Trajectory
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" data-i18n="continuum_title">
+          The Buana Academic Continuum
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base" data-i18n="continuum_sub">
+          From early childhood foundation to higher institute mastery: A seamless developmental continuum.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- 01 Junior -->
+        <div class="card-glass rounded-2xl p-6 border border-white/10 card-glass-hover flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center mb-3">01</div>
+            <span class="text-[11px] font-bold text-emerald-400 uppercase">PAUD & SD</span>
+            <h4 class="text-base font-extrabold text-white mt-1 mb-2">Buana Junior</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Cultivating foundational Islamic Adab, Quranic phonetics (Tahsin & Hifz), algorithmic thinking, and early motor coordination.</p>
+          </div>
+          <div class="pt-4 border-t border-white/5 text-[11px] text-slate-300 font-medium">Adab, Tahsin, STEM Basics</div>
+        </div>
+
+        <!-- 02 Secondary -->
+        <div class="card-glass rounded-2xl p-6 border border-white/10 card-glass-hover flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs flex items-center justify-center mb-3">02</div>
+            <span class="text-[11px] font-bold text-blue-400 uppercase">SMP & MTs</span>
+            <h4 class="text-base font-extrabold text-white mt-1 mb-2">Buana Secondary</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Matan memorization, Ajrumiyyah classical grammar, conversational English, algebra, and Python programming.</p>
+          </div>
+          <div class="pt-4 border-t border-white/5 text-[11px] text-slate-300 font-medium">Matan, Python, English & BJJ</div>
+        </div>
+
+        <!-- 03 Core Academy -->
+        <div class="card-glass rounded-2xl p-6 border-2 border-emerald-500/50 bg-brand-surface card-glass-hover flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-emerald-500 text-brand-dark font-extrabold text-xs flex items-center justify-center mb-3">03</div>
+            <span class="text-[11px] font-bold text-amber-300 uppercase">SMA & Vocational</span>
+            <h4 class="text-base font-extrabold text-white mt-1 mb-2">Buana Academy Core</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">The flagship 7-subject Sharia survey, standardized TOAFL Arabic + TOEFL English, cloud architecture, and combat arts.</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 text-[11px] text-emerald-300 font-bold">7 Sharia + TOAFL + TOEFL + Cloud</div>
+        </div>
+
+        <!-- 04 Higher Institute -->
+        <div class="card-glass rounded-2xl p-6 border border-white/10 card-glass-hover flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-400 font-bold text-xs flex items-center justify-center mb-3">04</div>
+            <span class="text-[11px] font-bold text-purple-400 uppercase">Politeknik & Ma'had Aly</span>
+            <h4 class="text-base font-extrabold text-white mt-1 mb-2">Higher Institute</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Applied Fiqh Muamalat, AI alignment ethics, enterprise systems engineering, and scholarly research fellowships.</p>
+          </div>
+          <div class="pt-4 border-t border-white/5 text-[11px] text-slate-300 font-medium">AI Systems, Muamalat & Leadership</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. Institutional Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 pt-16 pb-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-brand-teal flex items-center justify-center text-white font-bold">
+              📖
             </div>
             <div>
-              <h3 style="font-size:1.2rem; font-weight:800; color:var(--primary-navy); margin-bottom:0.15rem;">TOAFL Arabic Immersion</h3>
-              <span style="font-size:0.8rem; font-weight:700; color:#9333ea;">600 Points Standardized Scale</span>
-            </div>
-          </div>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.25rem;">
-            Direct linguistic evaluations assessing Quranic vocabulary, morphological roots (Sarf), sentence syntax (Nahw), and comprehension of classical commentaries (Fahm al-Maqru').
-          </p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem; color:var(--text-main); margin-bottom:1.5rem;">
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#9333ea; font-weight:800;">✓</span> Root word derivation drills for every lecture</li>
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#9333ea; font-weight:800;">✓</span> I'rab and vowelization practice</li>
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#9333ea; font-weight:800;">✓</span> Verified TOAFL Score stamped on Diploma</li>
-          </ul>
-          <a href="lms.html" class="btn btn-outline btn-sm w-100" style="color:#9333ea; border-color:#d8b4fe;">Explore TOAFL Drills in LMS</a>
-        </div>
-
-        <!-- TOEFL Card -->
-        <div style="background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.07);">
-          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:12px; background:#eff6ff; color:#2563eb; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem;">
-              🌐
-            </div>
-            <div>
-              <h3 style="font-size:1.2rem; font-weight:800; color:var(--primary-navy); margin-bottom:0.15rem;">TOEFL Academic English</h3>
-              <span style="font-size:0.8rem; font-weight:700; color:#2563eb;">120 Points Standardized Scale</span>
-            </div>
-          </div>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.25rem;">
-            Academic English evaluations preparing students to articulate theological principles, translate jurisprudence rulings, and conduct academic discourse internationally.
-          </p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem; color:var(--text-main); margin-bottom:1.5rem;">
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#2563eb; font-weight:800;">✓</span> Advanced theological terminology & syntax</li>
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#2563eb; font-weight:800;">✓</span> Scholarly reading comprehension & inference</li>
-            <li style="display:flex; align-items:center; gap:0.5rem;"><span style="color:#2563eb; font-weight:800;">✓</span> Official TOEFL Equivalency Endorsement</li>
-          </ul>
-          <a href="lms.html" class="btn btn-outline btn-sm w-100" style="color:#2563eb; border-color:#93c5fd;">Explore TOEFL Drills in LMS</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Hadith Inspiration Banner -->
-  <section class="hadith-quote-section">
-    <div class="container">
-      <div class="hadith-container">
-        <div class="hadith-intro-label">
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          The Messenger of Allah ﷺ said:
-        </div>
-        <div class="hadith-arabic-text">
-          « مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ »
-        </div>
-        <div class="hadith-translation">
-          "Whoever travels a path in search of sacred knowledge, Allah will make easy for him a path to Paradise."
-        </div>
-        <div class="hadith-source">— Sahih Muslim (2699)</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5-Step Learning Roadmap -->
-  <section id="roadmap" class="section-padding roadmap-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Study Journey</span>
-        <h2 class="section-title">5 Steps to Master Your Studies</h2>
-        <p class="section-subtitle">From initial registration to graduation day, our structured online methodology supports your consistent progress.</p>
-      </div>
-
-      <div class="roadmap-timeline">
-        <div class="roadmap-step-card">
-          <div class="step-num-badge">01</div>
-          <h4 class="roadmap-step-title">Select & Register</h4>
-          <p class="roadmap-step-desc">Create your free account and select your preferred language track (Arabic or English).</p>
-        </div>
-
-        <div class="roadmap-step-card">
-          <div class="step-num-badge">02</div>
-          <h4 class="roadmap-step-title">Get Resources</h4>
-          <p class="roadmap-step-desc">Download authentic e-books, syllabus guides, and preparatory course notes.</p>
-        </div>
-
-        <div class="roadmap-step-card">
-          <div class="step-num-badge">03</div>
-          <h4 class="roadmap-step-title">Weekly Lessons</h4>
-          <p class="roadmap-step-desc">Watch recorded lectures, engage on student forums, and complete weekly knowledge quizzes.</p>
-        </div>
-
-        <div class="roadmap-step-card">
-          <div class="step-num-badge">04</div>
-          <h4 class="roadmap-step-title">Take Final Exams</h4>
-          <p class="roadmap-step-desc">Complete proctored semester examinations to test your mastery across all 7 subjects.</p>
-        </div>
-
-        <div class="roadmap-step-card">
-          <div class="step-num-badge">05</div>
-          <h4 class="roadmap-step-title">Earn Certificate</h4>
-          <p class="roadmap-step-desc">Receive your authenticated Certificate of Completion by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Buana Studios</a> upon graduating.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Student Testimonials -->
-  <section id="testimonials" class="section-padding testimonials-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Student Voices</span>
-        <h2 class="section-title">Testimonials from Around the Globe</h2>
-        <p class="section-subtitle">Hear how the Buana Academy program has enriched the lives and character of participants worldwide.</p>
-      </div>
-
-      <div id="testimonials-grid-container" class="testimonial-cards-grid">
-        <!-- Injected via js/main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Accordion -->
-  <section id="faq" class="section-padding faq-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Got Questions?</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Find answers to common queries regarding registration, certificates, schedule, and study requirements.</p>
-      </div>
-
-      <div id="faq-accordion-container" class="faq-accordion-list">
-        <!-- Injected via js/main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to Action Banner -->
-  <section class="cta-banner-section">
-    <div class="container">
-      <div class="cta-banner-content">
-        <h2>Begin Your Journey in Islamic Knowledge Today</h2>
-        <p>Join thousands of dedicated students from over 100 countries in this free 2-year journey guided by authentic scholarship, powered by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Buana Studios</a>.</p>
-        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="login.html" class="btn btn-navy btn-lg" style="background: #ffffff; color: var(--primary-navy);">
-            Create Free Account
-          </a>
-          <a href="lms.html" class="btn btn-outline btn-lg" style="border-color: #ffffff; color: #ffffff;">
-            Enter Student LMS
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <!-- Brand Info -->
-        <div class="footer-brand">
-          <div class="brand-logo" style="margin-bottom: 0.5rem;">
-            <div class="brand-symbol">
-              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            </div>
-            <div class="brand-text">
-              <div class="brand-title" style="color: #fff;">BUANA <span style="color: #34d399;">ACADEMY</span></div>
-              <div class="brand-subtitle" style="color: #fbbf24;">
-                by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">BUANA STUDIOS</a>
+              <div class="text-base font-extrabold text-white font-sans tracking-tight">BUANA ACADEMY</div>
+              <div class="text-[10px] font-bold text-amber-400 tracking-wider uppercase">
+                powered by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" class="underline">BUANA STUDIOS</a>
               </div>
             </div>
           </div>
-          <p>
-            An interactive online program accessible wherever you are, providing you with the opportunity to acquire Islamic knowledge based on the essential principles of Islam, as derived from the Quran, the Sunnah, and the understanding of the pious predecessors.
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            A pioneering hybrid educational institution bridging traditional Islamic scholarship, cutting-edge software craft, and disciplined martial arts under the prophetic archetype of the strong believer (*Al-Mu'min Al-Qawiyy*).
           </p>
-          <div class="footer-social-links">
-            <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Buana Studios Official Website">
-              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-            </a>
-            <a href="https://www.youtube.com" target="_blank" class="social-icon-btn" title="YouTube">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-            <a href="https://www.facebook.com" target="_blank" class="social-icon-btn" title="Facebook">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-          </div>
         </div>
 
-        <!-- Links Col 1 -->
-        <div>
-          <h4 class="footer-column-title">About Buana</h4>
-          <ul class="footer-nav-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Buana Academy</a></li>
-            <li><a href="#subjects">The 7 Core Subjects</a></li>
-            <li><a href="#roadmap">Academic Roadmap</a></li>
-            <li><a href="http://buana.studio" target="_blank" rel="noopener noreferrer">Buana Studios Website ↗</a></li>
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Public Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="programs-languages.html" class="hover:text-emerald-400 transition-colors">Dual Lingua (TOAFL & TOEFL)</a></li>
+            <li><a href="programs-combat.html" class="hover:text-emerald-400 transition-colors">Bandung Combat Arts Dojo</a></li>
+            <li><a href="programs-tech.html" class="hover:text-emerald-400 transition-colors">Full-Stack & Cloud Bootcamp</a></li>
+            <li><a href="pricing.html" class="hover:text-emerald-400 transition-colors">Tuition & Fellowship Plans</a></li>
+            <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About & Faculty Pedigree</a></li>
           </ul>
         </div>
 
-        <!-- Links Col 2 -->
-        <div>
-          <h4 class="footer-column-title">Student Portal</h4>
-          <ul class="footer-nav-list">
-            <li><a href="login.html?portal=male">Male Portal Login</a></li>
-            <li><a href="login.html?portal=female">Female Portal Login</a></li>
-            <li><a href="lms.html">Buana LMS Dashboard</a></li>
-            <li><a href="lms.html?action=certificate">Certificate Verification</a></li>
-            <li><a href="#faq">Student FAQ</a></li>
-          </ul>
-        </div>
-
-        <!-- Satellite Broadcast Parameters -->
-        <div>
-          <h4 class="footer-column-title">Satellite Broadcast</h4>
-          <div class="satellite-card">
-            <div class="sat-row">
-              <span style="color:#fff; font-weight:700;">Nilesat:</span>
-              <span>11277 V (27.500)</span>
-            </div>
-            <div class="sat-row">
-              <span style="color:#fff; font-weight:700;">Hotbird:</span>
-              <span>11747 V (27.500)</span>
-            </div>
-            <div class="sat-row">
-              <span style="color:#fff; font-weight:700;">Buana TV:</span>
-              <span style="color:#34d399;">24/7 Live Broadcast</span>
-            </div>
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Campus & Legal Notice</h4>
+          <p class="text-slate-400 leading-relaxed">
+            <strong>Bandung Campus:</strong> Buana Arts & Sharia Complex, Bandung, West Java, Indonesia.<br>
+            <strong>Global Online Hub:</strong> <a href="http://buana.studio" class="text-emerald-400 underline">academy.buana.studio</a>
+          </p>
+          <div class="pt-1 text-[11px]">
+            Inquiries: <span class="text-slate-200 font-semibold">admissions@buana.studio</span>
           </div>
         </div>
+
       </div>
 
-      <!-- Footer Bottom -->
-      <div class="footer-bottom-bar">
-        <div>Buana Academy Program © 2026 • by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:#34d399; font-weight:700; text-decoration:underline;">BUANA STUDIOS</a> • All Rights Reserved</div>
-        <div style="display:flex; gap:1.5rem;">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Use</a>
-          <a href="http://buana.studio" target="_blank" rel="noopener noreferrer">Buana.studio</a>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+        <div data-i18n="footer_rights">
+          © 2026 Buana Academy. A project operated by PT Buana Studios. All rights reserved.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="login.html?role=student" class="text-emerald-400 hover:underline">Student Portal</a>
+          <a href="login.html?role=instructor" class="text-amber-300 hover:underline">Instructor Studio</a>
+          <a href="login.html?role=admin" class="text-purple-300 hover:underline">Admin Back-Office</a>
         </div>
       </div>
+
     </div>
   </footer>
 
-  <!-- Video Showcase Modal -->
-  <div id="video-modal" class="modal-overlay">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h4 style="font-weight: 700; color: var(--primary-navy);">About Buana Academy Program</h4>
-        <button id="close-video-modal" class="modal-close-btn">&times;</button>
-      </div>
-      <div class="modal-body" style="padding:0;">
-        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
-          <iframe 
-            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0" 
-            title="Buana Academy Overview" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Scripts -->
-  <script src="./js/data.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    document.getElementById('mobile-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-drawer')?.classList.toggle('hidden');
+    });
+  </script>
 </body>
 </html>

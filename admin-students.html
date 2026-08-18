@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information System (SIS) | BUANA ACADEMY ADMIN</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="admin-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Executive Cockpit</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">Student Information System (SIS)</span>
+    </div>
+
+    <button onclick="openNewStudentModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-colors">
+      + Register New Student
+    </button>
+  </header>
+
+  <!-- SIS Directory Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-6">
+    
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Enrolled Student Directory</h2>
+          <p class="text-xs text-slate-400">Manage cohort memberships, track switches, and deferral statuses.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input type="text" id="sis-search" oninput="filterStudents()" placeholder="Search name, ID, or track..." class="bg-brand-surface border border-white/10 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-purple-400 w-64">
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400">
+              <th class="pb-3">Student ID</th>
+              <th class="pb-3">Name & Email</th>
+              <th class="pb-3">Enrolled Pathway</th>
+              <th class="pb-3">Progress</th>
+              <th class="pb-3">TOAFL / TOEFL</th>
+              <th class="pb-3">Status</th>
+              <th class="pb-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5" id="students-tbody">
+            <!-- Rendered by JavaScript from BuanaState -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function renderStudents(list) {
+      const tbody = document.getElementById('students-tbody');
+      tbody.innerHTML = '';
+      list.forEach(std => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3.5 font-mono text-slate-400">${std.id}</td>
+          <td class="py-3.5">
+            <div class="font-bold text-white">${std.name}</div>
+            <div class="text-[11px] text-slate-400 font-mono">${std.email}</div>
+          </td>
+          <td class="py-3.5 font-bold text-purple-300">${std.track}</td>
+          <td class="py-3.5">
+            <div class="flex items-center gap-2">
+              <div class="w-16 bg-brand-surface rounded-full h-1.5 overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full" style="width: ${std.progress}%;"></div>
+              </div>
+              <span class="text-slate-300 font-mono">${std.progress}%</span>
+            </div>
+          </td>
+          <td class="py-3.5 font-mono text-slate-300">
+            ${std.toafl ? `<span class="text-purple-400 font-bold">${std.toafl}</span>` : '—'} / ${std.toefl ? `<span class="text-blue-400 font-bold">${std.toefl}</span>` : '—'}
+          </td>
+          <td class="py-3.5">
+            <span class="px-2.5 py-0.5 rounded-full ${std.status === 'Active' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300'} font-bold text-[10px]">
+              ${std.status}
+            </span>
+          </td>
+          <td class="py-3.5 text-right space-x-2">
+            <button onclick="alert('Viewing student folio for ${std.name}...')" class="text-purple-400 hover:underline">Folio</button>
+            <button onclick="alert('Track switch or deferral approved for ${std.name}!')" class="text-emerald-400 hover:underline">Defer</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterStudents() {
+      const q = document.getElementById('sis-search').value.toLowerCase();
+      const filtered = window.BuanaState.state.students.filter(s => 
+        s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.track.toLowerCase().includes(q)
+      );
+      renderStudents(filtered);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStudents(window.BuanaState.state.students);
+    });
+  </script>
+</body>
+</html>

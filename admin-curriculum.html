@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Engine & Question Bank | BUANA ACADEMY ADMIN</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="admin-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Executive Cockpit</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">Curriculum & TOAFL/TOEFL Question Bank</span>
+    </div>
+
+    <button onclick="alert('New module creation modal opened.')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-colors">
+      + New Lecture Module
+    </button>
+  </header>
+
+  <!-- Main Curriculum Engine -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left: Question Bank Editor -->
+      <div class="lg:col-span-7 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">TOAFL & TOEFL Question Bank</h3>
+            <p class="text-xs text-slate-400">Manage standardized test items, audio passages, and i'rab keys.</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded bg-purple-950 text-purple-300 text-xs font-bold">142 Items Live</span>
+        </div>
+
+        <form onsubmit="handleAddQuestion(event)" class="space-y-4 text-xs">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-300 font-bold mb-1">Testing Scale / Track</label>
+              <select id="q-track" class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400">
+                <option value="toafl">TOAFL Classical Arabic (600 Scale)</option>
+                <option value="toefl">TOEFL Academic English (120 Scale)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-bold mb-1">Target Section</label>
+              <select id="q-section" class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400">
+                <option>Nahwu Syntax & I'rab</option>
+                <option>Shorof Morphology Patterns</option>
+                <option>Fahm al-Maqru' (Reading Comprehension)</option>
+                <option>Theological Terminology</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Passage or Question Prompt</label>
+            <textarea id="q-prompt" rows="3" required placeholder="Enter the Arabic matan text or academic English prompt..." class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-300 font-bold mb-1">Correct Answer (Key)</label>
+              <input type="text" id="q-correct" required placeholder="Exact correct answer..." class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400">
+            </div>
+            <div>
+              <label class="block text-slate-300 font-bold mb-1">Distractor (Wrong Choice)</label>
+              <input type="text" id="q-wrong" required placeholder="Plausible distractor..." class="w-full bg-brand-surface border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-xs text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-all">
+            Save Question to Live Examination Pool 💾
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Active Syllabus Tree -->
+      <div class="lg:col-span-5 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-4">
+        <h3 class="text-lg font-extrabold text-white border-b border-white/10 pb-3">Active Faculty Modules</h3>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white">Classical Arabic: Matan Al-Ajrumiyyah</div>
+              <div class="text-[11px] text-slate-400">12 Video Chapters • 48 Quizzes</div>
+            </div>
+            <span class="text-emerald-400 font-bold">Published</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white">Academic English: Theological Translation</div>
+              <div class="text-[11px] text-slate-400">10 Video Chapters • 30 Quizzes</div>
+            </div>
+            <span class="text-emerald-400 font-bold">Published</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white">Fiqh Al-Muamalat & Software Ethics</div>
+              <div class="text-[11px] text-slate-400">8 Video Chapters • 16 Quizzes</div>
+            </div>
+            <span class="text-amber-400 font-bold">In Review</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function handleAddQuestion(e) {
+      e.preventDefault();
+      alert('Question item successfully validated and deployed to active testing bank!');
+      document.getElementById('q-prompt').value = '';
+      document.getElementById('q-correct').value = '';
+      document.getElementById('q-wrong').value = '';
+    }
+  </script>
+</body>
+</html>

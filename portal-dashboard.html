@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              gold: '#c2882b',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-brand-teal selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Portal Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 sticky top-0 z-50 px-4 sm:px-8 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center text-white font-bold">
+          📖
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Student Command Center</div>
+        </div>
+      </a>
+
+      <!-- Portal Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-brand-surface p-1 rounded-xl border border-white/10 text-xs font-bold text-slate-300">
+        <a href="portal-dashboard.html" class="px-3 py-1.5 rounded-lg bg-brand-teal text-white">Dashboard</a>
+        <a href="portal-classroom.html" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors">Classroom</a>
+        <a href="portal-langlab.html" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors">Language Lab (TOAFL/TOEFL)</a>
+        <a href="portal-dojo.html" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors">Bandung Dojo Pass</a>
+        <a href="portal-transcripts.html" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors">Transcript & Diploma</a>
+      </nav>
+    </div>
+
+    <!-- Student Profile Dropdown -->
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <div id="user-display-name" class="text-xs font-extrabold text-white">Zayd Al-Harithi</div>
+        <div id="user-display-id" class="text-[10px] font-mono text-emerald-400">BUANA-2026-8819</div>
+      </div>
+      <a href="login.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface hover:bg-slate-800 border border-white/10 text-slate-300 transition-colors">
+        Log Out
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Subnav Bar -->
+  <div class="md:hidden bg-brand-surface border-b border-white/10 px-4 py-2.5 flex items-center justify-between text-xs font-bold overflow-x-auto gap-2">
+    <a href="portal-dashboard.html" class="text-emerald-400 whitespace-nowrap">Dashboard</a>
+    <a href="portal-classroom.html" class="text-slate-300 whitespace-nowrap">Classroom</a>
+    <a href="portal-langlab.html" class="text-slate-300 whitespace-nowrap">Language Lab</a>
+    <a href="portal-dojo.html" class="text-slate-300 whitespace-nowrap">Dojo Pass</a>
+    <a href="portal-transcripts.html" class="text-slate-300 whitespace-nowrap">Diplomas</a>
+  </div>
+
+  <!-- Main Student Cockpit -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Top Welcome Banner with Live Zoom Countdown -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-emerald-500/40 bg-gradient-to-r from-brand-navy via-slate-900 to-emerald-950/80 shadow-2xl relative overflow-hidden">
+      <div class="grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-8 space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Next Live Halaqah Tonight
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Classical Arabic: Matan Al-Ajrumiyyah Chapter 4
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm max-w-xl">
+            Live with Ust. Farhan Iskandar, Lc., M.Ag. • Interactive oral syntax parsing & grammatical breakdown.
+          </p>
+        </div>
+        <div class="md:col-span-4 text-center md:text-right space-y-3">
+          <div class="p-3 bg-brand-dark/80 rounded-2xl border border-white/10 inline-block font-mono text-center">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Starts In</div>
+            <div class="text-xl sm:text-2xl font-black text-amber-300">02h : 45m : 18s</div>
+          </div>
+          <br>
+          <a href="portal-classroom.html" class="inline-block px-6 py-3 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-brand-teal to-emerald-600 hover:from-emerald-500 shadow-xl transition-all">
+            Join Live Zoom Session ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Key Stat Metrics Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      
+      <!-- TOAFL Arabic Score Metric -->
+      <div class="card-glass rounded-2xl p-5 border border-purple-500/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">TOAFL Proficiency</span>
+          <span class="text-purple-400 font-bold text-xs">Target: 600</span>
+        </div>
+        <div class="text-3xl font-black text-purple-300 font-mono" id="val-toafl">540 <span class="text-xs text-slate-400 font-normal">/ 600</span></div>
+        <div class="w-full bg-brand-surface rounded-full h-1.5 overflow-hidden">
+          <div class="bg-purple-500 h-full rounded-full" style="width: 90%;"></div>
+        </div>
+        <div class="text-[11px] text-slate-400">CEFR C1 Advanced Classical Reading</div>
+      </div>
+
+      <!-- TOEFL Academic English Metric -->
+      <div class="card-glass rounded-2xl p-5 border border-blue-500/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">TOEFL Academic</span>
+          <span class="text-blue-400 font-bold text-xs">Target: 120</span>
+        </div>
+        <div class="text-3xl font-black text-blue-300 font-mono" id="val-toefl">108 <span class="text-xs text-slate-400 font-normal">/ 120</span></div>
+        <div class="w-full bg-brand-surface rounded-full h-1.5 overflow-hidden">
+          <div class="bg-blue-500 h-full rounded-full" style="width: 90%;"></div>
+        </div>
+        <div class="text-[11px] text-slate-400">Scholarly Translation Ready</div>
+      </div>
+
+      <!-- Bandung Dojo QR Pass -->
+      <div class="card-glass rounded-2xl p-5 border border-amber-500/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">Bandung Dojo Rank</span>
+          <span class="text-amber-400 font-bold text-xs">Active Pass</span>
+        </div>
+        <div class="text-xl font-extrabold text-white flex items-center gap-1.5">
+          <span>🥋 Blue Belt</span>
+          <span class="text-xs text-amber-300 font-mono">(4 Stripes)</span>
+        </div>
+        <div class="text-xs text-slate-300 font-mono">72 Mat Training Hours</div>
+        <a href="portal-dojo.html" class="inline-block text-[11px] font-bold text-amber-400 hover:underline">
+          View Dojo Entry QR Pass →
+        </a>
+      </div>
+
+      <!-- Study Streak Days -->
+      <div class="card-glass rounded-2xl p-5 border border-emerald-500/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">Consistency Streak</span>
+          <span class="text-emerald-400 font-bold text-xs">🔥 Active</span>
+        </div>
+        <div class="text-3xl font-black text-emerald-400 font-mono">19 Days</div>
+        <div class="text-[11px] text-slate-400">Top 5% Cohort Discipline</div>
+        <div class="text-[11px] text-emerald-300 font-bold">4 Quizzes Submitted This Week</div>
+      </div>
+
+    </div>
+
+    <!-- Active Courses & Dojo Reservations -->
+    <div class="grid lg:grid-cols-12 gap-8">
+      
+      <!-- Left: Active Learning Modules -->
+      <div class="lg:col-span-7 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <h3 class="text-lg font-extrabold text-white">Active Curriculum Modules</h3>
+          <a href="portal-classroom.html" class="text-xs font-bold text-emerald-400 hover:underline">View All Classroom Units →</a>
+        </div>
+
+        <div class="space-y-4">
+          
+          <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-900/60 text-purple-300 flex items-center justify-center font-bold font-arabic text-lg">
+                ع
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Classical Arabic Grammar (Matan Al-Ajrumiyyah)</h4>
+                <div class="text-[11px] text-slate-400">Chapter 4: The Signs of Khafdh (Genitive Case)</div>
+              </div>
+            </div>
+            <a href="portal-classroom.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-teal text-white hover:bg-emerald-600 transition-colors">
+              Continue
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-900/60 text-blue-300 flex items-center justify-center font-bold text-xs">
+                EN
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Academic English: Theological Translation</h4>
+                <div class="text-[11px] text-slate-400">Module 3: Syntactical Mapping in Classical Metaphysics</div>
+              </div>
+            </div>
+            <a href="portal-classroom.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-teal text-white hover:bg-emerald-600 transition-colors">
+              Continue
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-900/60 text-emerald-300 flex items-center justify-center font-bold text-xs">
+                📖
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Aqeedah & Classical Theology Survey</h4>
+                <div class="text-[11px] text-slate-400">Lesson 5: Epistemology of Transmitted Revelation</div>
+              </div>
+            </div>
+            <a href="portal-classroom.html" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-teal text-white hover:bg-emerald-600 transition-colors">
+              Continue
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Weekend Dojo Reservations -->
+      <div class="lg:col-span-5 card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <h3 class="text-lg font-extrabold text-white">Bandung Dojo Mat Status</h3>
+          <a href="portal-dojo.html" class="text-xs font-bold text-amber-400 hover:underline">Manage Slots →</a>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-brand-surface border border-amber-500/20 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-400">Saturday Morning (08:00 WIB)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">Reserved</span>
+            </div>
+            <div class="text-xs font-bold text-white">BJJ Guard Retention & Frame Escapes</div>
+            <div class="text-[11px] text-slate-400">Mat Tatami A • Coach Rahmat & Coach Farhan</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-brand-surface border border-white/5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-emerald-400">Sunday Afternoon (16:00 WIB)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">Reserved</span>
+            </div>
+            <div class="text-xs font-bold text-white">Aikido Rotational Ukemi & Balance Recovery</div>
+            <div class="text-[11px] text-slate-400">Mat Tatami B • Sensei Hendra (4th Dan)</div>
+          </div>
+        </div>
+
+        <a href="portal-dojo.html" class="block w-full py-3 rounded-xl font-bold text-xs text-brand-dark bg-amber-400 hover:bg-amber-300 text-center transition-colors">
+          View Digital Mat Entry Pass 🥋
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.BuanaState.getCurrentUser();
+      if (user) {
+        document.getElementById('user-display-name').innerText = user.name;
+        document.getElementById('user-display-id').innerText = user.studentId;
+        if (user.toaflScore) document.getElementById('val-toafl').innerHTML = `${user.toaflScore} <span class="text-xs text-slate-400 font-normal">/ 600</span>`;
+        if (user.toeflScore) document.getElementById('val-toefl').innerHTML = `${user.toeflScore} <span class="text-xs text-slate-400 font-normal">/ 120</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

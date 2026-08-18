@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Operations & Invoicing | BUANA ACADEMY ADMIN</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              purple: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-4">
+      <a href="admin-dashboard.html" class="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white">
+        <span>← Executive Cockpit</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">Financial Operations & PT Buana Studios Invoicing</span>
+    </div>
+
+    <button onclick="alert('Exporting PT Buana Studios corporate tax invoice ledger (CSV/PDF)...')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 shadow-lg transition-colors flex items-center gap-1.5">
+      <span>📥</span> Export Tax Ledger
+    </button>
+  </header>
+
+  <!-- Finance Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Top Summary Metrics -->
+    <div class="grid sm:grid-cols-3 gap-6">
+      
+      <div class="card-glass rounded-2xl p-6 border border-emerald-500/30 space-y-2">
+        <span class="text-xs font-bold text-slate-400">Total Settled Revenue (YTD)</span>
+        <div class="text-3xl font-black text-white font-mono">Rp 482.350.000</div>
+        <div class="text-xs text-emerald-400 font-bold">100% Tax Compliant</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-purple-500/30 space-y-2">
+        <span class="text-xs font-bold text-purple-400">Instructor Royalties Distributed</span>
+        <div class="text-3xl font-black text-purple-300 font-mono">Rp 128.400.000</div>
+        <div class="text-xs text-slate-400">Linguistics & Sensei Staff</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-amber-500/30 space-y-2">
+        <span class="text-xs font-bold text-amber-400">Bandung Facility Maintenance</span>
+        <div class="text-3xl font-black text-amber-300 font-mono">Rp 34.200.000</div>
+        <div class="text-xs text-slate-400">Tatami Sanitation & Utilities</div>
+      </div>
+
+    </div>
+
+    <!-- Settlement History Table -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="text-lg font-extrabold text-white">Settled Transactions & Invoices</h3>
+        <span class="text-xs text-slate-400">Merchant Account: Midtrans / BCA VA</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 font-sans">
+              <th class="pb-3">Invoice Number</th>
+              <th class="pb-3">Student Name</th>
+              <th class="pb-3">Pathway Package</th>
+              <th class="pb-3">Gross Tuition</th>
+              <th class="pb-3">Payment Channel</th>
+              <th class="pb-3">Date</th>
+              <th class="pb-3 text-right">Tax Invoice</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5" id="finance-tbody">
+            <tr>
+              <td class="py-3.5 text-slate-400">INV-2026-08819</td>
+              <td class="py-3.5 font-bold text-white font-sans">Zayd Al-Harithi</td>
+              <td class="py-3.5 text-emerald-400 font-sans">Scholar-Warrior Fellowship</td>
+              <td class="py-3.5 font-bold text-white">Rp 550.000</td>
+              <td class="py-3.5 text-slate-300 font-sans">BCA Virtual Account</td>
+              <td class="py-3.5 text-slate-400">2026-08-15</td>
+              <td class="py-3.5 text-right font-sans"><button onclick="alert('Downloading official e-Faktur tax invoice for Zayd Al-Harithi...')" class="text-purple-400 hover:underline">Download PDF</button></td>
+            </tr>
+            <tr>
+              <td class="py-3.5 text-slate-400">INV-2026-08820</td>
+              <td class="py-3.5 font-bold text-white font-sans">Aisyah Humaira</td>
+              <td class="py-3.5 text-purple-400 font-sans">Dual Lingua Intensive</td>
+              <td class="py-3.5 font-bold text-white">Rp 350.000</td>
+              <td class="py-3.5 text-slate-300 font-sans">QRIS Instant</td>
+              <td class="py-3.5 text-slate-400">2026-08-16</td>
+              <td class="py-3.5 text-right font-sans"><button onclick="alert('Downloading official e-Faktur tax invoice for Aisyah Humaira...')" class="text-purple-400 hover:underline">Download PDF</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios Back-Office
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+</body>
+</html>

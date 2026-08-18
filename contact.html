@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Bandung Dojo Location | BUANA ACADEMY</title>
+  <meta name="description" content="Get in touch with the admissions office of Buana Academy or visit our offline campus and combat arts dojo in Bandung, West Java.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              gold: '#c2882b',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-brand-navy/95 border-b border-white/10 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center text-white font-bold">
+          📍
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Admissions & Dojo Campus</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-xs font-semibold text-slate-300 hover:text-white">← Home</a>
+        <a href="register.html" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-brand-teal to-emerald-600 hover:from-emerald-500 shadow-lg transition-all">
+          Apply Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="py-16 bg-gradient-to-b from-brand-navy to-brand-dark border-b border-white/10 text-center">
+    <div class="max-w-3xl mx-auto px-4 space-y-4">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold uppercase">
+        Global Admissions Concierge
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white">We're Here to Help You Begin</h1>
+      <p class="text-slate-300 text-sm max-w-xl mx-auto">
+        Have questions about the TOAFL/TOEFL curriculum, tuition plans, or scheduling a visit to the Bandung Dojo?
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact & Dojo Map Grid -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- Left: Inquiries Form -->
+      <div class="lg:col-span-6 card-glass rounded-3xl p-8 border border-white/10 space-y-6">
+        <h3 class="text-xl font-extrabold text-white">Send an Admission Inquiry</h3>
+        
+        <form onsubmit="handleInquirySubmit(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Your Full Name</label>
+            <input type="text" id="inq-name" required placeholder="e.g. Zayd Al-Harithi" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Email Address</label>
+            <input type="email" id="inq-email" required placeholder="name@example.com" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Program of Interest</label>
+            <select id="inq-program" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-400">
+              <option>TOAFL Classical Arabic Intensive</option>
+              <option>TOEFL Academic English Intensive</option>
+              <option>Buana Combat Arts (Bandung Dojo)</option>
+              <option>The Scholar-Warrior Fellowship (Hybrid)</option>
+              <option>Full-Stack & Cloud Bootcamp</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Message or Query</label>
+            <textarea id="inq-message" rows="4" required placeholder="Tell us about your background or specific questions..." class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-brand-teal to-emerald-600 hover:from-emerald-500 shadow-xl transition-all">
+            Send Message to Admissions ↗
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Bandung Dojo Campus & WhatsApp -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <!-- Campus Info Card -->
+        <div class="card-glass rounded-3xl p-8 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+              🥋
+            </div>
+            <div>
+              <h4 class="text-lg font-extrabold text-white">Buana Physical Dojo Complex</h4>
+              <span class="text-xs text-amber-400 font-bold">Bandung, West Java, Indonesia</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Jl. Raya Dago No. 188, Coblong, Kota Bandung, Jawa Barat 40135, Indonesia.
+          </p>
+
+          <div class="p-4 rounded-xl bg-brand-surface border border-white/5 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Admissions Desk:</span>
+              <span class="font-bold text-white">+62 (022) 8492-BUANA</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">WhatsApp Concierge:</span>
+              <a href="https://wa.me/6281234567890" target="_blank" class="font-bold text-emerald-400 hover:underline">+62 812-3456-7890</a>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Official Email:</span>
+              <span class="font-bold text-white">admissions@buana.studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Map Preview -->
+        <div class="card-glass rounded-3xl p-6 border border-white/10 text-center space-y-3">
+          <div class="h-48 rounded-2xl bg-slate-900 border border-white/10 flex flex-col items-center justify-center p-4">
+            <div class="text-4xl mb-2">🗺️</div>
+            <div class="text-xs font-bold text-white">Bandung Tatami Campus Map</div>
+            <div class="text-[11px] text-slate-400 mt-1">Latitude: -6.8834 | Longitude: 107.6167</div>
+          </div>
+          <a href="programs-combat.html#trial-pass" class="inline-block text-xs font-bold text-amber-400 hover:underline">
+            Book a Saturday Morning Mat Visit →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 py-10 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 Buana Academy • PT Buana Studios</div>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="pricing.html" class="hover:text-white">Tuition</a>
+        <a href="login.html" class="hover:text-white">Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value;
+      alert(`Jazakallahu khairan, ${name}! Your inquiry has been received. Our admissions officer will get in touch with you shortly.`);
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

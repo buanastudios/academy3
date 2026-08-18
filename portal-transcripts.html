@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Academic Transcript & Diploma | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              gold: '#c2882b',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .diploma-border {
+      border: 3px double rgba(251, 191, 36, 0.5);
+      box-shadow: 0 0 35px rgba(194, 136, 43, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-brand-teal selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-6">
+      <a href="portal-dashboard.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center text-white font-bold">
+          📜
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Registrar & Credentials</div>
+        </div>
+      </a>
+      
+      <a href="portal-dashboard.html" class="hidden sm:inline-block text-xs font-bold text-slate-300 hover:text-white">
+        ← Return to Student Cockpit
+      </a>
+    </div>
+
+    <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-brand-dark bg-amber-400 hover:bg-amber-300 transition-colors flex items-center gap-1.5">
+      <span>🖨️</span> Print Official Diploma
+    </button>
+  </header>
+
+  <!-- Transcript & Diploma Grid -->
+  <main class="max-w-5xl mx-auto px-4 py-10 w-full space-y-12">
+    
+    <!-- Printable Cryptographic Diploma -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-dark to-brand-navy rounded-3xl p-8 sm:p-14 diploma-border relative overflow-hidden text-center space-y-8">
+      
+      <!-- Top Crest & Header -->
+      <div class="space-y-3">
+        <div class="text-xs font-serif font-extrabold tracking-widest text-amber-400 uppercase">
+          PT BUANA STUDIOS • GLOBAL ACADEMIC REGISTRY
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-wide">
+          DIPLOMA OF SCHOLAR-WARRIOR EXCELLENCE
+        </h1>
+        <div class="font-arabic text-xl sm:text-2xl text-amber-300/90 font-bold">
+          شهادة التخرج والأهلية العلمية والبدنية
+        </div>
+      </div>
+
+      <!-- Recipient Statement -->
+      <div class="space-y-3 max-w-2xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p>This is to certify that</p>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white underline decoration-amber-400 decoration-2 underline-offset-8" id="diploma-student-name">
+          Zayd Al-Harithi
+        </div>
+        <p class="pt-2">
+          has successfully fulfilled all rigorous curricular requirements across Classical Arabic, Academic English, Sacred Sharia, and Physical Martial Discipline.
+        </p>
+      </div>
+
+      <!-- Verified Score Badges -->
+      <div class="grid sm:grid-cols-3 gap-4 pt-4 max-w-3xl mx-auto text-xs">
+        <div class="p-4 rounded-2xl bg-brand-surface border border-purple-500/30 space-y-1">
+          <div class="text-[10px] text-purple-400 font-bold uppercase">TOAFL Arabic Mastery</div>
+          <div class="text-2xl font-black text-white font-mono" id="diploma-toafl">540 / 600</div>
+          <div class="text-[10px] text-slate-400">CEFR C1 Advanced</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-surface border border-blue-500/30 space-y-1">
+          <div class="text-[10px] text-blue-400 font-bold uppercase">TOEFL Academic English</div>
+          <div class="text-2xl font-black text-white font-mono" id="diploma-toefl">108 / 120</div>
+          <div class="text-[10px] text-slate-400">Theological Translation</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-surface border border-amber-500/30 space-y-1">
+          <div class="text-[10px] text-amber-400 font-bold uppercase">Combat Arts (Bandung Dojo)</div>
+          <div class="text-xl font-extrabold text-white">🥋 Blue Belt</div>
+          <div class="text-[10px] text-slate-400">72 Sparring Hours</div>
+        </div>
+      </div>
+
+      <!-- Signatures & Official Cryptographic Verification Seal -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-400">
+        <div class="text-center sm:text-left space-y-1">
+          <div class="font-serif font-bold text-white text-sm">Ust. Farhan Iskandar, Lc.</div>
+          <div class="text-[11px]">Head of Linguistics</div>
+        </div>
+
+        <!-- Official Cryptographic Seal -->
+        <div class="w-20 h-20 rounded-full border-2 border-amber-400/60 bg-amber-400/10 flex flex-col items-center justify-center text-center p-1">
+          <div class="text-xs">🏛️</div>
+          <div class="text-[8px] font-bold text-amber-300 uppercase">BUANA SEAL</div>
+          <div class="text-[7px] text-slate-400 font-mono">VERIFIED</div>
+        </div>
+
+        <div class="text-center sm:text-right space-y-1">
+          <div class="font-serif font-bold text-white text-sm">Dr. Raden H. Buana, Ph.D.</div>
+          <div class="text-[11px]">Chancellor • PT Buana Studios</div>
+        </div>
+      </div>
+
+      <div class="text-[10px] font-mono text-slate-500">
+        Cryptographic Hash: 0x8819f7a1c38e • Verified on buana.studio/verify
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • PT Buana Studios
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.BuanaState.getCurrentUser();
+      if (user) {
+        document.getElementById('diploma-student-name').innerText = user.name;
+        if (user.toaflScore) document.getElementById('diploma-toafl').innerText = `${user.toaflScore} / 600`;
+        if (user.toeflScore) document.getElementById('diploma-toefl').innerText = `${user.toeflScore} / 120`;
+      }
+    });
+  </script>
+</body>
+</html>

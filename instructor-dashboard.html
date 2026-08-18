@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty & Sensei Command Studio | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍🏫</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between">
+
+  <!-- Faculty Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-20 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-900/60 border border-amber-500/40 flex items-center justify-center text-amber-300 font-bold">
+          👨‍🏫
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Faculty & Sensei Studio</div>
+        </div>
+      </a>
+      
+      <nav class="hidden md:flex items-center gap-1 bg-brand-surface p-1 rounded-xl text-xs font-bold">
+        <a href="instructor-dashboard.html" class="px-3 py-1.5 rounded-lg bg-amber-500 text-brand-dark">Overview</a>
+        <a href="instructor-evaluations.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Grading & Feedback (3)</a>
+        <a href="instructor-mat-scanner.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Dojo QR Scanner 🥋</a>
+      </nav>
+    </div>
+
+    <!-- Instructor Profile -->
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <div class="text-xs font-extrabold text-white">Ust. Farhan Iskandar, Lc.</div>
+        <div class="text-[10px] text-amber-400">Head of Classical Linguistics</div>
+      </div>
+      <a href="login.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface hover:bg-slate-800 border border-white/10 text-slate-300">
+        Log Out
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Subnav Bar -->
+  <div class="md:hidden bg-brand-surface border-b border-white/10 px-4 py-2.5 flex items-center justify-between text-xs font-bold gap-2">
+    <a href="instructor-dashboard.html" class="text-amber-400">Overview</a>
+    <a href="instructor-evaluations.html" class="text-slate-300">Grading (3)</a>
+    <a href="instructor-mat-scanner.html" class="text-slate-300">QR Scanner</a>
+  </div>
+
+  <!-- Main Faculty Cockpit -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+    
+    <!-- Top Instructor Schedule Banner -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-amber-500/30 bg-gradient-to-r from-brand-navy via-slate-900 to-amber-950/40 shadow-2xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-wide">Upcoming Live Teaching Duty</span>
+          <h2 class="text-2xl font-extrabold text-white">Tonight at 19:30 WIB • Matan Al-Ajrumiyyah Live Halaqah</h2>
+          <p class="text-xs text-slate-300">128 registered students in Zoom Room A. 3 oral submissions pending your grading review.</p>
+        </div>
+        <a href="portal-classroom.html" class="px-6 py-3 rounded-xl font-extrabold text-xs text-brand-dark bg-amber-400 hover:bg-amber-300 text-center transition-colors">
+          Launch Instructor Studio 🎙️
+        </a>
+      </div>
+    </div>
+
+    <!-- Metrics Overview -->
+    <div class="grid sm:grid-cols-3 gap-6">
+      
+      <div class="card-glass rounded-2xl p-6 border border-white/10 space-y-2">
+        <span class="text-xs font-bold text-slate-400">Active Cohort Students</span>
+        <div class="text-3xl font-black text-white font-mono">128 Students</div>
+        <div class="text-xs text-emerald-400 font-bold">96.4% Attendance Rate</div>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-purple-500/30 space-y-2">
+        <span class="text-xs font-bold text-purple-400">Pending Oral & Written Submissions</span>
+        <div class="text-3xl font-black text-purple-300 font-mono">3 Pending</div>
+        <a href="instructor-evaluations.html" class="inline-block text-xs font-bold text-purple-400 hover:underline">
+          Grade Student Submissions →
+        </a>
+      </div>
+
+      <div class="card-glass rounded-2xl p-6 border border-amber-500/30 space-y-2">
+        <span class="text-xs font-bold text-amber-400">Next Bandung Mat Session</span>
+        <div class="text-xl font-extrabold text-white">Saturday 08:00 WIB</div>
+        <div class="text-xs text-slate-300">16 / 20 Tatami Slots Booked</div>
+      </div>
+
+    </div>
+
+    <!-- Active Cohort Quick Overview Table -->
+    <div class="card-glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="text-lg font-extrabold text-white">Student Cohort Performance Monitor</h3>
+        <span class="text-xs text-slate-400">Fall 2026 Batch</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400">
+              <th class="pb-3">Student Name</th>
+              <th class="pb-3">Track</th>
+              <th class="pb-3">TOAFL</th>
+              <th class="pb-3">TOEFL</th>
+              <th class="pb-3">Progress</th>
+              <th class="pb-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5" id="faculty-students-tbody">
+            <tr>
+              <td class="py-3.5 font-bold text-white">Zayd Al-Harithi</td>
+              <td class="py-3.5 text-slate-300">Scholar-Warrior Fellowship</td>
+              <td class="py-3.5 font-mono text-purple-400 font-bold">540 / 600</td>
+              <td class="py-3.5 font-mono text-blue-400 font-bold">108 / 120</td>
+              <td class="py-3.5 text-emerald-400 font-bold">84%</td>
+              <td class="py-3.5 text-right"><a href="instructor-evaluations.html" class="text-amber-400 hover:underline">Review Note</a></td>
+            </tr>
+            <tr>
+              <td class="py-3.5 font-bold text-white">Aisyah Humaira</td>
+              <td class="py-3.5 text-slate-300">TOAFL Arabic Intensive</td>
+              <td class="py-3.5 font-mono text-purple-400 font-bold">580 / 600</td>
+              <td class="py-3.5 font-mono text-slate-500">—</td>
+              <td class="py-3.5 text-emerald-400 font-bold">92%</td>
+              <td class="py-3.5 text-right"><a href="instructor-evaluations.html" class="text-amber-400 hover:underline">Review Note</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • Faculty Studio • PT Buana Studios
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+</body>
+</html>

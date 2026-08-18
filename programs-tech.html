@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack & Cloud Bootcamp | BUANA ACADEMY</title>
+  <meta name="description" content="Build resilient systems. Deploy real products. Learn Linux cloud architecture, modern web development, and ethical AI tooling at Buana Academy.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              blue: '#2563eb'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-brand-navy/95 border-b border-white/10 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-900/60 border border-blue-500/40 flex items-center justify-center text-blue-300 font-bold text-lg font-mono">
+          &lt;/&gt;
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-white font-sans">BUANA ACADEMY</div>
+          <div class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Engineering Faculty</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-xs font-semibold text-slate-300 hover:text-white">← Overview</a>
+        <a href="#waitlist" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-950/50 transition-all">
+          Join Batch 2 Waitlist
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="py-20 bg-gradient-to-b from-brand-navy to-brand-dark border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 text-center space-y-6">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-950/80 border border-blue-500/40 text-blue-300 text-xs font-extrabold uppercase">
+        Software Engineering & Cloud Infrastructure
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+        Build Resilient Systems.<br>
+        <span class="text-blue-400">Deploy Real Products.</span>
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+        Engineered for builders who want to create high-scale digital platforms with Islamic ethics, modern cloud engineering (Linux/Docker), fullstack frameworks (Laravel/TypeScript), and AI tool integration.
+      </p>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <a href="#waitlist" class="px-8 py-4 rounded-xl text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-500 shadow-xl transition-all">
+          Join Batch 2 Priority List
+        </a>
+        <a href="index.html" class="px-8 py-4 rounded-xl text-sm font-bold text-slate-200 bg-brand-surface hover:bg-slate-800 border border-white/10 transition-all">
+          Explore Language & Sharia Tracks
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Pillars -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <div class="card-glass rounded-3xl p-7 border border-white/10 space-y-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-900/60 text-blue-300 flex items-center justify-center text-xl font-bold font-mono">
+          01
+        </div>
+        <h3 class="text-xl font-extrabold text-white">Linux & Cloud DevOps</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Server administration, Docker containerization, CI/CD pipelines, database clustering (PostgreSQL/Redis), and automated cloud scaling.
+        </p>
+      </div>
+
+      <div class="card-glass rounded-3xl p-7 border border-white/10 space-y-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-900/60 text-emerald-300 flex items-center justify-center text-xl font-bold font-mono">
+          02
+        </div>
+        <h3 class="text-xl font-extrabold text-white">Full-Stack Craftsmanship</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Modern web architectures with Laravel, TypeScript, RESTful API design, payment gateways (Xendit/Midtrans), and real-time WebSockets.
+        </p>
+      </div>
+
+      <div class="card-glass rounded-3xl p-7 border border-white/10 space-y-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-900/60 text-purple-300 flex items-center justify-center text-xl font-bold font-mono">
+          03
+        </div>
+        <h3 class="text-xl font-extrabold text-white">AI Alignment & Systems Ethics</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Building AI-assisted tooling, prompt architectures, and applying Islamic ethical boundaries (*Fiqh al-Muamalat*) to software products.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Waitlist Form -->
+  <section id="waitlist" class="py-20 max-w-3xl mx-auto px-4">
+    <div class="card-glass rounded-3xl p-8 border border-blue-500/40 space-y-6">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Admissions Notice</span>
+        <h3 class="text-2xl font-extrabold text-white">Join the Batch 2 Tech Bootcamp Waitlist</h3>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Batch 1 is currently full. Register your early interest to receive syllabus updates and early-bird scholarship access for Batch 2.
+        </p>
+      </div>
+
+      <form onsubmit="handleWaitlistSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Full Name</label>
+          <input type="text" id="tech-name" required placeholder="e.g. Tariq Al-Mansoor" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Email Address</label>
+          <input type="email" id="tech-email" required placeholder="tariq@example.com" class="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400">
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl font-extrabold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-xl transition-all">
+          Join Priority Waitlist 💻
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-white/10 py-10 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 Buana Academy • Engineering Faculty • PT Buana Studios</div>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="pricing.html" class="hover:text-white">Tuition</a>
+        <a href="portal-classroom.html" class="text-blue-300 font-bold hover:underline">Student Classroom</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/buana-state.js"></script>
+  <script src="js/buana-i18n.js"></script>
+  <script>
+    function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('tech-name').value;
+      alert(`Thank you, ${name}! You have been added to the Batch 2 Tech Bootcamp priority waitlist. Our engineering team will contact you soon.`);
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

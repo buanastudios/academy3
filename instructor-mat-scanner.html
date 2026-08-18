@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatami Mat QR Check-In Scanner | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📲</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0b1329',
+              dark: '#060a17',
+              surface: '#0f1b38',
+              card: '#132247',
+              teal: '#0d7e63',
+              amber: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-glass { background: rgba(19, 34, 71, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .scanner-line {
+      animation: scan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes scan {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(180px); }
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-brand-navy border-b border-white/10 h-16 px-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="instructor-dashboard.html" class="text-xs font-bold text-slate-300 hover:text-white">← Studio</a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs font-extrabold text-white">Bandung Tatami QR Scanner</span>
+    </div>
+
+    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+      Camera Active
+    </span>
+  </header>
+
+  <!-- Scanner Workspace -->
+  <main class="max-w-md mx-auto px-4 py-8 w-full space-y-6 text-center">
+    
+    <div class="space-y-1">
+      <h2 class="text-xl font-extrabold text-white">Scan Student Dojo Pass</h2>
+      <p class="text-xs text-slate-400">Position the QR code from the student's mobile portal inside the frame.</p>
+    </div>
+
+    <!-- Viewfinder Simulation -->
+    <div class="card-glass rounded-3xl p-6 border-2 border-amber-500/40 relative overflow-hidden shadow-2xl">
+      <div class="w-60 h-60 mx-auto bg-slate-950 rounded-2xl border border-white/20 relative flex flex-col items-center justify-center p-4">
+        
+        <!-- Animated Scanner Beam -->
+        <div class="absolute top-4 left-4 right-4 h-0.5 bg-emerald-400 shadow-lg shadow-emerald-400 scanner-line"></div>
+        
+        <div class="text-5xl opacity-40 mb-2">📷</div>
+        <div class="text-[10px] font-mono text-slate-500 uppercase">Aligning QR Optical Matrix</div>
+      </div>
+
+      <div class="pt-4 flex flex-col gap-2">
+        <button onclick="simulateScan('BUANA-2026-8819')" class="w-full py-3 rounded-xl font-extrabold text-xs text-brand-dark bg-amber-400 hover:bg-amber-300 transition-all shadow-lg">
+          Simulate Scan: Zayd Al-Harithi (BUANA-8819)
+        </button>
+        <button onclick="simulateScan('BUANA-2026-8821')" class="w-full py-3 rounded-xl font-extrabold text-xs text-white bg-brand-surface hover:bg-slate-800 border border-white/10 transition-all">
+          Simulate Scan: Irfan Suryanegara (BUANA-8821)
+        </button>
+      </div>
+    </div>
+
+    <!-- Instant Check-in Verification Card -->
+    <div id="checkin-result" class="hidden card-glass rounded-3xl p-6 border border-emerald-500/50 space-y-3 animate-in fade-in zoom-in">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-2xl font-bold">
+        ✓
+      </div>
+      <div class="text-base font-extrabold text-white" id="res-name">Zayd Al-Harithi</div>
+      <div class="text-xs text-slate-300" id="res-detail">Blue Belt (4 Stripes) • Mat Pass Verified</div>
+      <div class="text-[11px] font-mono text-emerald-400 font-bold">+2.0 Training Hours Logged!</div>
+    </div>
+
+  </main>
+
+  <footer class="bg-brand-navy border-t border-white/10 py-4 text-center text-xs text-slate-400">
+    © 2026 Buana Academy • Sensei Studio
+  </footer>
+
+  <script>
+    function simulateScan(studentId) {
+      document.getElementById('checkin-result').classList.remove('hidden');
+      if (studentId === 'BUANA-2026-8819') {
+        document.getElementById('res-name').innerText = 'Zayd Al-Harithi (BUANA-2026-8819)';
+        document.getElementById('res-detail').innerText = 'Scholar-Warrior Pass • Blue Belt (4 Stripes)';
+      } else {
+        document.getElementById('res-name').innerText = 'Irfan Suryanegara (BUANA-2026-8821)';
+        document.getElementById('res-detail').innerText = 'Bandung Dojo Monthly Pass • White Belt (2 Stripes)';
+      }
+      alert('Student Checked In! Session recorded in Bandung Tatami log.');
+    }
+  </script>
+</body>
+</html>
