@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Academic Certificate | Zad Academy</title>
+  
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#9c6c32">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  
+  <style>
+    .cert-page-wrapper {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    .cert-actions-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .cert-document-frame {
+      background: #ffffff;
+      border: 12px solid #9c6c32;
+      border-radius: 8px;
+      padding: 3.5rem 3rem;
+      box-shadow: 0 15px 35px rgba(94, 58, 29, 0.15);
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(186, 140, 70, 0.03) 0%, transparent 80%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg' opacity='0.02'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='%239c6c32'/%3E%3C/svg%3E");
+    }
+    .cert-inner-border {
+      border: 2px dashed #ba8c46;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .cert-logo-header {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 1rem auto;
+    }
+    .cert-ar-header {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #9c6c32;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+    .cert-en-header {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #5e3a1d;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .cert-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: #78350f;
+      margin-bottom: 1.5rem;
+    }
+    .cert-award-statement {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 0.75rem;
+    }
+    .cert-student-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #ba8c46;
+      display: inline-block;
+      padding: 0 2rem 0.35rem 2rem;
+    }
+    .cert-body-p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 1rem auto 2rem auto;
+    }
+    .cert-signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .sign-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .sign-name {
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 0.4rem;
+    }
+    .sign-seal {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid #ba8c46;
+      color: #ba8c46;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .btn-print-cert {
+      padding: 0.6rem 1.25rem;
+      background: #9c6c32;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      .cert-actions-top, .zad-lms-header, .zad-lms-footer { display: none !important; }
+      .cert-document-frame { box-shadow: none; border-width: 6px; }
+    }
+  </style>
+</head>
+<body class="zad-lms-body">
+
+  <div class="cert-page-wrapper">
+    <div class="cert-actions-top">
+      <a href="dashboard.html" style="color: #9c6c32; font-weight: 700; text-decoration: none;">← Return to Student LMS</a>
+      <button class="btn-print-cert" onclick="window.print()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        Print / Download Certificate PDF
+      </button>
+    </div>
+
+    <div class="cert-document-frame">
+      <div class="cert-inner-border">
+        
+        <div class="cert-logo-header">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#9c6c32" stroke-width="3" />
+            <path d="M22 68C32 64 45 66 50 71C55 66 68 64 78 68V72C68 68 55 70 50 75C45 70 32 68 22 72V68Z" fill="#9c6c32"/>
+            <rect x="47" y="24" width="6.5" height="6.5" transform="rotate(45 47 24)" fill="#9c6c32"/>
+            <path d="M33 58C33 58 35 48 42 43C46 40 50 39 50 34V60M50 42C54 38 61 36 67 40C72 43 72 49 68 53C64 57 58 58 50 58H33" stroke="#9c6c32" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 32V60" stroke="#9c6c32" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="cert-ar-header">برنامج أكاديمية زاد للعلوم الإسلامية</div>
+        <div class="cert-en-header">ZAD ACADEMY OF ISLAMIC STUDIES</div>
+        <div class="cert-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+        <div class="cert-award-statement">This is to certify that participant</div>
+        <div id="cert-student-display" class="cert-student-name">Brother Zayd Al-Harithi</div>
+
+        <p class="cert-body-p">
+          Has successfully fulfilled all weekly academic requirements, video lecture hours, interactive quizzes, and assessments across the Seven Disciplines of Islamic Knowledge with Distinction (Mumtaz).
+        </p>
+
+        <div class="cert-signatures-grid">
+          <div class="sign-col">
+            <span>Academic Affairs</span>
+            <span class="sign-name">Dean of Curriculum</span>
+            <span style="font-size: 0.72rem; color: #94a3b8;">Zad Academy</span>
+          </div>
+
+          <div class="sign-col">
+            <div class="sign-seal">
+              <span>Official</span>
+              <span>Verified</span>
+              <span>2026</span>
+            </div>
+          </div>
+
+          <div class="sign-col">
+            <span>Authentication ID</span>
+            <span id="cert-id-display" class="sign-name">ZAD-2026-M8492</span>
+            <span style="font-size: 0.72rem; color: #166534;">✓ Verified on Turso SQLite</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const userStr = localStorage.getItem('zad_current_user') || localStorage.getItem('buana_current_user');
+      if (userStr) {
+        try {
+          const user = JSON.parse(userStr);
+          document.getElementById('cert-student-display').innerText = user.name || "Participant";
+          document.getElementById('cert-id-display').innerText = user.studentId || "ZAD-2026-M8492";
+        } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Zad Academy - برامج أكاديمية زاد",
+  "short_name": "Zad Academy",
+  "description": "Comprehensive Islamic Studies Learning Management System - Zad Academy",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#9c6c32",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%239c6c32'/><circle cx='50' cy='50' r='44' stroke='%23ffffff' stroke-width='2'/><path d='M22 68C32 64 45 66 50 71C55 66 68 64 78 68V72C68 68 55 70 50 75C45 70 32 68 22 72V68Z' fill='%23ffffff'/><rect x='47' y='24' width='6.5' height='6.5' transform='rotate(45 47 24)' fill='%23ffffff'/><path d='M33 58C33 58 35 48 42 43C46 40 50 39 50 34V60M50 42C54 38 61 36 67 40C72 43 72 49 68 53C64 57 58 58 50 58H33' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 32V60' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

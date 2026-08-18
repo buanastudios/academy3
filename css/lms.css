@@ -1,0 +1,1128 @@
+/* ==========================================================================
+   BUANA ACADEMY - LMS (LEARNING MANAGEMENT SYSTEM) STYLESHEET
+   Powered by BUANA STUDIOS (http://buana.studio)
+   Includes Immersive TOAFL (Arabic) & TOEFL (English) Framework
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+
+:root {
+  --primary-navy: #13294b;
+  --primary-navy-dark: #0b1a30;
+  --primary-navy-light: #1e3e70;
+  
+  --brand-teal: #0d7e63;
+  --brand-teal-dark: #095946;
+  --brand-teal-light: #14a07e;
+  --brand-teal-subtle: #e6f7f2;
+  
+  --accent-gold: #c2882b;
+  --accent-gold-light: #dfa84f;
+  --accent-gold-subtle: #fcf6ea;
+
+  --lang-toafl: #9333ea;
+  --lang-toafl-light: #f3e8ff;
+  --lang-toefl: #2563eb;
+  --lang-toefl-light: #eff6ff;
+  
+  --bg-app: #f1f5f9;
+  --bg-sidebar: #0b1a30;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --text-white: #ffffff;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(19, 41, 75, 0.08);
+  --shadow-lg: 0 10px 30px rgba(19, 41, 75, 0.12);
+  
+  --sidebar-width: 280px;
+  --header-height: 70px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.lms-body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   LMS SIDEBAR
+   ========================================================================== */
+.lms-sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand-symbol {
+  width: 38px;
+  height: 38px;
+  background: var(--brand-teal);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.sidebar-brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.sidebar-brand-name span {
+  color: #34d399;
+}
+
+/* User Card in Sidebar */
+.sidebar-user-card {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-info-text {
+  overflow: hidden;
+}
+
+.user-display-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.user-student-id {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Navigation List */
+.sidebar-nav-container {
+  flex: 1;
+  padding: 1.25rem 0.75rem;
+  overflow-y: auto;
+}
+
+.nav-section-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  font-weight: 700;
+  padding: 0 0.75rem 0.5rem;
+}
+
+.lms-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lms-nav-item button,
+.lms-nav-item a {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.lms-nav-item button:hover,
+.lms-nav-item a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.lms-nav-item.active button {
+  background: var(--brand-teal);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(13, 126, 99, 0.3);
+}
+
+.sidebar-footer-actions {
+  padding: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-sidebar-secondary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-sidebar-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* ==========================================================================
+   LMS MAIN WORKSPACE
+   ========================================================================== */
+.lms-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top Navigation Bar */
+.lms-topbar {
+  height: var(--header-height);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--primary-navy);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.breadcrumb-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Islamic Prayer Times Pill */
+.prayer-times-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-teal);
+}
+
+.prayer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-teal);
+}
+
+/* Content Viewport */
+.lms-content-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.lms-view-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.lms-view-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   VIEW: DASHBOARD OVERVIEW & LANGUAGE PROFICIENCY TRACKER
+   ========================================================================== */
+.dash-welcome-banner {
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--brand-teal) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-welcome-banner::before {
+  content: '﷽';
+  position: absolute;
+  right: 2rem;
+  bottom: -1rem;
+  font-family: 'Amiri', serif;
+  font-size: 7rem;
+  color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.dash-welcome-text h2 {
+  font-size: 1.75rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.dash-welcome-text p {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  max-width: 600px;
+}
+
+/* Dashboard Stats Grid */
+.dash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dash-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--brand-teal-subtle);
+  color: var(--brand-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-stat-info h4 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.dash-stat-info span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Dual Language Mastery Widget */
+.language-mastery-card {
+  background: linear-gradient(135deg, #ffffff 0%, #faf8ff 100%);
+  border: 1.5px solid #e9d5ff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(147, 51, 234, 0.06);
+}
+
+.lang-mastery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.lang-tag-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lang-grid-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.score-progress-box {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.score-progress-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.score-bar-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+
+/* 2-Col Dashboard Layout */
+.dash-columns-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.75rem;
+}
+
+.dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.75rem;
+}
+
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dash-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Enrolled Subjects List */
+.enrolled-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.enrolled-course-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--bg-app);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--course-color, var(--brand-teal));
+  transition: transform 0.2s;
+}
+
+.enrolled-course-item:hover {
+  transform: translateX(4px);
+}
+
+.enrolled-course-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.course-code-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  color: var(--primary-navy);
+}
+
+.course-item-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+.course-item-arabic {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  direction: rtl;
+}
+
+/* Daily Hadith Box */
+.daily-hadith-box {
+  background: linear-gradient(135deg, var(--accent-gold-subtle), #ffffff);
+  border: 1px solid rgba(194, 136, 43, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.hadith-arabic-mini {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  color: var(--primary-navy);
+  direction: rtl;
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+}
+
+.hadith-english-mini {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   VIEW: CLASSROOM & VIDEO PLAYER
+   ========================================================================== */
+.classroom-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 1.75rem;
+  height: 100%;
+}
+
+.video-player-container {
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.25rem;
+  aspect-ratio: 16/9;
+  position: relative;
+}
+
+.video-player-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.lesson-meta-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.lesson-meta-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.lesson-title-display {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+/* Immersive Chapter Test Launcher Action Bar */
+.post-lesson-test-actions {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.test-actions-group {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-test-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-test-subject {
+  background: var(--primary-navy);
+  color: #ffffff;
+}
+
+.btn-test-subject:hover {
+  background: var(--primary-navy-dark);
+  transform: translateY(-1px);
+}
+
+.btn-test-toafl {
+  background: var(--lang-toafl);
+  color: #ffffff;
+}
+
+.btn-test-toafl:hover {
+  background: #7e22ce;
+  transform: translateY(-1px);
+}
+
+.btn-test-toefl {
+  background: var(--lang-toefl);
+  color: #ffffff;
+}
+
+.btn-test-toefl:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.lesson-tabs-nav {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+}
+
+.lesson-tab-btn {
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.lesson-tab-btn.active {
+  color: var(--brand-teal);
+  border-bottom-color: var(--brand-teal);
+}
+
+.lesson-tab-pane {
+  display: none;
+}
+
+.lesson-tab-pane.active {
+  display: block;
+}
+
+/* Student Personal Notes Box */
+.notes-textarea {
+  width: 100%;
+  height: 140px;
+  padding: 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 0.75rem;
+}
+
+.notes-textarea:focus {
+  border-color: var(--brand-teal);
+}
+
+/* Classroom Modules Syllabus Sidebar */
+.syllabus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+}
+
+.syllabus-header {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+}
+
+.syllabus-modules-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.syllabus-lesson-item {
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.syllabus-lesson-item:hover {
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+
+.syllabus-lesson-item.active {
+  background: var(--brand-teal-subtle);
+  border-color: var(--brand-teal);
+}
+
+.lesson-status-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  margin-top: 0.1rem;
+}
+
+.syllabus-lesson-item.completed .lesson-status-icon {
+  background: var(--brand-teal);
+  border-color: var(--brand-teal);
+  color: #fff;
+}
+
+.lesson-item-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  line-height: 1.35;
+}
+
+.lesson-item-dur {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   VIEW: QUIZ & TOAFL / TOEFL IMMERSION ENGINE
+   ========================================================================== */
+.quiz-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.quiz-header-banner {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quiz-progress-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-teal);
+  background: var(--brand-teal-subtle);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+.quiz-progress-pill.toafl {
+  color: #9333ea;
+  background: #f3e8ff;
+}
+
+.quiz-progress-pill.toefl {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.question-block {
+  margin-bottom: 2rem;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-app);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.quiz-option-label:hover {
+  background: #ffffff;
+  border-color: var(--brand-teal);
+}
+
+.quiz-option-label input[type="radio"] {
+  accent-color: var(--brand-teal);
+  width: 18px;
+  height: 18px;
+}
+
+.quiz-explanation-box {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-teal);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.quiz-results-card {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.score-badge-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--brand-teal-subtle);
+  color: var(--brand-teal);
+  font-size: 2.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  border: 4px solid var(--brand-teal);
+}
+
+/* ==========================================================================
+   VIEW: CERTIFICATE GENERATOR & DUAL LANGUAGE ENDORSEMENT
+   ========================================================================== */
+.certificate-preview-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 12px solid #13294b;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  padding: 3.5rem 3rem;
+  position: relative;
+  text-align: center;
+  background-image: radial-gradient(rgba(19, 41, 75, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.cert-inner-border {
+  border: 2px solid var(--accent-gold);
+  padding: 2.5rem;
+  position: relative;
+}
+
+.cert-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 2.2rem;
+  color: var(--primary-navy);
+  margin-bottom: 1.5rem;
+}
+
+.cert-main-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.cert-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.cert-awarded-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.cert-recipient-name {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--brand-teal-dark);
+  border-bottom: 2px solid var(--accent-gold);
+  display: inline-block;
+  padding: 0 2rem 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-description {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  max-width: 680px;
+  margin: 0 auto 2rem;
+}
+
+/* Dual Language Fluency Stamp Box */
+.cert-language-badges-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  text-align: left;
+}
+
+.cert-lang-badge {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+.cert-lang-badge-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--primary-navy);
+  margin-bottom: 0.25rem;
+}
+
+.cert-lang-score {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.cert-signatures-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.cert-sig-block {
+  text-align: center;
+}
+
+.sig-line {
+  width: 180px;
+  height: 1px;
+  background: #64748b;
+  margin: 0.5rem auto;
+}
+
+.cert-gold-seal {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #c2882b);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(194, 136, 43, 0.4);
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-align: center;
+  border: 4px dashed #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE LMS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .classroom-layout {
+    grid-template-columns: 1fr;
+  }
+  .syllabus-card {
+    height: auto;
+  }
+  .dash-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dash-columns-grid {
+    grid-template-columns: 1fr;
+  }
+  .lang-grid-scores {
+    grid-template-columns: 1fr;
+  }
+  .cert-language-badges-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .lms-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+  
+  .lms-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .lms-topbar {
+    padding: 0 1rem;
+  }
+  
+  .prayer-times-widget {
+    display: none;
+  }
+  
+  .dash-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .post-lesson-test-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

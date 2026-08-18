@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buana LMS Classroom | with TOAFL & TOEFL Immersion • by BUANA STUDIOS</title>
+  <meta name="description" content="Buana Academy Learning Management System - Online Islamic Studies Classroom with integrated TOAFL and TOEFL language testing powered by Buana Studios (http://buana.studio).">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/lms.css">
+</head>
+<body class="lms-body">
+
+  <!-- LMS Sidebar -->
+  <aside class="lms-sidebar">
+    <div>
+      <!-- Sidebar Header -->
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand-symbol" style="text-decoration:none;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </a>
+        <div>
+          <a href="index.html" class="sidebar-brand-name" style="text-decoration:none;">BUANA <span>LMS</span></a>
+          <div>
+            <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; text-transform: uppercase; text-decoration: underline;">by BUANA STUDIOS</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Profile Badge -->
+      <div class="sidebar-user-card">
+        <div id="user-avatar-display" class="user-avatar-circle">Z</div>
+        <div class="user-info-text">
+          <div id="user-name-display" class="user-display-name">Zayd Al-Harithi</div>
+          <div id="user-id-display" class="user-student-id">BUANA-2026-M8492 • Sem 1</div>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <div class="sidebar-nav-container">
+        <div class="nav-section-title">Academic Portal</div>
+        <ul class="lms-nav-list">
+          <li class="lms-nav-item active">
+            <button data-view-target="dashboard">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              Dashboard & Fluency
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="courses">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              The 7 Subjects
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="classroom">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Classroom & Tests
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="quizzes">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              TOAFL & TOEFL Tests
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="schedule">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Academic Calendar
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="forum">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              Discussion Forum
+            </button>
+          </li>
+          <li class="lms-nav-item">
+            <button data-view-target="certificate">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+              Graduation Certificate
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sidebar Footer Actions -->
+    <div class="sidebar-footer-actions">
+      <a href="index.html" class="btn-sidebar-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Landing Page
+      </a>
+      <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" class="btn-sidebar-secondary" style="color:#34d399;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        buana.studio ↗
+      </a>
+      <button id="btn-logout" class="btn-sidebar-secondary" style="color: #f87171;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- LMS Main Workspace -->
+  <main class="lms-workspace">
+    
+    <!-- Top Bar -->
+    <header class="lms-topbar">
+      <div class="topbar-left">
+        <button id="mobile-sidebar-toggle" class="mobile-menu-btn" aria-label="Toggle menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div id="topbar-breadcrumb" class="breadcrumb-title">Student Dashboard & Fluency</div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Prayer Times Pill -->
+        <div class="prayer-times-widget">
+          <div class="prayer-dot"></div>
+          <span id="current-prayer-text">Next: Dhuhr 12:15 PM</span>
+          <span style="opacity: 0.4;">|</span>
+          <span id="hijri-date-text">Safar 1448 AH</span>
+        </div>
+
+        <button class="btn btn-primary btn-sm" onclick="startQuiz('toafl-aqd-1-1')">
+          Take TOAFL Test
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Viewport -->
+    <div class="lms-content-viewport">
+      
+      <!-- ==========================================
+           VIEW 1: DASHBOARD OVERVIEW & LANGUAGE PROFICIENCY
+           ========================================== -->
+      <section id="view-dashboard" class="lms-view-section active">
+        
+        <!-- Welcome Banner -->
+        <div class="dash-welcome-banner">
+          <div class="dash-welcome-text">
+            <h2>Welcome to Buana Academy Classroom</h2>
+            <p>You are actively enrolled in <strong>Semester 1</strong> with integrated <strong>TOAFL (Arabic) & TOEFL (English)</strong> language immersion. Complete chapters and tests to boost your language scores.</p>
+          </div>
+        </div>
+
+        <!-- Dual Language Competency Tracker Widget -->
+        <div class="language-mastery-card">
+          <div class="lang-mastery-header">
+            <div>
+              <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 0.2rem;">
+                Dual-Language Immersion & Competency Status
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Standardized evaluations tested automatically at the end of each subject chapter.
+              </p>
+            </div>
+            <span id="dash-cefr-pill" class="lang-tag-pill" style="background:#f3e8ff; color:#9333ea;">
+              CEFR B2 (Upper-Intermediate)
+            </span>
+          </div>
+
+          <div class="lang-grid-scores">
+            <!-- TOAFL Arabic Meter -->
+            <div class="score-progress-box">
+              <div class="score-progress-title">
+                <span style="font-weight: 800; font-size: 0.9rem; color: #9333ea;">📜 TOAFL (Arabic Proficiency)</span>
+                <span id="dash-toafl-val" style="font-weight: 800; font-size: 0.95rem; color: var(--primary-navy);">540 / 600</span>
+              </div>
+              <div class="score-bar-track">
+                <div id="dash-toafl-fill" class="score-bar-fill" style="width: 90%; background: linear-gradient(90deg, #c084fc, #9333ea);"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#64748b;">
+                <span>Grammar (Nahw/Sarf) & Roots</span>
+                <span style="font-weight:700; color:#9333ea;">Level C1 Target</span>
+              </div>
+            </div>
+
+            <!-- TOEFL Academic English Meter -->
+            <div class="score-progress-box">
+              <div class="score-progress-title">
+                <span style="font-weight: 800; font-size: 0.9rem; color: #2563eb;">🌐 TOEFL (Academic English)</span>
+                <span id="dash-toefl-val" style="font-weight: 800; font-size: 0.95rem; color: var(--primary-navy);">108 / 120</span>
+              </div>
+              <div class="score-bar-track">
+                <div id="dash-toefl-fill" class="score-bar-fill" style="width: 90%; background: linear-gradient(90deg, #60a5fa, #2563eb);"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#64748b;">
+                <span>Theological Nomenclature & Syntax</span>
+                <span style="font-weight:700; color:#2563eb;">Academic Fluent Target</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div class="dash-stat-info">
+              <h4>7 Subjects</h4>
+              <span>Core Disciplines</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon" style="background: var(--accent-gold-subtle); color: var(--accent-gold);">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="dash-stat-info">
+              <h4>24 Lectures</h4>
+              <span>With TOAFL Drills</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon" style="background: #eff6ff; color: #2563eb;">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
+            </div>
+            <div class="dash-stat-info">
+              <h4>98% Grade</h4>
+              <span>Average Assessment</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon" style="background: #f5f3ff; color: #7c3aed;">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="dash-stat-info">
+              <h4>15 Hrs / Wk</h4>
+              <span>Study Pace</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Col Layout -->
+        <div class="dash-columns-grid">
+          
+          <!-- Left: Enrolled Courses List -->
+          <div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3 class="dash-card-title">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                  My Enrolled Subjects (Semester 1)
+                </h3>
+                <button class="btn btn-outline btn-sm" data-view-target="courses">View All</button>
+              </div>
+              <div id="dash-enrolled-courses" class="enrolled-courses-list">
+                <!-- Injected via js/lms.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Daily Hadith & Quick Tasks -->
+          <div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3 class="dash-card-title">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  Hadith of the Day
+                </h3>
+              </div>
+              <div class="daily-hadith-box">
+                <div class="hadith-arabic-mini">
+                  « إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى »
+                </div>
+                <div class="hadith-english-mini">
+                  "Actions are judged by intentions, and every person will get the reward according to what he has intended."
+                </div>
+                <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 700;">— Sahih al-Bukhari (1)</div>
+              </div>
+            </div>
+
+            <!-- Quick Quiz Callout -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3 class="dash-card-title">Chapter Immersion Drill</h3>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Complete this week's TOAFL Arabic and TOEFL English immersion drill to upgrade your competency index.</p>
+              <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <button class="btn btn-primary w-100" onclick="startQuiz('toafl-aqd-1-1')">
+                  📜 Launch TOAFL Arabic Drill (Aqeedah)
+                </button>
+                <button class="btn btn-outline w-100" onclick="startQuiz('toefl-aqd-1-1')">
+                  🌐 Launch TOEFL Academic English Drill
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           VIEW 2: COURSES CATALOG
+           ========================================== -->
+      <section id="view-courses" class="lms-view-section">
+        <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+          <h2 class="section-title">The Seven Core Islamic Disciplines</h2>
+          <p class="section-subtitle">Select any subject below to enter the classroom and view video lectures, bilingual TOAFL/TOEFL vocabulary, and syllabus outlines.</p>
+        </div>
+        <div id="courses-view-grid" class="subjects-grid">
+          <!-- Injected via js/lms.js -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           VIEW 3: CLASSROOM & CHAPTER IMMERSION
+           ========================================== -->
+      <section id="view-classroom" class="lms-view-section">
+        <div class="classroom-layout">
+          
+          <!-- Left: Video & Lesson Info -->
+          <div>
+            <!-- Video Player -->
+            <div class="video-player-container">
+              <iframe 
+                id="lesson-video-frame" 
+                src="https://www.youtube.com/embed/g2b9p2E8H_Y?autoplay=0" 
+                title="Lesson Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- Immersive Post-Lesson Assessment Action Bar -->
+            <div class="post-lesson-test-actions">
+              <div>
+                <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">
+                  Post-Chapter Immersion Tests
+                </span>
+                <div style="font-size:0.95rem; font-weight:800; color:var(--primary-navy);">
+                  Test Your Retention & Fluency Now:
+                </div>
+              </div>
+              <div class="test-actions-group">
+                <button id="btn-launch-lesson-test" class="btn-test-action btn-test-subject">
+                  📘 Chapter Quiz
+                </button>
+                <button id="btn-launch-toafl-test" class="btn-test-action btn-test-toafl">
+                  📜 TOAFL Arabic Drill
+                </button>
+                <button id="btn-launch-toefl-test" class="btn-test-action btn-test-toefl">
+                  🌐 TOEFL English Drill
+                </button>
+              </div>
+            </div>
+
+            <!-- Lesson Metadata Card -->
+            <div class="lesson-meta-card">
+              <div class="lesson-meta-header">
+                <div>
+                  <h3 id="classroom-lesson-title" class="lesson-title-display">Aqeedah: Introduction to Islamic Creed</h3>
+                  <div id="classroom-lesson-duration" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Duration: 32 mins</div>
+                </div>
+                <button id="btn-mark-completed" class="btn btn-primary btn-sm">
+                  Mark as Completed
+                </button>
+              </div>
+
+              <!-- Lesson Tabs -->
+              <div class="lesson-tabs-nav">
+                <button class="lesson-tab-btn active" onclick="switchLessonTab('overview', this)">Lesson Summary & Focus</button>
+                <button class="lesson-tab-btn" onclick="switchLessonTab('notes', this)">My Notes</button>
+                <button class="lesson-tab-btn" onclick="switchLessonTab('resources', this)">Downloads</button>
+              </div>
+
+              <!-- Tab Pane: Overview -->
+              <div id="tabpane-overview" class="lesson-tab-pane active">
+                <div id="lesson-desc-text">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Tab Pane: Notes -->
+              <div id="tabpane-notes" class="lesson-tab-pane">
+                <textarea id="student-lesson-notes" class="notes-textarea" placeholder="Type your personal lecture takeaways, reflections, and vocabulary notes here..."></textarea>
+                <button id="btn-save-notes" class="btn btn-navy btn-sm">Save Notes to Buana Profile</button>
+              </div>
+
+              <!-- Tab Pane: Resources -->
+              <div id="tabpane-resources" class="lesson-tab-pane">
+                <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:0.75rem 1rem; border-radius:8px; border:1px solid var(--border-color);">
+                    <span style="font-size:0.9rem; font-weight:700;">📄 Buana Lecture Summary & TOAFL Glossary (PDF)</span>
+                    <a href="#" onclick="alert('Downloading Buana Academy Course Notes & TOAFL Glossary PDF...'); return false;" class="btn btn-outline btn-sm">Download</a>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:0.75rem 1rem; border-radius:8px; border:1px solid var(--border-color);">
+                    <span style="font-size:0.9rem; font-weight:700;">📚 Recommended Classical Reading List & TOEFL Guide</span>
+                    <a href="#" onclick="alert('Downloading Reading List...'); return false;" class="btn btn-outline btn-sm">Download</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Syllabus Sidebar -->
+          <div>
+            <div class="syllabus-card">
+              <div class="syllabus-header">
+                <h4 style="font-size: 1rem; font-weight: 800; color: var(--primary-navy);">Semester 1 Modules</h4>
+              </div>
+              <div id="classroom-syllabus-list" class="syllabus-modules-list">
+                <!-- Injected via js/lms.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================
+           VIEW 4: ASSESSMENTS, TOAFL & TOEFL
+           ========================================== -->
+      <section id="view-quizzes" class="lms-view-section">
+        
+        <!-- Filter Tabs -->
+        <div style="display:flex; gap:0.6rem; margin-bottom: 2rem; flex-wrap: wrap;">
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn active" data-quiz-key="aqd-1-1">📘 Aqeedah 101 Quiz</button>
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn" data-quiz-key="toafl-aqd-1-1" style="color:#9333ea; border-color:#d8b4fe;">📜 TOAFL Arabic (Aqeedah)</button>
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn" data-quiz-key="toefl-aqd-1-1" style="color:#2563eb; border-color:#93c5fd;">🌐 TOEFL English (Aqeedah)</button>
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn" data-quiz-key="fqh-1-1">📘 Fiqh 101 Quiz</button>
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn" data-quiz-key="toafl-fqh-1-1" style="color:#9333ea; border-color:#d8b4fe;">📜 TOAFL Arabic (Fiqh)</button>
+          <button class="btn btn-outline btn-sm quiz-filter-tab-btn" data-quiz-key="toefl-fqh-1-1" style="color:#2563eb; border-color:#93c5fd;">🌐 TOEFL English (Fiqh)</button>
+        </div>
+
+        <div id="quiz-active-card" class="quiz-container">
+          <div class="quiz-header-banner">
+            <div>
+              <span id="quiz-badge-display" class="quiz-progress-pill">Knowledge Assessment</span>
+              <h3 id="quiz-title-display" style="font-size: 1.4rem; font-weight: 800; color: var(--primary-navy); margin-top: 0.5rem;">
+                Aqeedah 101: Foundations of Islamic Creed
+              </h3>
+            </div>
+          </div>
+
+          <div id="quiz-questions-body">
+            <!-- Questions rendered via js/lms.js -->
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+            <button class="btn btn-primary btn-lg" onclick="submitQuizAnswers()">
+              Submit Answers & Evaluate Fluency
+            </button>
+          </div>
+
+          <!-- Results Box -->
+          <div id="quiz-results-container" class="quiz-results-card" style="display:none; margin-top:2.5rem; border-top:2px dashed var(--border-color); padding-top:2rem;">
+            <div id="quiz-score-badge" class="score-badge-circle">100%</div>
+            <h4 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 0.5rem;">Assessment Completed!</h4>
+            <p id="quiz-result-summary" style="font-size: 0.95rem; color: var(--text-muted); max-width: 500px; margin: 0 auto;"></p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           VIEW 5: ACADEMIC SCHEDULE
+           ========================================== -->
+      <section id="view-schedule" class="lms-view-section">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3 class="dash-card-title">2026 Academic Calendar & Live Sessions</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+              <thead>
+                <tr style="background: #f8fafc; border-bottom: 2px solid var(--border-color);">
+                  <th style="padding: 1rem;">Week</th>
+                  <th style="padding: 1rem;">Subject</th>
+                  <th style="padding: 1rem;">Lesson Topic</th>
+                  <th style="padding: 1rem;">Immersion Checks</th>
+                  <th style="padding: 1rem;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 1rem; font-weight: 700;">Week 1</td>
+                  <td style="padding: 1rem; color: #1e538c; font-weight: 700;">Aqeedah</td>
+                  <td style="padding: 1rem;">Intro to Islamic Creed & Significance</td>
+                  <td style="padding: 1rem;">Aqeedah Quiz + TOAFL 1</td>
+                  <td style="padding: 1rem;"><span style="color: #10b981; font-weight: 700;">✓ Completed</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 1rem; font-weight: 700;">Week 2</td>
+                  <td style="padding: 1rem; color: #0d7e63; font-weight: 700;">Fiqh</td>
+                  <td style="padding: 1rem;">Purification, Water Rules, and Wudu</td>
+                  <td style="padding: 1rem;">Fiqh Quiz + TOEFL 1</td>
+                  <td style="padding: 1rem;"><span style="color: #10b981; font-weight: 700;">✓ Completed</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 1rem; font-weight: 700;">Week 3</td>
+                  <td style="padding: 1rem; color: #a85d1e; font-weight: 700;">Seerah</td>
+                  <td style="padding: 1rem;">Arabia Before Islam & Birth of Prophet ﷺ</td>
+                  <td style="padding: 1rem;">Seerah Quiz + TOAFL 2</td>
+                  <td style="padding: 1rem;"><span style="color: #d97706; font-weight: 700;">In Progress</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 1rem; font-weight: 700;">Week 4</td>
+                  <td style="padding: 1rem; color: #2563eb; font-weight: 700;">Tafsir</td>
+                  <td style="padding: 1rem;">Surah Al-Fatihah In-Depth Exegesis</td>
+                  <td style="padding: 1rem;">Tafsir Quiz + TOEFL 2</td>
+                  <td style="padding: 1rem;"><span style="color: #64748b;">Upcoming</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           VIEW 6: DISCUSSION FORUM
+           ========================================== -->
+      <section id="view-forum" class="lms-view-section">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3 class="dash-card-title">Ask the Buana Studios Academic Faculty</h3>
+          </div>
+          <form id="forum-new-question-form" style="display:flex; flex-direction:column; gap:1rem; margin-bottom: 2rem;">
+            <div style="display:flex; gap:1rem;">
+              <select id="forum-subject-select" style="padding:0.75rem; border-radius:8px; border:1.5px solid var(--border-color); font-weight:600; outline:none;">
+                <option value="aqeedah">Aqeedah</option>
+                <option value="fiqh">Fiqh</option>
+                <option value="seerah">Seerah</option>
+                <option value="tafsir">Tafsir</option>
+                <option value="hadith">Hadith</option>
+                <option value="tarbiyah">Tarbiyah</option>
+                <option value="arabic">Arabic</option>
+              </select>
+              <input id="forum-question-input" type="text" placeholder="Type your academic, linguistic, or fiqh query here..." style="flex:1; padding:0.75rem 1rem; border-radius:8px; border:1.5px solid var(--border-color); outline:none;" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Post Question to Forum</button>
+          </form>
+        </div>
+
+        <div id="forum-threads-list">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <span class="subject-badge-pill" style="background:#e6f7f2; color:#0d7e63;">FIQH</span>
+              <span style="font-size:0.8rem; color:#94a3b8;">Posted 2 hours ago by Brother Tariq</span>
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary-navy); margin-bottom:0.75rem;">
+              What is the ruling on wiping over thick leather or modern cotton socks during winter travel?
+            </h4>
+            <div style="background:#f8fafc; padding:1rem; border-radius:8px; border-left:3px solid var(--brand-teal); font-size:0.88rem; line-height:1.6;">
+              <strong>Buana Studios Faculty:</strong> Salam Alaykum. Wiping over socks (Masah 'ala al-Khuffayn) is valid according to the majority of scholars provided that the socks were put on while in a complete state of ritual purity (Taharah) and that they cover the ankles. For a resident the duration is 24 hours, and for a traveler 3 days and nights (72 hours), as established in Sahih Muslim from 'Ali ibn Abi Talib (may Allah be pleased with him).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           VIEW 7: VERIFIED GRADUATION CERTIFICATE
+           ========================================== -->
+      <section id="view-certificate" class="lms-view-section">
+        
+        <div style="text-align:right; margin-bottom:1.5rem;">
+          <button class="btn btn-navy btn-sm" onclick="window.print()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print / Save Certificate PDF
+          </button>
+        </div>
+
+        <div class="certificate-preview-wrapper">
+          <div class="cert-inner-border">
+            
+            <div class="cert-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="cert-main-title">Certificate of Completion</div>
+            <div class="cert-subtitle">Buana Academy Online Islamic Studies Program • Powered by <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline;">BUANA STUDIOS</a></div>
+
+            <div class="cert-awarded-text">This is to officially certify that</div>
+            <div id="cert-student-name" class="cert-recipient-name">Zayd Al-Harithi</div>
+
+            <div class="cert-description">
+              has successfully completed all required coursework, weekly chapter evaluations, and comprehensive examinations in the Seven Core Islamic Sciences: <strong>Aqeedah, Fiqh, Seerah, Tafsir, Hadith, Tarbiyah Islamiyah, and Arabic Language</strong>, in accordance with the Quran and authentic Sunnah.
+            </div>
+
+            <!-- Dual Language Endorsements -->
+            <div class="cert-language-badges-row">
+              <div class="cert-lang-badge" style="border-left: 4px solid #9333ea;">
+                <div class="cert-lang-badge-title" style="color:#9333ea;">📜 TOAFL (Arabic Proficiency)</div>
+                <div id="cert-toafl-score" class="cert-lang-score" style="color:var(--primary-navy);">Score: 540 / 600 (C1 Scholarly)</div>
+                <div style="font-size:0.72rem; color:#64748b;">Classical Arabic Grammar, Sarf & Quranic Comprehension</div>
+              </div>
+
+              <div class="cert-lang-badge" style="border-left: 4px solid #2563eb;">
+                <div class="cert-lang-badge-title" style="color:#2563eb;">🌐 TOEFL (Academic English)</div>
+                <div id="cert-toefl-score" class="cert-lang-score" style="color:var(--primary-navy);">Score: 108 / 120 (Academic Fluent)</div>
+                <div style="font-size:0.72rem; color:#64748b;">Theological Nomenclature & Scholarly English Discourse</div>
+              </div>
+            </div>
+
+            <div class="cert-signatures-row">
+              <div class="cert-sig-block">
+                <div style="font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: var(--primary-navy);">د. محمد المنجد</div>
+                <div class="sig-line"></div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Academic General Supervisor</div>
+              </div>
+
+              <div class="cert-gold-seal">
+                BUANA<br>TOAFL • TOEFL<br>VERIFIED 2026
+              </div>
+
+              <div class="cert-sig-block">
+                <div id="cert-student-id" style="font-size: 0.85rem; font-weight: 700; color: var(--primary-navy);">Verified ID: BUANA-2026-M8492</div>
+                <div class="sig-line"></div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Academic Board of <a href="http://buana.studio" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Buana Studios</a></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/lms.js"></script>
+  <script>
+    function switchLessonTab(tabName, btn) {
+      document.querySelectorAll('.lesson-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lesson-tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tabpane-${tabName}`)?.classList.add('active');
+    }
+  </script>
+</body>
+</html>

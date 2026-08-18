@@ -1,0 +1,1381 @@
+/* ==========================================================================
+   ZAD ACADEMY - AUTHENTICATED LMS DASHBOARD STYLESHEET
+   Accurately matches the 3-Column Layout of the official Zad Academy student portal
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  --zad-gold-primary: #9c6c32;
+  --zad-gold-light: #ba8c46;
+  --zad-gold-dark: #5e3a1d;
+  --zad-gold-hover: #c7984f;
+  --zad-gold-subtle: #fcf8f2;
+  
+  --zad-navy-dark: #1b263b;
+  --zad-navy-deep: #0f172a;
+  
+  --zad-bg-body: #f4f6f9;
+  --zad-bg-card: #ffffff;
+  --zad-bg-input: #f8fafc;
+  
+  --zad-border: #e2e8f0;
+  --zad-border-dark: #cbd5e1;
+  
+  --zad-text-main: #1e293b;
+  --zad-text-muted: #64748b;
+  --zad-text-light: #94a3b8;
+  
+  --zad-radius-sm: 6px;
+  --zad-radius-md: 10px;
+  --zad-radius-lg: 16px;
+  --zad-radius-full: 9999px;
+  
+  --zad-shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --zad-shadow-hover: 0 8px 24px rgba(156, 108, 50, 0.12);
+}
+
+/* Base setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.zad-lms-body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--zad-bg-body);
+  color: var(--zad-text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--zad-bg-body) 100%);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION BAR
+   ========================================================================== */
+
+.zad-lms-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--zad-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.header-inner-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Brand */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.header-logo-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.header-svg-logo {
+  width: 100%;
+  height: 100%;
+}
+
+.header-brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.arabic-brand {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--zad-gold-primary);
+  line-height: 1.1;
+}
+
+.latin-brand {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--zad-gold-primary);
+  text-transform: uppercase;
+}
+
+/* Header Search Box */
+.header-search-box {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--zad-bg-input);
+  border: 1px solid var(--zad-border);
+  border-radius: var(--zad-radius-full);
+  padding: 0 1rem;
+  height: 38px;
+  transition: all 0.2s ease;
+}
+
+.header-search-box:focus-within {
+  background: #ffffff;
+  border-color: var(--zad-gold-light);
+  box-shadow: 0 0 0 3px rgba(186, 140, 70, 0.15);
+}
+
+.header-search-box svg {
+  color: var(--zad-text-muted);
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+.header-search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.88rem;
+  color: var(--zad-text-main);
+  font-family: inherit;
+}
+
+/* User Controls */
+.header-user-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Turso Cloud Status Pill */
+.db-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--zad-radius-full);
+  border: 1px solid var(--zad-border);
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--zad-text-muted);
+  transition: all 0.2s ease;
+}
+
+.db-status-pill .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.db-status-pill.connected {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.db-status-pill.connected .status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+.db-status-pill.local {
+  background: #fefce8;
+  border-color: #fef08a;
+  color: #854d0e;
+}
+
+.db-status-pill.local .status-dot {
+  background: #eab308;
+}
+
+.db-status-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* Notification Bell */
+.notif-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--zad-radius-full);
+  background: var(--zad-bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zad-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notif-btn:hover {
+  background: var(--zad-gold-subtle);
+  color: var(--zad-gold-primary);
+}
+
+.notif-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+/* Profile Chip */
+.student-profile-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--zad-bg-input);
+  border: 1px solid var(--zad-border);
+  border-radius: var(--zad-radius-full);
+}
+
+.student-avatar-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 1px solid var(--zad-border);
+}
+
+.student-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--zad-text-main);
+  line-height: 1.1;
+}
+
+.student-sub {
+  font-size: 0.72rem;
+  color: var(--zad-text-muted);
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: var(--zad-text-muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  margin-left: 0.25rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: #dc2626;
+}
+
+/* ==========================================================================
+   ACADEMIC SUBJECTS NAVIGATION BAR (GOLD & CHARCOAL RIBBON)
+   ========================================================================== */
+
+.zad-subjects-nav {
+  background: linear-gradient(90deg, #5e3a1d 0%, #765029 40%, #966c3a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-inner-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow-x: auto;
+  gap: 1rem;
+}
+
+.nav-home-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--zad-radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-home-icon:hover, .nav-home-icon.active {
+  background: #ffffff;
+  color: var(--zad-gold-primary);
+}
+
+.subjects-pills-list {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+}
+
+.subject-nav-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--zad-radius-full);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.subject-nav-pill span {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.subject-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.subject-nav-pill.active {
+  background: #ffffff;
+  color: var(--zad-gold-dark);
+  border-color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.nav-right-links {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nav-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--zad-radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-link-badge:hover {
+  background: #ffffff;
+  color: var(--zad-gold-primary);
+}
+
+/* ==========================================================================
+   3-COLUMN MAIN DASHBOARD LAYOUT
+   ========================================================================== */
+
+.zad-dashboard-main {
+  max-width: 1400px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 240px 1fr 290px;
+  gap: 1.5rem;
+  align-items: start;
+  flex: 1;
+  width: 100%;
+}
+
+/* Generic Panel Box */
+.sidebar-box-panel {
+  background: var(--zad-bg-card);
+  border-radius: var(--zad-radius-md);
+  border: 1px solid var(--zad-border);
+  box-shadow: var(--zad-shadow-card);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--zad-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--zad-text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-header svg {
+  color: var(--zad-gold-primary);
+}
+
+/* ==========================================================================
+   LEFT COLUMN: WEEKS SYLLABUS & CERTIFICATE CARD
+   ========================================================================== */
+
+.zad-left-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.weeks-list-scroll {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem;
+  gap: 0.25rem;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.week-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--zad-radius-sm);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  text-align: left;
+}
+
+.week-name-col {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.week-number-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--zad-bg-input);
+  color: var(--zad-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.week-title-txt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--zad-text-main);
+}
+
+.week-count-badge {
+  font-size: 0.72rem;
+  color: var(--zad-text-muted);
+  font-weight: 600;
+}
+
+.week-nav-item:hover {
+  background: var(--zad-gold-subtle);
+}
+
+.week-nav-item.active {
+  background: var(--zad-gold-subtle);
+  border-left: 3px solid var(--zad-gold-primary);
+}
+
+.week-nav-item.active .week-number-badge {
+  background: var(--zad-gold-primary);
+  color: #ffffff;
+}
+
+.week-nav-item.active .week-title-txt {
+  color: var(--zad-gold-dark);
+  font-weight: 800;
+}
+
+/* Ornate Certificate Sidebar Card */
+.certificate-sidebar-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fdfbf7 100%);
+  border-radius: var(--zad-radius-md);
+  border: 1px solid #e7dfd3;
+  box-shadow: 0 4px 14px rgba(156, 108, 50, 0.08);
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.cert-ornate-border {
+  border: 1px dashed #c59f63;
+  border-radius: var(--zad-radius-sm);
+  padding: 1.25rem 0.85rem;
+  background: radial-gradient(circle at 50% 0%, #fffbf5 0%, #ffffff 100%);
+}
+
+.cert-icon-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdf5e8;
+  color: var(--zad-gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem auto;
+  border: 1px solid #ebd4ab;
+}
+
+.cert-arabic-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--zad-gold-dark);
+  line-height: 1.1;
+}
+
+.cert-latin-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--zad-gold-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.cert-desc {
+  font-size: 0.78rem;
+  color: var(--zad-text-muted);
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.cert-progress-wrapper {
+  margin-bottom: 1rem;
+}
+
+.cert-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: var(--zad-radius-full);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.cert-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ba8c46, #5e3a1d);
+  border-radius: var(--zad-radius-full);
+  transition: width 0.4s ease;
+}
+
+.cert-progress-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--zad-gold-dark);
+}
+
+.btn-cert-view {
+  display: inline-block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--zad-gold-primary);
+  color: #ffffff;
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-cert-view:hover {
+  background: var(--zad-gold-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CENTER COLUMN: VERTICAL LECTURE FEED
+   ========================================================================== */
+
+.zad-center-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.center-feed-header {
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: var(--zad-radius-md);
+  border: 1px solid var(--zad-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.feed-title-col h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--zad-gold-primary);
+  margin-bottom: 0.15rem;
+}
+
+.feed-title-col p {
+  font-size: 0.85rem;
+  color: var(--zad-text-muted);
+}
+
+.feed-filter-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--zad-gold-dark);
+  background: var(--zad-gold-subtle);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--zad-radius-full);
+  border: 1px solid #ebd4ab;
+}
+
+/* Lecture Card */
+.zad-lecture-card {
+  background: var(--zad-bg-card);
+  border-radius: var(--zad-radius-md);
+  border: 1px solid var(--zad-border);
+  box-shadow: var(--zad-shadow-card);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.zad-lecture-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--zad-shadow-hover);
+}
+
+.zad-lecture-card.completed {
+  border-left: 4px solid #10b981;
+}
+
+.lecture-card-body {
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.lecture-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.arabic-lesson-badge {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--zad-gold-primary);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--zad-radius-sm);
+}
+
+.lesson-subject-pill {
+  background: #f1f5f9;
+  color: var(--zad-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--zad-radius-sm);
+}
+
+.lesson-duration-badge {
+  font-size: 0.75rem;
+  color: var(--zad-text-muted);
+  font-weight: 600;
+}
+
+.status-complete-pill {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--zad-radius-full);
+}
+
+.lecture-title-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--zad-text-main);
+  margin-bottom: 0.4rem;
+  line-height: 1.35;
+}
+
+.lecture-desc {
+  font-size: 0.85rem;
+  color: var(--zad-text-muted);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+/* Actions Row */
+.lecture-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-lecture-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--zad-gold-primary);
+  color: #ffffff;
+  border-radius: var(--zad-radius-sm);
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-lecture-play:hover {
+  background: var(--zad-gold-dark);
+}
+
+.btn-lecture-quiz {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  background: #f8fafc;
+  border: 1px solid var(--zad-border);
+  color: var(--zad-text-main);
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-lecture-quiz:hover {
+  border-color: var(--zad-gold-primary);
+  color: var(--zad-gold-primary);
+  background: #ffffff;
+}
+
+.btn-lecture-quiz.score-done {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.btn-lecture-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--zad-border);
+  color: var(--zad-text-muted);
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-lecture-pdf:hover {
+  background: #f1f5f9;
+  color: var(--zad-text-main);
+}
+
+.btn-mark-complete {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--zad-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--zad-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-mark-complete:hover {
+  background: #f1f5f9;
+  color: var(--zad-gold-primary);
+}
+
+.btn-mark-complete.done {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* Video Thumbnail Column */
+.lecture-thumbnail-col {
+  cursor: pointer;
+  position: relative;
+}
+
+.thumbnail-wrapper {
+  position: relative;
+  width: 100%;
+  height: 125px;
+  border-radius: var(--zad-radius-sm);
+  overflow: hidden;
+  background: linear-gradient(135deg, #2b3a4a 0%, #17212d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.thumbnail-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.thumb-bg-artwork {
+  font-size: 2.5rem;
+  opacity: 0.35;
+}
+
+.play-overlay-button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(186, 140, 70, 0.9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.thumbnail-wrapper:hover .play-overlay-button {
+  background: var(--zad-gold-primary);
+  transform: scale(1.1);
+}
+
+.video-duration-tag {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: SCHOLARS, TEXTBOOK, LIVE Q&A
+   ========================================================================== */
+
+.zad-right-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.scholars-list {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scholar-card {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid var(--zad-border);
+  border-radius: var(--zad-radius-sm);
+  align-items: center;
+}
+
+.scholar-avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.scholar-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.scholar-name {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--zad-text-main);
+  line-height: 1.2;
+}
+
+.scholar-title {
+  font-size: 0.72rem;
+  color: var(--zad-text-muted);
+  line-height: 1.35;
+  margin: 0.15rem 0 0.35rem 0;
+}
+
+.scholar-subj-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--zad-gold-dark);
+  background: #fdf6e9;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+/* Textbook Panel */
+.textbook-content-box {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.textbook-cover-mockup {
+  width: 130px;
+  height: 175px;
+  background: linear-gradient(135deg, #966c3a 0%, #59391a 100%);
+  border-radius: 6px;
+  box-shadow: 4px 6px 16px rgba(0, 0, 0, 0.18);
+  padding: 0.6rem;
+  margin-bottom: 0.85rem;
+  border-left: 6px solid #452a12;
+}
+
+.textbook-mock-inner {
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.book-mock-arabic {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.book-mock-sub {
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 0.5rem;
+}
+
+.book-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--zad-text-main);
+  margin-bottom: 0.2rem;
+}
+
+.book-meta {
+  font-size: 0.75rem;
+  color: var(--zad-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.btn-download-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background: var(--zad-gold-primary);
+  color: #ffffff;
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-download-book:hover {
+  background: var(--zad-gold-dark);
+}
+
+/* Live Stream Widget */
+.live-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.live-stream-preview {
+  padding: 0.85rem;
+}
+
+.live-video-screen {
+  background: #0f172a;
+  color: #94a3b8;
+  height: 130px;
+  border-radius: var(--zad-radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* ==========================================================================
+   FOOTER (DARK CHARCOAL & GOLD)
+   ========================================================================== */
+
+.zad-lms-footer {
+  background: var(--zad-navy-dark);
+  color: #cbd5e1;
+  padding: 3rem 1.5rem 1.5rem 1.5rem;
+  margin-top: 3rem;
+  border-top: 3px solid var(--zad-gold-primary);
+}
+
+.footer-inner-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-emblem-icon {
+  font-size: 1.5rem;
+}
+
+.footer-brand-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.footer-about-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  max-width: 450px;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-col ul a {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul a:hover {
+  color: var(--zad-gold-light);
+}
+
+.footer-bottom-bar {
+  max-width: 1400px;
+  margin: 1.5rem auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #64748b;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-privacy-links a {
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.footer-privacy-links a:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   MODALS (TURSO DB & VIDEO PLAYER)
+   ========================================================================== */
+
+.zad-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.zad-modal-backdrop.open {
+  display: flex;
+}
+
+.zad-modal-card {
+  background: #ffffff;
+  border-radius: var(--zad-radius-md);
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: modalPop 0.2s ease;
+}
+
+.zad-modal-card.video-card {
+  max-width: 820px;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--zad-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-title-with-icon h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--zad-text-main);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--zad-text-muted);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 1.25rem;
+}
+
+.modal-desc {
+  font-size: 0.85rem;
+  color: var(--zad-text-muted);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.form-help {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--zad-text-muted);
+  margin-top: 0.25rem;
+}
+
+.modal-status-box {
+  background: #f8fafc;
+  border: 1px solid var(--zad-border);
+  border-radius: var(--zad-radius-sm);
+  padding: 0.6rem 0.85rem;
+  margin: 1rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--zad-text-main);
+}
+
+.modal-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn-test-db {
+  padding: 0.5rem 1rem;
+  background: #f1f5f9;
+  border: 1px solid var(--zad-border);
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--zad-text-main);
+  cursor: pointer;
+}
+
+.btn-save-db {
+  padding: 0.5rem 1.25rem;
+  background: var(--zad-gold-primary);
+  border: none;
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Video Modal Specific */
+.modal-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  background: #000000;
+}
+
+.modal-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-modal-footer {
+  padding: 0.85rem 1.25rem;
+  background: #f8fafc;
+  border-top: 1px solid var(--zad-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-modal-mark {
+  padding: 0.5rem 1rem;
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  border-radius: var(--zad-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .zad-dashboard-main {
+    grid-template-columns: 220px 1fr;
+  }
+  .zad-right-sidebar {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .header-search-box {
+    display: none;
+  }
+  .zad-dashboard-main {
+    grid-template-columns: 1fr;
+  }
+  .lecture-card-body {
+    grid-template-columns: 1fr;
+  }
+  .lecture-thumbnail-col {
+    order: -1;
+  }
+  .zad-right-sidebar {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+  .footer-inner-container {
+    grid-template-columns: 1fr;
+  }
+}
