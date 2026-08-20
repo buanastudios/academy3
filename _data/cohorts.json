@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cohort-ara-2026",
+    "name": "Classical Arabic & TOAFL Mastery (Batch 4)",
+    "code": "ARA-2026-B4",
+    "description": "Comprehensive grammar, Ajrumiyyah syntax, morphology and Quranic phonetics.",
+    "capacity": 35,
+    "enrolled": 30,
+    "status": "Active"
+  },
+  {
+    "id": "cohort-eng-2026",
+    "name": "Academic English & TOEFL Accelerator",
+    "code": "ENG-2026-B2",
+    "description": "Academic essay writing, scholarly vocabulary, and international CEFR C1 immersion.",
+    "capacity": 40,
+    "enrolled": 35,
+    "status": "Active"
+  },
+  {
+    "id": "cohort-war-2026",
+    "name": "Scholar-Warrior Hybrid Fellowship",
+    "code": "WAR-2026-B1",
+    "description": "Integrated classical humanities, cloud engineering, and disciplined combat arts.",
+    "capacity": 25,
+    "enrolled": 25,
+    "status": "Active"
+  }
+]

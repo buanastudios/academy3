@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Student Command Center | BUANA ACADEMY</title>
+  <meta name="description" content="Student LMS Dashboard for Buana Academy - Live Lectures, Language Drills, Dojo Pass, and Google Drive Submissions.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px;">Student Portal</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list" id="sidebar-nav-list">
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom & Lectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-langlab.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📜</span>
+              <span>Language Lab</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dojo.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Bandung Dojo Pass</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-transcripts.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Transcripts & Diploma</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-student-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Zayd Al-Harithi
+            </div>
+            <div style="font-size:10px; color:var(--primary-hover); font-weight:700;">
+              STUDENT
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <a href="../index.html" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+            <span style="font-size:16px;">📖</span>
+            <span style="font-size:13px; font-weight:800; color:#fff;">BUANA ACADEMY</span>
+          </a>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="role-badge" style="font-size:9px; padding:2px 8px;">STUDENT</div>
+          <div class="user-avatar-img" id="mobile-avatar" style="width:28px; height:28px; font-size:11px;">Z</div>
+        </div>
+      </div>
+
+      <!-- Desktop Header (Sticky Topbar) -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="font-size:15px; font-weight:800; color:#ffffff;">
+            Student Command Center
+          </div>
+
+          <div class="header-actions">
+            <div class="role-badge">STUDENT</div>
+            <div class="user-avatar-btn">
+              <div class="user-avatar-img" id="header-avatar">Z</div>
+              <span id="header-student-name" style="font-size:12px; font-weight:800; color:#fff;">Zayd Al-Harithi</span>
+            </div>
+            <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()">Sign Out ⎋</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Container -->
+      <main class="dashboard-container" style="padding:24px 32px;">
+        
+        <!-- Welcome Banner -->
+        <div class="card-box" style="background:linear-gradient(135deg, #0b1329 0%, #0f1b38 50%, #064e3b 100%); border-color:rgba(16,185,129,0.3); position:relative; overflow:hidden;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+            <div style="max-width:650px;">
+              <span style="display:inline-block; padding:4px 10px; border-radius:9999px; background:rgba(16,185,129,0.2); color:#34d399; font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
+                🔴 Live Halaqah Tonight • 19:30 WIB
+              </span>
+              <h2 style="font-size:24px; font-weight:800; color:#ffffff; letter-spacing:-0.02em;">
+                Welcome back, <span id="welcome-student-name">Zayd Al-Harithi</span>!
+              </h2>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+                Enrolled in <strong id="student-cohort-name" style="color:#ffffff;">Classical Arabic & TOAFL Mastery (Batch 4)</strong>. 
+                Chapter 4 syntax drills and oral recitation assignment are open for review.
+              </p>
+            </div>
+
+            <div style="text-align:right;">
+              <div style="display:inline-block; padding:10px 18px; background:rgba(6,10,23,0.8); border:1px solid var(--border-color); border-radius:var(--radius-md); font-family:var(--font-mono); text-align:center; margin-bottom:10px;">
+                <div style="font-size:10px; color:var(--text-dim); text-transform:uppercase; font-weight:700;">Halaqah Starts In</div>
+                <div style="font-size:18px; font-weight:900; color:var(--accent-gold);">02h : 14m : 08s</div>
+              </div>
+              <br>
+              <a href="portal-classroom.html" class="btn-primary" style="display:inline-block; text-decoration:none; padding:10px 20px; width:auto;">
+                Enter Classroom Lecture Suite 🎥
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Performance Metrics -->
+        <div class="stats-grid">
+          
+          <!-- TOAFL Metric -->
+          <div class="stat-card" style="border-color:rgba(139,92,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">TOAFL Arabic Score</span>
+              <span class="stat-icon">📜</span>
+            </div>
+            <div class="stat-value" style="color:#c084fc;">540 <span style="font-size:13px; color:var(--text-muted); font-weight:normal;">/ 600</span></div>
+            <div style="width:100%; height:6px; background:var(--bg-input); border-radius:9999px; margin-top:8px; overflow:hidden;">
+              <div style="width:90%; height:100%; background:#a855f7; border-radius:9999px;"></div>
+            </div>
+            <div class="stat-sub">CEFR C1 Advanced Classical Reading</div>
+          </div>
+
+          <!-- TOEFL Metric -->
+          <div class="stat-card" style="border-color:rgba(59,130,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">TOEFL Academic</span>
+              <span class="stat-icon">🌐</span>
+            </div>
+            <div class="stat-value" style="color:#93c5fd;">108 <span style="font-size:13px; color:var(--text-muted); font-weight:normal;">/ 120</span></div>
+            <div style="width:100%; height:6px; background:var(--bg-input); border-radius:9999px; margin-top:8px; overflow:hidden;">
+              <div style="width:90%; height:100%; background:#3b82f6; border-radius:9999px;"></div>
+            </div>
+            <div class="stat-sub" style="color:#60a5fa;">Scholarly Writing Ready</div>
+          </div>
+
+          <!-- Dojo QR Pass -->
+          <div class="stat-card" style="border-color:rgba(251,191,36,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Bandung Dojo Pass</span>
+              <span class="stat-icon">🥋</span>
+            </div>
+            <div class="stat-value" style="color:#fde047;">ACTIVE</div>
+            <div class="stat-sub" style="color:var(--accent-gold);">Weekend BJJ & Aikido Sparring Pass</div>
+          </div>
+
+          <!-- Submissions Count -->
+          <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Drive Submissions</span>
+              <span class="stat-icon">📁</span>
+            </div>
+            <div class="stat-value" style="color:#34d399;" id="stat-submissions-count">2 Files</div>
+            <div class="stat-sub">All Synchronized to Supabase</div>
+          </div>
+
+        </div>
+
+        <!-- Main 2-Column Content Grid -->
+        <div class="content-grid-2-1">
+          
+          <!-- Left Column: Recent Assignment Submissions from Supabase -->
+          <div>
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📁</span> My Assignment Submissions (Google Drive Sync)
+                </h3>
+                <a href="portal-classroom.html" class="btn-secondary" style="text-decoration:none;">
+                  + New Submission
+                </a>
+              </div>
+
+              <div class="table-responsive">
+                <table class="custom-table" id="student-submissions-table">
+                  <thead>
+                    <tr>
+                      <th>Lesson / Topic</th>
+                      <th>Google Drive Shared Link</th>
+                      <th>Status</th>
+                      <th>Grade</th>
+                      <th>Submitted</th>
+                    </tr>
+                  </thead>
+                  <tbody id="student-submissions-tbody">
+                    <tr>
+                      <td colspan="5" style="text-align:center; padding:30px; color:var(--text-muted);">
+                        Loading submissions from Supabase...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Course Modules List -->
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📚</span> Active Course Modules
+                </h3>
+                <span style="font-size:12px; color:var(--primary-hover); font-weight:700;">Cohort Batch 4</span>
+              </div>
+
+              <div id="dashboard-lessons-list">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Student Profile & Dojo Pass Widget -->
+          <div>
+            
+            <!-- Profile Card -->
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>👤</span> Student Profile
+                </h3>
+                <span class="status-pill graded">Verified</span>
+              </div>
+
+              <div style="text-align:center; margin-bottom:16px;">
+                <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, var(--primary), #064e3b); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; margin:0 auto 10px auto; border:2px solid rgba(16,185,129,0.5);" id="profile-avatar-large">
+                  Z
+                </div>
+                <h4 style="font-size:16px; font-weight:800; color:#fff;" id="profile-card-name">Zayd Al-Harithi</h4>
+                <p style="font-size:12px; color:var(--text-muted);" id="profile-card-email">student@buana.studio</p>
+              </div>
+
+              <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:12px; font-size:12px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span style="color:var(--text-muted);">Student ID:</span>
+                  <strong style="color:var(--primary-hover); font-family:var(--font-mono);" id="profile-card-id">BUANA-2026-8819</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span style="color:var(--text-muted);">Role:</span>
+                  <strong style="color:#ffffff;">Enrolled Student</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Pathway:</span>
+                  <strong style="color:#ffffff;">Dual Lingua + Dojo</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dojo Pass QR Widget -->
+            <div class="card-box" style="border-color:rgba(251,191,36,0.3); background:radial-gradient(circle at 50% 10%, #1e1b18 0%, #0b1329 100%); text-align:center;">
+              <div style="font-size:11px; font-weight:800; color:var(--accent-gold); text-transform:uppercase; margin-bottom:8px;">
+                🥋 Bandung Dojo Mat Pass
+              </div>
+              <h4 style="color:#ffffff; font-size:14px; font-weight:800; margin-bottom:12px;">Weekend Sparring Check-In</h4>
+
+              <div style="background:#ffffff; padding:12px; border-radius:var(--radius-md); display:inline-block; margin-bottom:12px;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=BUANA-DOJO-PASS-ZAYD-2026" alt="Dojo QR Pass" style="display:block; width:130px; height:130px;">
+              </div>
+              <div style="font-size:11px; color:var(--text-muted);">
+                Scan at Bandung Mat Facility for BJJ & Aikido Session Admission.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Student Command Center • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (Fixed Bottom Touch Bar) -->
+  <nav class="portal-bottom-nav">
+    <a href="portal-dashboard.html" class="bottom-nav-item active" title="Dashboard">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="portal-langlab.html" class="bottom-nav-item" title="Language Lab">
+      <span class="bottom-nav-icon">📜</span>
+      <span>Lang Lab</span>
+    </a>
+    <a href="portal-dojo.html" class="bottom-nav-item" title="Dojo Pass">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>Dojo Pass</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu & More" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const user = window.buanaAuth.requireAuth(['student', 'admin', 'parent']);
+      if (!user) return;
+
+      const name = user.full_name || 'Student';
+      const initial = name.charAt(0).toUpperCase();
+
+      document.getElementById('header-student-name').innerText = name;
+      document.getElementById('sidebar-student-name').innerText = name;
+      document.getElementById('welcome-student-name').innerText = name;
+      document.getElementById('profile-card-name').innerText = name;
+      document.getElementById('profile-card-email').innerText = user.email || 'student@buana.studio';
+      
+      document.getElementById('header-avatar').innerText = initial;
+      document.getElementById('sidebar-avatar').innerText = initial;
+      document.getElementById('mobile-avatar').innerText = initial;
+      document.getElementById('profile-avatar-large').innerText = initial;
+
+      loadStudentSubmissions(user.id);
+      loadCurriculumLessons(user.cohort_id || 'cohort-ara-2026');
+    });
+
+    async function loadStudentSubmissions(studentId) {
+      try {
+        const subs = await window.buanaAuth.getSubmissions(studentId, 'student');
+        document.getElementById('stat-submissions-count').innerText = `${subs.length} Files`;
+
+        const tbody = document.getElementById('student-submissions-tbody');
+        tbody.innerHTML = window.BuanaTemplate.renderSubmissionsTable(subs);
+      } catch (e) {
+        console.error('Error loading submissions:', e);
+      }
+    }
+
+    async function loadCurriculumLessons(cohortId) {
+      try {
+        const lessons = await window.buanaAuth.getLessons(cohortId);
+        const container = document.getElementById('dashboard-lessons-list');
+        
+        container.innerHTML = lessons.map(lsn => `
+          <div class="lesson-playlist-item" onclick="window.location.href='portal-classroom.html?lesson=${lsn.id}'">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#ffffff;">${lsn.title}</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${lsn.duration_minutes} mins • Video Lecture & Google Drive Submission</div>
+            </div>
+            <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:11px;">
+              Watch Video →
+            </button>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error('Error loading lessons:', e);
+      }
+    }
+  </script>
+</body>
+</html>

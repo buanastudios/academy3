@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cohort Admission Application | BUANA ACADEMY</title>
+  <meta name="description" content="Apply for the 2026 Academic Cohort at Buana Academy — Online Languages, Sharia Foundations, and Bandung Combat Arts Dojo.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+  
+  <style>
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .step-card.active .step-badge {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="app-wrapper">
+
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo">📖</div>
+        <div>
+          <div class="brand-title">BUANA <span>ACADEMY</span></div>
+          <div class="brand-sub">Admissions Portal</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <span style="font-size:12px; color:var(--text-muted); display:none; @media(min-width:640px){display:inline;}">
+          Already enrolled?
+        </span>
+        <a href="login.html" class="btn-primary" style="width:auto; padding:8px 16px; font-size:12px; text-decoration:none;">
+          Student Sign In →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Multi-Step Registration Main Section -->
+  <main class="auth-hero-section">
+    <div class="auth-card" style="max-width:680px;">
+      
+      <!-- Top Step Tabs -->
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:24px;">
+        <div class="step-card active" id="tab-step-1" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); border-radius:var(--radius-md); padding:10px; text-align:center; font-size:12px; font-weight:700; color:var(--primary-hover);">
+          <span class="step-badge">1</span> Profile
+        </div>
+        <div class="step-card" id="tab-step-2" style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:10px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted);">
+          <span class="step-badge">2</span> Track Choice
+        </div>
+        <div class="step-card" id="tab-step-3" style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:10px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted);">
+          <span class="step-badge">3</span> Password & Submit
+        </div>
+      </div>
+
+      <!-- Live Alert Banner -->
+      <div id="reg-alert" class="alert-banner info" style="display:none; margin-bottom:16px;">
+        <span id="reg-alert-icon">ℹ️</span>
+        <span id="reg-alert-text">Complete your details to register in Supabase.</span>
+      </div>
+
+      <!-- STEP 1: Profile -->
+      <div id="step-1-content">
+        <h2 style="font-size:20px; font-weight:800; color:#fff; margin-bottom:4px;">1. Student Profile</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+          Fast-track registration using Google / GitHub Single Sign-On or fill in manually:
+        </p>
+
+        <!-- Fast SSO Options -->
+        <div class="sso-grid" style="margin-bottom:16px;">
+          <button type="button" class="sso-btn" onclick="handleSSORegistration('google')">
+            <svg class="sso-icon" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/>
+              <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.8s.2-2.1.4-2.8L1.9 6.3C.7 8.7 0 10.8 0 12s.7 3.3 1.9 5.7l3.7-2.9z"/>
+              <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.3-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z"/>
+            </svg>
+            Enroll with Google
+          </button>
+          <button type="button" class="sso-btn" onclick="handleSSORegistration('github')">
+            <svg class="sso-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            Enroll with GitHub
+          </button>
+        </div>
+
+        <div class="auth-divider" style="margin-bottom:16px;">
+          <span>or manual legal profile</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Legal Name</label>
+          <input type="text" id="reg-name" class="form-input" required placeholder="e.g. Zayd Al-Harithi">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-input" required placeholder="zayd@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">WhatsApp / Phone</label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="+62 812 3456 7890">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+          <button type="button" class="btn-primary" style="width:auto; padding:12px 28px;" onclick="goToStep(2)">
+            Continue to Track Choice →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Track Choice -->
+      <div id="step-2-content" style="display:none;">
+        <h2 style="font-size:20px; font-weight:800; color:#fff; margin-bottom:4px;">2. Select Cohort Track</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+          Choose your primary study path.
+        </p>
+
+        <div class="form-group">
+          <label style="display:block; background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="radio" name="cohort-track" value="cohort-ara-2026" checked style="accent-color:var(--primary-hover);">
+              <div>
+                <strong style="color:#ffffff; font-size:13px;">Classical Arabic & TOAFL Mastery (Batch 4)</strong>
+                <div style="font-size:11px; color:var(--text-muted);">Weekly live Zoom halaqah, Matan Al-Ajrumiyyah syntax parsing, and TOAFL 600 scale drills.</div>
+              </div>
+            </div>
+          </label>
+
+          <label style="display:block; background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="radio" name="cohort-track" value="cohort-eng-2026" style="accent-color:var(--primary-hover);">
+              <div>
+                <strong style="color:#ffffff; font-size:13px;">Academic English & TOEFL Accelerator</strong>
+                <div style="font-size:11px; color:var(--text-muted);">Scholarly essay synthesis, international discourse, and TOEFL 120 scale mastery.</div>
+              </div>
+            </div>
+          </label>
+
+          <label style="display:block; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:var(--radius-md); padding:14px; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="radio" name="cohort-track" value="cohort-war-2026" style="accent-color:var(--primary-hover);">
+              <div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="color:#34d399; font-size:13px;">Scholar-Warrior Fellowship (Hybrid)</strong>
+                  <span class="role-badge" style="font-size:9px;">Recommended</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-muted);">All-access TOAFL/TOEFL Online Languages + Unlimited Weekend Bandung Dojo Mat Sparring Pass.</div>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <button type="button" class="btn-secondary" onclick="goToStep(1)">← Back to Profile</button>
+          <button type="button" class="btn-primary" style="width:auto; padding:12px 28px;" onclick="goToStep(3)">Continue to Password →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Password & Submit -->
+      <div id="step-3-content" style="display:none;">
+        <h2 style="font-size:20px; font-weight:800; color:#fff; margin-bottom:4px;">3. Set Secure Password</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+          Create your portal credentials to complete registration in Supabase.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (Minimum 8 Characters)</label>
+          <input type="password" id="reg-password" class="form-input" required minlength="8" placeholder="••••••••••••">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Role</label>
+          <select id="reg-role" class="form-select">
+            <option value="student" selected>Student</option>
+            <option value="parent">Parent</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <button type="button" class="btn-secondary" onclick="goToStep(2)">← Back to Tracks</button>
+          <button type="button" id="btn-complete-reg" class="btn-primary" style="width:auto; padding:12px 28px;" onclick="submitRegistration()">
+            Complete Registration in Supabase 🚀
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="padding:20px; text-align:center; font-size:12px; color:var(--text-dim); border-top:1px solid var(--border-color);">
+    © 2026 Buana Academy • Admissions Service • Direct Supabase Integration
+  </footer>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+
+  <script>
+    let currentStep = 1;
+
+    function goToStep(step) {
+      document.getElementById(`step-${currentStep}-content`).style.display = 'none';
+      const prevTab = document.getElementById(`tab-step-${currentStep}`);
+      prevTab.style.background = 'var(--bg-input)';
+      prevTab.style.color = 'var(--text-muted)';
+      prevTab.style.borderColor = 'var(--border-color)';
+
+      currentStep = step;
+      document.getElementById(`step-${currentStep}-content`).style.display = 'block';
+      const nextTab = document.getElementById(`tab-step-${currentStep}`);
+      nextTab.style.background = 'rgba(16,185,129,0.15)';
+      nextTab.style.color = 'var(--primary-hover)';
+      nextTab.style.borderColor = 'rgba(16,185,129,0.3)';
+    }
+
+    async function submitRegistration() {
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const phone = document.getElementById('reg-phone').value;
+      const password = document.getElementById('reg-password').value;
+      const role = document.getElementById('reg-role').value;
+      const cohortId = document.querySelector('input[name="cohort-track"]:checked')?.value || 'cohort-ara-2026';
+
+      if (!name || !email || !password) {
+        showRegAlert('Please fill in your name, email, and a password with at least 8 characters.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-complete-reg');
+      btn.disabled = true;
+      btn.innerText = 'Creating Profile in Supabase...';
+
+      try {
+        const result = await window.buanaAuth.signUpWithEmail(email, password, {
+          fullName: name,
+          role: role,
+          cohortId: cohortId,
+          phone: phone
+        });
+
+        // Redirect to login activation view
+        window.location.href = `login.html?mode=activate&email=${encodeURIComponent(email)}`;
+      } catch (err) {
+        showRegAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Complete Registration in Supabase 🚀';
+      }
+    }
+
+    async function handleSSORegistration(provider) {
+      try {
+        showRegAlert(`Initiating ${provider.toUpperCase()} Fast Enrollment...`, 'info');
+        const cohortId = document.querySelector('input[name="cohort-track"]:checked')?.value || 'cohort-ara-2026';
+        await window.buanaAuth.signInWithOAuth(provider, { role: 'student', cohortId: cohortId });
+      } catch (err) {
+        if (err.isProviderNotEnabled) {
+          const sim = confirm(`${err.message}\n\nWould you like to simulate an instant ${provider.toUpperCase()} Enrollment session for testing?`);
+          if (sim) {
+            const res = window.buanaAuth.simulateOAuthLogin(provider, 'student');
+            showRegAlert(`Enrolled as ${res.user.full_name} via ${provider.toUpperCase()} SSO! Redirecting...`, 'success');
+            setTimeout(() => {
+              window.buanaAuth.redirectToDashboard(res.user.role);
+            }, 700);
+          }
+        } else {
+          showRegAlert(err.message, 'error');
+        }
+      }
+    }
+
+    function showRegAlert(text, type = 'info') {
+      const banner = document.getElementById('reg-alert');
+      const icon = document.getElementById('reg-alert-icon');
+      const msg = document.getElementById('reg-alert-text');
+
+      banner.className = `alert-banner ${type}`;
+      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+      msg.innerText = text;
+      banner.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>

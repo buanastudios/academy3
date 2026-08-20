@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Recovery & Password Reset | BUANA ACADEMY</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="header-container">
+      <a href="../index.html" class="brand-link">
+        <div class="brand-logo">📖</div>
+        <div>
+          <div class="brand-title">BUANA <span>ACADEMY</span></div>
+          <div class="brand-sub">Account Security</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn-secondary" style="text-decoration:none;">
+          ← Return to Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Recovery Container -->
+  <main class="auth-hero-section">
+    <div class="auth-card" style="max-width:460px;">
+      
+      <div class="auth-header">
+        <h1 id="recovery-title">Reset Your Password</h1>
+        <p id="recovery-desc">Enter your registered email address to receive password reset instructions.</p>
+      </div>
+
+      <!-- Alert Banner -->
+      <div id="recovery-alert" class="alert-banner info" style="display:none; margin-bottom:16px;">
+        <span id="rec-alert-icon">ℹ️</span>
+        <span id="rec-alert-text">Enter your email address.</span>
+      </div>
+
+      <!-- 1. Request Reset Link Form -->
+      <form id="form-request-reset" onsubmit="handleRequestReset(event)">
+        <div class="form-group">
+          <label class="form-label" for="recovery-email">Registered Email Address</label>
+          <input type="email" id="recovery-email" class="form-input" required placeholder="zayd@example.com">
+        </div>
+
+        <button type="submit" id="btn-submit-reset" class="btn-primary">
+          Send Recovery Link ✉️
+        </button>
+
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:16px; padding-top:16px; border-top:1px solid var(--border-color);">
+          Remembered your password? <a href="login.html" style="color:var(--primary-hover); font-weight:700; text-decoration:none;">Sign In</a>
+        </div>
+      </form>
+
+      <!-- 2. Set New Password Form (Appears if in recovery mode) -->
+      <form id="form-update-password" onsubmit="handleUpdatePassword(event)" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="new-password">New Password (Min 8 characters)</label>
+          <input type="password" id="new-password" class="form-input" required minlength="8" placeholder="••••••••••••">
+        </div>
+
+        <button type="submit" id="btn-update-password" class="btn-primary">
+          Update Password & Sign In 🚀
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="padding:20px; text-align:center; font-size:12px; color:var(--text-dim); border-top:1px solid var(--border-color);">
+    © 2026 Buana Academy • Account Recovery • Supabase Auth
+  </footer>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const isRecovery = window.buanaAuth.isRecoveryMode || window.location.search.includes('mode=reset-password');
+      if (isRecovery) {
+        document.getElementById('form-request-reset').style.display = 'none';
+        document.getElementById('form-update-password').style.display = 'block';
+        document.getElementById('recovery-title').innerText = 'Set New Password';
+        document.getElementById('recovery-desc').innerText = 'Please enter your new secure password below.';
+        showAlert('Recovery session active. Enter your new password.', 'info');
+      }
+    });
+
+    async function handleRequestReset(e) {
+      e.preventDefault();
+      const email = document.getElementById('recovery-email').value;
+      const btn = document.getElementById('btn-submit-reset');
+
+      btn.disabled = true;
+      btn.innerText = 'Dispatching Reset Link...';
+
+      try {
+        const res = await window.buanaAuth.sendPasswordResetEmail(email);
+        showAlert(res.message, 'success');
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Send Recovery Link ✉️';
+      }
+    }
+
+    async function handleUpdatePassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('new-password').value;
+      const btn = document.getElementById('btn-update-password');
+
+      btn.disabled = true;
+      btn.innerText = 'Updating Password...';
+
+      try {
+        const res = await window.buanaAuth.updatePassword(newPass);
+        showAlert(res.message, 'success');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Update Password & Sign In 🚀';
+      }
+    }
+
+    function showAlert(text, type = 'info') {
+      const banner = document.getElementById('recovery-alert');
+      const icon = document.getElementById('rec-alert-icon');
+      const msg = document.getElementById('rec-alert-text');
+
+      banner.className = `alert-banner ${type}`;
+      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+      msg.innerText = text;
+      banner.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>

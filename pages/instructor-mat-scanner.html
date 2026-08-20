@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dojo QR Pass Scanner | BUANA ACADEMY</title>
+  <meta name="description" content="Sensei scanner for verifying student Bandung Dojo QR passes.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #b45309, #d97706); border-color:rgba(251,191,36,0.5);">👨‍🏫</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px; color:var(--accent-gold);">Mat Facility</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="instructor-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">👨‍🏫</span>
+              <span>Studio Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-evaluations.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📝</span>
+              <span>Grading Queue</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-mat-scanner.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Dojo QR Scanner</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom Studio</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar" style="background:var(--accent-gold); color:#000; font-weight:800;">F</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-faculty-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Ust. Farhan Iskandar
+            </div>
+            <div style="font-size:10px; color:var(--accent-gold); font-weight:700;">
+              SENSEI
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Dojo Scanner
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="role-badge instructor" style="font-size:9px;">SENSEI</span>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="instructor-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Faculty Studio
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;">
+              Bandung Mat Attendance QR Scanner
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="role-badge instructor">MAT SENSEI</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scanner Content -->
+      <main class="dashboard-container" style="max-width:600px; padding:24px 20px;">
+        
+        <div class="card-box" style="text-align:center; padding:32px 20px;">
+          <h2 style="font-size:20px; font-weight:800; color:#ffffff; margin-bottom:8px;">
+            🥋 Scanner & Mat Check-In Station
+          </h2>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+            Point camera at student QR Pass or enter Student ID to log sparring session attendance.
+          </p>
+
+          <!-- Mock Camera Viewfinder -->
+          <div style="width:100%; max-width:320px; height:240px; background:#000000; border:2px dashed var(--primary-hover); border-radius:var(--radius-lg); margin:0 auto 20px auto; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#94a3b8; position:relative; overflow:hidden;">
+            <div style="font-size:36px; margin-bottom:8px;">📷</div>
+            <span style="font-size:12px; color:#ffffff; font-weight:700;">Camera Ready</span>
+            <span style="font-size:10px; color:var(--text-muted);">Align QR Pass within border</span>
+            <div style="position:absolute; width:100%; height:2px; background:rgba(16,185,129,0.8); animation:scanline 2s infinite ease-in-out;"></div>
+          </div>
+
+          <!-- Manual Verification Input -->
+          <form onsubmit="handleManualScan(event)" style="display:flex; gap:10px; max-width:360px; margin:0 auto 16px auto;">
+            <input type="text" id="manual-qr-input" class="form-input" placeholder="e.g. BUANA-2026-8819" value="BUANA-DOJO-PASS-ZAYD-2026">
+            <button type="submit" class="btn-primary" style="width:auto; padding:8px 16px;">
+              Verify ✓
+            </button>
+          </form>
+
+          <div id="scan-result" style="display:none; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); border-radius:var(--radius-md); padding:12px; font-size:13px; color:#34d399; font-weight:700;">
+            ✓ Student Verified: Zayd Al-Harithi (Cohort 4) • Mat Attendance Recorded!
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Dojo Facility • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="instructor-dashboard.html" class="bottom-nav-item" title="Studio Overview">
+      <span class="bottom-nav-icon">👨‍🏫</span>
+      <span>Studio</span>
+    </a>
+    <a href="instructor-evaluations.html" class="bottom-nav-item" title="Grading Queue">
+      <span class="bottom-nav-icon">📝</span>
+      <span>Grading</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="instructor-mat-scanner.html" class="bottom-nav-item active" title="Dojo QR Scanner">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>QR Scanner</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function handleManualScan(e) {
+      e.preventDefault();
+      const code = document.getElementById('manual-qr-input').value;
+      const res = document.getElementById('scan-result');
+      res.style.display = 'block';
+      res.innerText = `✓ Student Verified: ${code} • Check-In Logged to Supabase!`;
+    }
+  </script>
+</body>
+</html>

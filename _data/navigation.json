@@ -1,0 +1,42 @@
+{
+  "student": [
+    { "title": "Dashboard", "url": "portal-dashboard.html", "icon": "🎓", "id": "dashboard" },
+    { "title": "Classroom & Lectures", "url": "portal-classroom.html", "icon": "🎥", "id": "classroom" },
+    { "title": "Language Lab (TOAFL)", "url": "portal-langlab.html", "icon": "📜", "id": "langlab" },
+    { "title": "Bandung Dojo Pass", "url": "portal-dojo.html", "icon": "🥋", "id": "dojo" },
+    { "title": "Transcripts & Diplomas", "url": "portal-transcripts.html", "icon": "🏛️", "id": "transcripts" }
+  ],
+  "instructor": [
+    { "title": "Faculty Overview", "url": "instructor-dashboard.html", "icon": "👨‍🏫", "id": "overview" },
+    { "title": "Grading Queue (Supabase)", "url": "instructor-evaluations.html", "icon": "📝", "id": "grading" },
+    { "title": "Dojo QR Scanner", "url": "instructor-mat-scanner.html", "icon": "🥋", "id": "scanner" },
+    { "title": "Classroom Studio", "url": "portal-classroom.html", "icon": "🎥", "id": "classroom" }
+  ],
+  "admin": [
+    { "title": "Executive Cockpit", "url": "admin-dashboard.html", "icon": "🏛️", "id": "admin" },
+    { "title": "User Management", "url": "admin-users.html", "icon": "👥", "id": "users" },
+    { "title": "Student Portal View", "url": "portal-dashboard.html", "icon": "🎓", "id": "student-view" },
+    { "title": "Faculty Studio View", "url": "instructor-dashboard.html", "icon": "👨‍🏫", "id": "faculty-view" }
+  ],
+  "mobile_bottom_nav": {
+    "student": [
+      { "title": "Dashboard", "url": "portal-dashboard.html", "icon": "🎓", "id": "dashboard" },
+      { "title": "Classroom", "url": "portal-classroom.html", "icon": "🎥", "id": "classroom" },
+      { "title": "Lang Lab", "url": "portal-langlab.html", "icon": "📜", "id": "langlab" },
+      { "title": "Dojo Pass", "url": "portal-dojo.html", "icon": "🥋", "id": "dojo" },
+      { "title": "Transcripts", "url": "portal-transcripts.html", "icon": "🏛️", "id": "transcripts" }
+    ],
+    "instructor": [
+      { "title": "Studio", "url": "instructor-dashboard.html", "icon": "👨‍🏫", "id": "overview" },
+      { "title": "Grading", "url": "instructor-evaluations.html", "icon": "📝", "id": "grading" },
+      { "title": "Classroom", "url": "portal-classroom.html", "icon": "🎥", "id": "classroom" },
+      { "title": "QR Scan", "url": "instructor-mat-scanner.html", "icon": "🥋", "id": "scanner" }
+    ],
+    "admin": [
+      { "title": "Cockpit", "url": "admin-dashboard.html", "icon": "🏛️", "id": "admin" },
+      { "title": "Users", "url": "admin-users.html", "icon": "👥", "id": "users" },
+      { "title": "Student", "url": "portal-dashboard.html", "icon": "🎓", "id": "student-view" },
+      { "title": "Faculty", "url": "instructor-dashboard.html", "icon": "👨‍🏫", "id": "faculty-view" }
+    ]
+  }
+}

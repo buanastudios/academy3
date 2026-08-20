@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page.title | default: "Portal | BUANA ACADEMY" }}</title>
+  <meta name="description" content="{{ page.description | default: 'Buana Academy Production School Portal powered by Supabase' }}">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    {% include sidebar.html %}
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      {% include topbar.html %}
+
+      <!-- Content Container -->
+      <main class="dashboard-container">
+        {{ content }}
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Production Portal • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  {% include bottom-nav.html %}
+
+  <!-- Core Scripts -->
+  {% include supabase-scripts.html %}
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

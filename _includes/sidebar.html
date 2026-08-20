@@ -1,0 +1,69 @@
+<!-- _includes/sidebar.html - Jekyll / Modular Component -->
+<aside class="portal-sidebar" id="app-sidebar">
+  
+  <!-- Sidebar Brand Header -->
+  <a href="../index.html" class="sidebar-brand-box">
+    <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+    <div>
+      <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+      <div class="brand-sub" style="font-size:9px;">Scholar-Warrior OS</div>
+    </div>
+  </a>
+
+  <!-- Navigation Links (Hydrated dynamically per role) -->
+  <ul class="sidebar-nav-list" id="sidebar-nav-container">
+    <li>
+      <a href="portal-dashboard.html" class="sidebar-nav-item active" data-page="dashboard">
+        <span class="sidebar-nav-icon">🎓</span>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li>
+      <a href="portal-classroom.html" class="sidebar-nav-item" data-page="classroom">
+        <span class="sidebar-nav-icon">🎥</span>
+        <span>Classroom & Lectures</span>
+      </a>
+    </li>
+    <li>
+      <a href="portal-langlab.html" class="sidebar-nav-item" data-page="langlab">
+        <span class="sidebar-nav-icon">📜</span>
+        <span>Language Lab (TOAFL)</span>
+      </a>
+    </li>
+    <li>
+      <a href="portal-dojo.html" class="sidebar-nav-item" data-page="dojo">
+        <span class="sidebar-nav-icon">🥋</span>
+        <span>Bandung Dojo Pass</span>
+      </a>
+    </li>
+    <li>
+      <a href="portal-transcripts.html" class="sidebar-nav-item" data-page="transcripts">
+        <span class="sidebar-nav-icon">🏛️</span>
+        <span>Transcripts & Diploma</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Sidebar User Profile Footer -->
+  <div class="sidebar-user-footer">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <div class="user-avatar-img" id="sidebar-avatar-initial" style="width:32px; height:32px; font-size:13px;">Z</div>
+      <div style="min-width:0; flex:1;">
+        <div id="sidebar-user-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          Zayd Al-Harithi
+        </div>
+        <div id="sidebar-user-role" style="font-size:10px; color:var(--primary-hover); font-weight:700; text-transform:uppercase;">
+          Student
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+      ⎋
+    </button>
+  </div>
+
+</aside>
+
+<!-- Slide-Over Backdrop for Mobile Drawer -->
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>

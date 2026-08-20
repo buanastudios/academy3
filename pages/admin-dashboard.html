@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Executive Admin Cockpit | BUANA ACADEMY</title>
+  <meta name="description" content="Executive School Administration & Management Cockpit powered by Supabase.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #6d28d9, #8b5cf6); border-color:rgba(139,92,246,0.5);">🛡️</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px; color:#c084fc;">Admin Cockpit</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="admin-dashboard.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🛡️</span>
+              <span>Executive Cockpit</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin-users.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">👥</span>
+              <span>User Management</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Student View</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">👨‍🏫</span>
+              <span>Faculty View</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-evaluations.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📝</span>
+              <span>Grading Queue</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar" style="background:#7c3aed; color:#fff; font-weight:800;">A</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-admin-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              System Administrator
+            </div>
+            <div style="font-size:10px; color:#c084fc; font-weight:700;">
+              SUPERADMIN
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Admin Cockpit
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="role-badge admin" style="font-size:9px;">ADMIN</span>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="font-size:15px; font-weight:800; color:#ffffff;">
+            Buana Academy Executive Cockpit
+          </div>
+
+          <div class="header-actions">
+            <span class="role-badge admin">EXECUTIVE ADMIN</span>
+            <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()">Sign Out ⎋</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Admin Content -->
+      <main class="dashboard-container" style="padding:24px 32px;">
+        
+        <div class="card-box" style="background:linear-gradient(135deg, #0b1329 0%, #1e1035 50%, #4c1d95 100%); border-color:rgba(139,92,246,0.3); margin-bottom:24px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+            <div>
+              <span style="display:inline-block; padding:4px 10px; border-radius:9999px; background:rgba(139,92,246,0.2); color:#c084fc; font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
+                🛡️ Enterprise Cloud Cockpit
+              </span>
+              <h2 style="font-size:24px; font-weight:800; color:#ffffff;">
+                Buana Operations & Cohorts Overview
+              </h2>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
+                Managing 3 Active Cohorts, 90 Enrolled Candidates, and real-time Supabase audit pipelines.
+              </p>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+                🎓 Student View
+              </a>
+              <a href="instructor-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+                👨‍🏫 Faculty View
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card" style="border-color:rgba(139,92,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Total Enrolled</span>
+              <span class="stat-icon">👥</span>
+            </div>
+            <div class="stat-value" style="color:#c084fc;">90 Students</div>
+            <div class="stat-sub">Across 3 Batches</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Tuition Inflow</span>
+              <span class="stat-icon">💳</span>
+            </div>
+            <div class="stat-value" style="color:#34d399;">Rp 128.5M</div>
+            <div class="stat-sub">94% Collection Rate</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(251,191,36,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Dojo Attendance</span>
+              <span class="stat-icon">🥋</span>
+            </div>
+            <div class="stat-value" style="color:#fde047;">92% Rate</div>
+            <div class="stat-sub">Bandung Mat Sparring</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(59,130,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Database Sync</span>
+              <span class="stat-icon">⚡</span>
+            </div>
+            <div class="stat-value" style="color:#93c5fd;">Supabase DB</div>
+            <div class="stat-sub">Active & Health 100%</div>
+          </div>
+        </div>
+
+        <!-- Cohorts List -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <span>🏛️</span> Active Academic Cohorts
+            </h3>
+            <span class="role-badge">3 Cohorts Live</span>
+          </div>
+
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Cohort Name</th>
+                <th>Track</th>
+                <th>Capacity</th>
+                <th>Enrolled</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Classical Arabic & TOAFL Mastery (Batch 4)</strong></td>
+                <td>Arabic Linguistic Wing</td>
+                <td>35 Seats</td>
+                <td><strong style="color:#34d399;">30 Students</strong></td>
+                <td><span class="status-pill graded">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Academic English & TOEFL Accelerator</strong></td>
+                <td>English Academic Wing</td>
+                <td>40 Seats</td>
+                <td><strong style="color:#34d399;">35 Students</strong></td>
+                <td><span class="status-pill graded">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Scholar-Warrior Hybrid Fellowship</strong></td>
+                <td>Humanities + Combat Dojo</td>
+                <td>25 Seats</td>
+                <td><strong style="color:#34d399;">25 Students</strong></td>
+                <td><span class="status-pill graded">Full</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- User Management Quick Hub -->
+        <div class="card-box" style="margin-top:24px; border-color:rgba(139,92,246,0.3);">
+          <div class="card-box-header" style="flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="card-box-title">
+                <span>👥</span> Registered User Management & Access Control
+              </h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                Enable/Disable accounts, reset passwords, wipe student data, and bulk import/export CSV.
+              </p>
+            </div>
+            <a href="admin-users.html" class="btn-primary" style="width:auto; padding:8px 18px; text-decoration:none;">
+              Open Full User Directory →
+            </a>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-top:16px;">
+            <div style="background:var(--bg-card); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;">ACCESS TOGGLES</div>
+              <div style="font-size:14px; font-weight:800; color:#ffffff; margin-top:4px;">Instant Account Suspension</div>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Disable compromised accounts in 1 click.</div>
+            </div>
+
+            <div style="background:var(--bg-card); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;">SECURITY RESETS</div>
+              <div style="font-size:14px; font-weight:800; color:#ffffff; margin-top:4px;">Password & Profile Resets</div>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Dispatch recovery links or set temporary keys.</div>
+            </div>
+
+            <div style="background:var(--bg-card); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;">DATA PIPELINES</div>
+              <div style="font-size:14px; font-weight:800; color:#ffffff; margin-top:4px;">Bulk CSV / JSON Import & Export</div>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Seamless backup and school SIS integration.</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Executive Operations • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="admin-dashboard.html" class="bottom-nav-item active" title="Cockpit">
+      <span class="bottom-nav-icon">🏛️</span>
+      <span>Cockpit</span>
+    </a>
+    <a href="admin-users.html" class="bottom-nav-item" title="Users">
+      <span class="bottom-nav-icon">👥</span>
+      <span>Users</span>
+    </a>
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Student View">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Student</span>
+    </a>
+    <a href="instructor-dashboard.html" class="bottom-nav-item" title="Faculty View">
+      <span class="bottom-nav-icon">👨‍🏫</span>
+      <span>Faculty</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth.requireAuth(['admin']);
+      if (!user) return;
+      document.getElementById('sidebar-admin-name').innerText = user.full_name || 'Admin';
+      document.getElementById('sidebar-avatar').innerText = (user.full_name || 'A').charAt(0).toUpperCase();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Faculty & Sensei Command Studio | BUANA ACADEMY</title>
+  <meta name="description" content="Instructor Command Studio - Manage cohort lectures, grade student Google Drive submissions, and inspect Dojo mat attendance.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍🏫</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #b45309, #d97706); border-color:rgba(251,191,36,0.5);">👨‍🏫</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px; color:var(--accent-gold);">Faculty Studio</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="instructor-dashboard.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">👨‍🏫</span>
+              <span>Studio Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-evaluations.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📝</span>
+              <span>Grading Queue</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-mat-scanner.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Dojo QR Scanner</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom Video Player</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar" style="background:var(--accent-gold); color:#000; font-weight:800;">F</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-faculty-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Ust. Farhan Iskandar
+            </div>
+            <div style="font-size:10px; color:var(--accent-gold); font-weight:700;">
+              FACULTY SENSEI
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Faculty Studio
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="instructor-evaluations.html" class="role-badge instructor" style="text-decoration:none; font-size:9px;">Grade Queue 📝</a>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="font-size:15px; font-weight:800; color:#ffffff;">
+            Faculty & Sensei Command Studio
+          </div>
+
+          <div class="header-actions">
+            <div class="role-badge instructor">FACULTY SENSEI</div>
+            <div class="user-avatar-btn">
+              <div class="user-avatar-img" id="header-avatar" style="background:var(--accent-gold); color:#000;">F</div>
+              <span id="header-faculty-name" style="font-size:12px; font-weight:800; color:#fff;">Ust. Farhan Iskandar, Lc.</span>
+            </div>
+            <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()">Sign Out ⎋</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Faculty Cockpit Content -->
+      <main class="dashboard-container" style="padding:24px 32px;">
+        
+        <!-- Schedule Banner -->
+        <div class="card-box" style="background:linear-gradient(135deg, #0b1329 0%, #1e1b18 50%, #451a03 100%); border-color:rgba(251,191,36,0.3);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+            <div style="max-width:650px;">
+              <span style="display:inline-block; padding:4px 10px; border-radius:9999px; background:rgba(251,191,36,0.2); color:#fcd34d; font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
+                🎙️ Upcoming Live Halaqah Duty
+              </span>
+              <h2 style="font-size:24px; font-weight:800; color:#ffffff; letter-spacing:-0.02em;">
+                Classical Arabic: Matan Al-Ajrumiyyah Live Studio
+              </h2>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+                Scheduled tonight at <strong>19:30 WIB</strong>. 35 enrolled cohort students. 
+                Student oral recitations and essays are pending evaluation in your Supabase submissions queue.
+              </p>
+            </div>
+
+            <div style="text-align:right;">
+              <a href="instructor-evaluations.html" class="btn-primary" style="display:inline-block; text-decoration:none; background:linear-gradient(135deg, #d97706, #fbbf24); color:#060a17; font-weight:900; padding:12px 24px;">
+                Open Grading Queue (Supabase) 📝
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor Metrics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card" style="border-color:rgba(251,191,36,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Assigned Students</span>
+              <span class="stat-icon">👥</span>
+            </div>
+            <div class="stat-value" style="color:#fde047;">35 Students</div>
+            <div class="stat-sub" style="color:var(--accent-gold);">Cohort Batch 4 (ARA-2026-B4)</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(139,92,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Submissions Queue</span>
+              <span class="stat-icon">📁</span>
+            </div>
+            <div class="stat-value" style="color:#c084fc;" id="stat-pending-subs">Loading...</div>
+            <div class="stat-sub">Google Drive Shared Links</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Lectures Published</span>
+              <span class="stat-icon">🎥</span>
+            </div>
+            <div class="stat-value" style="color:#34d399;">4 Modules</div>
+            <div class="stat-sub">Video Embeds & Direct MP4</div>
+          </div>
+        </div>
+
+        <!-- 2-Column Content Layout -->
+        <div class="content-grid-2-1">
+          
+          <!-- Left: Recent Submissions Awaiting Review -->
+          <div class="card-box">
+            <div class="card-box-header">
+              <h3 class="card-box-title">
+                <span>📥</span> Student Google Drive Submissions (Live Supabase Sync)
+              </h3>
+              <a href="instructor-evaluations.html" class="btn-secondary" style="text-decoration:none;">
+                Full Review Studio →
+              </a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table" id="instructor-subs-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Lesson</th>
+                    <th>Google Drive Link</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="instructor-subs-tbody">
+                  <tr>
+                    <td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
+                      Loading submissions from Supabase table...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Active Teaching Duties & Quick Actions -->
+          <div>
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>⚡</span> Quick Faculty Tools
+                </h3>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="portal-classroom.html" class="btn-secondary" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none; padding:12px;">
+                  <span>🎥 Open Classroom Video Player</span>
+                  <span>→</span>
+                </a>
+                <a href="instructor-evaluations.html" class="btn-secondary" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none; padding:12px;">
+                  <span>📝 Grade Oral & Written Assignments</span>
+                  <span>→</span>
+                </a>
+                <a href="instructor-mat-scanner.html" class="btn-secondary" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none; padding:12px;">
+                  <span>🥋 Scan Bandung Dojo QR Passes</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card-box" style="border-color:rgba(16,185,129,0.2);">
+              <h4 style="color:#ffffff; font-size:14px; font-weight:800; margin-bottom:8px;">
+                💡 Supabase Integration Notice
+              </h4>
+              <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+                All student assignment submissions via Google Drive links are written to the <code>submissions</code> table and can be graded with instant <code>.update()</code> actions.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Faculty Command Studio • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (For Faculty) -->
+  <nav class="portal-bottom-nav">
+    <a href="instructor-dashboard.html" class="bottom-nav-item active" title="Studio Overview">
+      <span class="bottom-nav-icon">👨‍🏫</span>
+      <span>Studio</span>
+    </a>
+    <a href="instructor-evaluations.html" class="bottom-nav-item" title="Grading Queue">
+      <span class="bottom-nav-icon">📝</span>
+      <span>Grading</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="instructor-mat-scanner.html" class="bottom-nav-item" title="Dojo QR Scanner">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>QR Scanner</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const user = window.buanaAuth.requireAuth(['instructor', 'admin']);
+      if (!user) return;
+
+      const name = user.full_name || 'Ust. Farhan Iskandar, Lc.';
+      const initial = name.charAt(0).toUpperCase();
+
+      document.getElementById('header-faculty-name').innerText = name;
+      document.getElementById('sidebar-faculty-name').innerText = name;
+      document.getElementById('header-avatar').innerText = initial;
+      document.getElementById('sidebar-avatar').innerText = initial;
+
+      await loadSubmissions();
+    });
+
+    async function loadSubmissions() {
+      try {
+        const subs = await window.buanaAuth.getSubmissions(null, 'instructor');
+        const pendingCount = subs.filter(s => s.status === 'Submitted' || s.status === 'In Review').length;
+        document.getElementById('stat-pending-subs').innerText = `${pendingCount} Pending`;
+
+        const tbody = document.getElementById('instructor-subs-tbody');
+        if (!subs || subs.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
+                No student submissions in queue.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = subs.slice(0, 5).map(sub => {
+          const statusClass = sub.status === 'Graded' ? 'graded' : sub.status === 'In Review' ? 'review' : 'submitted';
+          const shortUrl = sub.drive_url.length > 25 ? sub.drive_url.substring(0, 22) + '...' : sub.drive_url;
+          return `
+            <tr>
+              <td>
+                <strong style="color:#ffffff;">${sub.student_name}</strong>
+              </td>
+              <td>${sub.lesson_id.toUpperCase()}</td>
+              <td>
+                <a href="${encodeURI(sub.drive_url)}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline; font-family:var(--font-mono); font-size:11px;">
+                  📁 ${shortUrl} ↗
+                </a>
+              </td>
+              <td>
+                <span class="status-pill ${statusClass}">${sub.status}</span>
+              </td>
+              <td>
+                <a href="instructor-evaluations.html?subId=${sub.id}" class="btn-secondary" style="padding:4px 8px; font-size:11px; text-decoration:none;">
+                  Evaluate →
+                </a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {
+        console.error('Error loading instructor submissions:', e);
+      }
+    }
+  </script>
+</body>
+</html>

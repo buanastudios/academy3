@@ -1,0 +1,11 @@
+{
+  "name": "buana-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buana Academy Production Portal powered by Supabase",
+  "scripts": {
+    "supabase:link": "npx -y supabase link --project-ref rqtjoyreslkwtkkuwith",
+    "supabase:status": "npx -y supabase status",
+    "db:push": "npx -y supabase db push"
+  }
+}

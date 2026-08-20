@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Student Evaluations & Grading Studio | BUANA ACADEMY</title>
+  <meta name="description" content="Evaluate student Google Drive assignment submissions with rubrics, grades, and feedback synced to Supabase.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #b45309, #d97706); border-color:rgba(251,191,36,0.5);">👨‍🏫</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px; color:var(--accent-gold);">Grading Studio</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="instructor-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">👨‍🏫</span>
+              <span>Studio Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-evaluations.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">📝</span>
+              <span>Grading Queue</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-mat-scanner.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Dojo QR Scanner</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom Studio</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar" style="background:var(--accent-gold); color:#000; font-weight:800;">F</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-faculty-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Ust. Farhan Iskandar
+            </div>
+            <div style="font-size:10px; color:var(--accent-gold); font-weight:700;">
+              FACULTY
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Grading Queue
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="role-badge instructor" id="mobile-queue-badge">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="instructor-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Faculty Studio
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;">
+              Assignment Grading Queue (Supabase Submissions)
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="role-badge instructor" id="queue-count-badge">Loading queue...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Grading Queue Main Section -->
+      <main class="dashboard-container" style="max-width:1000px; padding:24px 32px;">
+        
+        <div class="card-box" style="margin-bottom:24px;">
+          <h2 style="font-size:20px; font-weight:800; color:#ffffff; margin-bottom:6px;">
+            Student Google Drive Submissions Studio
+          </h2>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.6;">
+            Review student oral recitations, grammatical parsing documents, and synthesis essays submitted via Google Drive. 
+            Submitting a grade directly fires an <code>.update()</code> action into the Supabase <code>submissions</code> table.
+          </p>
+        </div>
+
+        <!-- Live Alert Banner -->
+        <div id="eval-alert" class="alert-banner info" style="display:none; margin-bottom:20px;">
+          <span id="eval-alert-icon">ℹ️</span>
+          <span id="eval-alert-text">Evaluation queue loaded.</span>
+        </div>
+
+        <!-- Submissions Queue Cards Container -->
+        <div id="evaluations-container" style="display:flex; flex-direction:column; gap:20px;">
+          <div style="text-align:center; padding:40px; color:var(--text-muted);">
+            Loading submissions from Supabase table...
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Faculty Evaluations Studio • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (For Faculty) -->
+  <nav class="portal-bottom-nav">
+    <a href="instructor-dashboard.html" class="bottom-nav-item" title="Studio Overview">
+      <span class="bottom-nav-icon">👨‍🏫</span>
+      <span>Studio</span>
+    </a>
+    <a href="instructor-evaluations.html" class="bottom-nav-item active" title="Grading Queue">
+      <span class="bottom-nav-icon">📝</span>
+      <span>Grading</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="instructor-mat-scanner.html" class="bottom-nav-item" title="Dojo QR Scanner">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>QR Scanner</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    let submissionsList = [];
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const user = window.buanaAuth.requireAuth(['instructor', 'admin']);
+      if (!user) return;
+
+      const name = user.full_name || 'Ust. Farhan Iskandar, Lc.';
+      document.getElementById('sidebar-faculty-name').innerText = name;
+      document.getElementById('sidebar-avatar').innerText = name.charAt(0).toUpperCase();
+
+      await loadAllSubmissions();
+    });
+
+    async function loadAllSubmissions() {
+      try {
+        submissionsList = await window.buanaAuth.getSubmissions(null, 'instructor');
+        document.getElementById('queue-count-badge').innerText = `${submissionsList.length} Total Submissions`;
+        const mobileBadge = document.getElementById('mobile-queue-badge');
+        if (mobileBadge) mobileBadge.innerText = `${submissionsList.length} Queue`;
+
+        const container = document.getElementById('evaluations-container');
+        if (!submissionsList || submissionsList.length === 0) {
+          container.innerHTML = `
+            <div class="card-box" style="text-align:center; padding:40px; color:var(--text-muted);">
+              No submissions found in Supabase table.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = submissionsList.map(sub => {
+          const isGraded = sub.status === 'Graded';
+          const formattedDate = new Date(sub.submitted_at).toLocaleDateString(undefined, { 
+            month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' 
+          });
+
+          return `
+            <div class="card-box" id="sub-card-${sub.id}" style="border-color:${isGraded ? 'rgba(16,185,129,0.3)' : 'rgba(251,191,36,0.4)'};">
+              
+              <!-- Submission Header -->
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--border-color); padding-bottom:14px; margin-bottom:16px;">
+                <div>
+                  <span style="font-size:10px; font-weight:800; color:var(--accent-purple); text-transform:uppercase;">
+                    Lesson: ${sub.lesson_id.toUpperCase()}
+                  </span>
+                  <h3 style="font-size:16px; font-weight:800; color:#ffffff; margin-top:2px;">
+                    Student: ${sub.student_name}
+                  </h3>
+                  <div style="font-size:11px; color:var(--text-muted);">
+                    Submitted: ${formattedDate} • Ref: <code>${sub.id}</code>
+                  </div>
+                </div>
+
+                <span class="status-pill ${isGraded ? 'graded' : 'submitted'}" id="status-pill-${sub.id}">
+                  ${sub.status}
+                </span>
+              </div>
+
+              <!-- Student Google Drive Shared Link Box -->
+              <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                  <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+                    STUDENT GOOGLE DRIVE LINK:
+                  </div>
+                  <a href="${encodeURI(sub.drive_url)}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline; font-family:var(--font-mono); font-size:12px; font-weight:700;">
+                    📁 ${sub.drive_url} ↗
+                  </a>
+                </div>
+
+                <a href="${encodeURI(sub.drive_url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 14px; font-size:12px; text-decoration:none;">
+                  Open File in Google Drive ↗
+                </a>
+              </div>
+
+              ${sub.notes ? `
+                <div style="margin-bottom:16px; font-size:12px; color:var(--text-muted); background:rgba(255,255,255,0.02); padding:10px; border-radius:var(--radius-sm);">
+                  <strong>Student Notes:</strong> "${sub.notes}"
+                </div>
+              ` : ''}
+
+              <!-- Rubric & Grading Form -->
+              <form onsubmit="handleGradeSubmit(event, '${sub.id}')" style="background:var(--bg-card-elevated); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
+                <div style="font-size:13px; font-weight:800; color:#ffffff; margin-bottom:12px;">
+                  📝 Faculty Evaluation & Grading
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Grade / Score Scale</label>
+                    <input type="text" id="grade-input-${sub.id}" class="form-input" required placeholder="e.g. 95/100 (Mumtaz) or A+" value="${sub.grade || '95/100 (Mumtaz)'}">
+                  </div>
+
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Review Status</label>
+                    <select id="status-select-${sub.id}" class="form-select">
+                      <option value="Graded" ${sub.status === 'Graded' ? 'selected' : ''}>Graded (Approved)</option>
+                      <option value="In Review" ${sub.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                      <option value="Revision Required" ${sub.status === 'Revision Required' ? 'selected' : ''}>Revision Required</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Faculty Constructive Feedback</label>
+                  <textarea id="feedback-input-${sub.id}" class="form-textarea" rows="2" placeholder="e.g. Excellent articulation of the grammatical case markers and clear vocalization.">${sub.feedback || 'Excellent recitation articulation and accurate grammatical case inflection.'}</textarea>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end;">
+                  <button type="submit" id="btn-grade-${sub.id}" class="btn-primary" style="width:auto; padding:10px 24px; background:linear-gradient(135deg, #d97706, #fbbf24); color:#060a17;">
+                    Save Grade to Supabase 💾
+                  </button>
+                </div>
+              </form>
+
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Error loading submissions queue:', err);
+      }
+    }
+
+    async function handleGradeSubmit(e, subId) {
+      e.preventDefault();
+      const grade = document.getElementById(`grade-input-${subId}`).value;
+      const status = document.getElementById(`status-select-${subId}`).value;
+      const feedback = document.getElementById(`feedback-input-${subId}`).value;
+      const btn = document.getElementById(`btn-grade-${subId}`);
+
+      btn.disabled = true;
+      btn.innerText = 'Updating Supabase...';
+
+      try {
+        await window.buanaAuth.gradeSubmission(subId, {
+          grade: grade,
+          feedback: feedback,
+          status: status
+        });
+
+        const pill = document.getElementById(`status-pill-${subId}`);
+        pill.className = `status-pill ${status === 'Graded' ? 'graded' : 'review'}`;
+        pill.innerText = status;
+
+        showEvalAlert(`Submission ${subId} successfully graded and updated in Supabase!`, 'success');
+      } catch (err) {
+        showEvalAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Save Grade to Supabase 💾';
+      }
+    }
+
+    function showEvalAlert(text, type = 'info') {
+      const banner = document.getElementById('eval-alert');
+      const icon = document.getElementById('eval-alert-icon');
+      const msg = document.getElementById('eval-alert-text');
+
+      banner.className = `alert-banner ${type}`;
+      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+      msg.innerText = text;
+      banner.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

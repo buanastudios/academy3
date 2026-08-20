@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Language Lab: TOAFL & TOEFL Simulator | BUANA ACADEMY</title>
+  <meta name="description" content="Language testing laboratory for Arabic TOAFL and Academic English TOEFL simulations.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px;">Language Lab</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom & Lectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-langlab.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">📜</span>
+              <span>Language Lab</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dojo.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Bandung Dojo Pass</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-transcripts.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Transcripts & Diploma</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-student-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Zayd Al-Harithi
+            </div>
+            <div style="font-size:10px; color:var(--primary-hover); font-weight:700;">
+              STUDENT
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Language Testing Lab
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="role-badge" style="font-size:9px; background:rgba(251,191,36,0.15); color:var(--accent-gold);">14:45</span>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Dashboard
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;">
+              Language Testing Lab (TOAFL Arabic & TOEFL English)
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="role-badge" style="background:rgba(251,191,36,0.15); color:var(--accent-gold); border-color:rgba(251,191,36,0.3);">
+              ⏱️ Timer: 14:45 Remaining
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Simulator Workspace -->
+      <main class="dashboard-container" style="max-width:900px; padding:24px 32px;">
+        
+        <!-- Wing Toggle Switcher -->
+        <div style="display:flex; justify-content:center; margin-bottom:24px;">
+          <div class="tab-group" style="max-width:440px; width:100%;">
+            <button type="button" id="tab-btn-toafl" class="tab-btn active" onclick="switchLabWing('toafl')">
+              TOAFL Arabic (600 Scale)
+            </button>
+            <button type="button" id="tab-btn-toefl" class="tab-btn" onclick="switchLabWing('toefl')">
+              TOEFL English (120 Scale)
+            </button>
+          </div>
+        </div>
+
+        <!-- TOAFL Arabic Workspace -->
+        <div id="wing-toafl" class="card-box" style="border-color:rgba(139,92,246,0.4); padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px; margin-bottom:20px;">
+            <div>
+              <span style="font-size:11px; font-weight:800; color:var(--accent-purple); text-transform:uppercase;">
+                Classical Arabic Assessment (TOAFL)
+              </span>
+              <h2 style="font-size:20px; font-weight:800; color:#ffffff;">
+                Section 2: Grammatical Parsing (Nahw & I'rab)
+              </h2>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:12px; font-family:var(--font-mono); color:var(--primary-hover);">Question 3 of 40</span>
+            </div>
+          </div>
+
+          <!-- Arabic Passage Box -->
+          <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:24px; margin-bottom:24px; text-align:right; direction:rtl;">
+            <p style="font-family:'Amiri', serif; font-size:22px; line-height:2.2; color:#ffffff;">
+              قالَ المُصَنِّفُ رَحِمَهُ اللَّهُ تَعَالَى: «الكَلَامُ هُوَ اللَّفْظُ المُرَكَّبُ المُفِيدُ بِالوِضْعِ، وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى».
+            </p>
+          </div>
+
+          <!-- Question Prompt -->
+          <div style="margin-bottom:20px;">
+            <h4 style="font-size:14px; font-weight:800; color:#ffffff; margin-bottom:12px;">
+              Q3. What is the precise grammatical status (إعراب) and inflectional marker for the word «المُرَكَّبُ» in the passage above?
+            </h4>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="q3" value="A">
+                <span style="font-size:13px; color:var(--text-main);">A. Khabar (خبر) for the pronoun "huwa", nominative with dammah.</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="q3" value="B" checked>
+                <span style="font-size:13px; color:#ffffff; font-weight:700;">B. Na't / Adjective (نعت) modifying «اللفظ», nominative with apparent dammah (الضمة الظاهرة).</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="q3" value="C">
+                <span style="font-size:13px; color:var(--text-main);">C. Maf'ul bihi (مفعول به), accusative with fathah.</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="q3" value="D">
+                <span style="font-size:13px; color:var(--text-main);">D. Mudhaf ilayh (مضاف إليه), genitive with kasrah.</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:20px; margin-top:24px;">
+            <button type="button" class="btn-secondary">← Previous Question</button>
+            <button type="button" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="alert('Answer confirmed. Advancing to Question 4...')">
+              Confirm & Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- TOEFL English Workspace -->
+        <div id="wing-toefl" class="card-box" style="display:none; border-color:rgba(59,130,246,0.4); padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px; margin-bottom:20px;">
+            <div>
+              <span style="font-size:11px; font-weight:800; color:#60a5fa; text-transform:uppercase;">
+                Academic English Assessment (TOEFL iBT)
+              </span>
+              <h2 style="font-size:20px; font-weight:800; color:#ffffff;">
+                Section 1: Academic Reading & Textual Synthesis
+              </h2>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:12px; font-family:var(--font-mono); color:#93c5fd;">Question 1 of 30</span>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:20px; margin-bottom:24px; font-size:13px; line-height:1.7; color:var(--text-main);">
+            <p>
+              "The cognitive benefits of early bilingual acquisition extend beyond linguistic competence. Recent neuroimaging data indicate that individuals who actively switch between two syntactic frameworks exhibit enhanced executive function, higher working memory retention, and heightened resilience against cognitive decline in longitudinal cohorts..."
+            </p>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <h4 style="font-size:14px; font-weight:800; color:#ffffff; margin-bottom:12px;">
+              Q1. According to the paragraph, the term <em>"executive function"</em> primarily relates to:
+            </h4>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="toefl_q1" value="A" checked>
+                <span style="font-size:13px; color:#ffffff; font-weight:700;">A. Advanced cognitive control, task-switching, and attentional focus.</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="toefl_q1" value="B">
+                <span style="font-size:13px; color:var(--text-main);">B. Strict verbal vocabulary memorization rates.</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:20px; margin-top:24px;">
+            <button type="button" class="btn-secondary">← Previous Question</button>
+            <button type="button" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="alert('TOEFL Answer verified. Proceeding...')">
+              Confirm & Next Question →
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Language Lab • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Dashboard">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="portal-langlab.html" class="bottom-nav-item active" title="Language Lab">
+      <span class="bottom-nav-icon">📜</span>
+      <span>Lang Lab</span>
+    </a>
+    <a href="portal-dojo.html" class="bottom-nav-item" title="Dojo Pass">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>Dojo Pass</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function switchLabWing(wing) {
+      document.getElementById('tab-btn-toafl').className = `tab-btn ${wing === 'toafl' ? 'active' : ''}`;
+      document.getElementById('tab-btn-toefl').className = `tab-btn ${wing === 'toefl' ? 'active' : ''}`;
+      document.getElementById('wing-toafl').style.display = wing === 'toafl' ? 'block' : 'none';
+      document.getElementById('wing-toefl').style.display = wing === 'toefl' ? 'block' : 'none';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth.getUser();
+      if (user) {
+        document.getElementById('sidebar-student-name').innerText = user.full_name || 'Student';
+        document.getElementById('sidebar-avatar').innerText = (user.full_name || 'S').charAt(0).toUpperCase();
+      }
+    });
+  </script>
+</body>
+</html>

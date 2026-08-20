@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bandung Dojo QR Check-In Pass | BUANA ACADEMY</title>
+  <meta name="description" content="Student Martial Arts Check-In Pass for Bandung Mat Facility - BJJ, Aikido, and Functional Conditioning.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px;">Dojo Facility</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom & Lectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-langlab.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📜</span>
+              <span>Language Lab</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dojo.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Bandung Dojo Pass</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-transcripts.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Transcripts & Diploma</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-student-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Zayd Al-Harithi
+            </div>
+            <div style="font-size:10px; color:var(--accent-gold); font-weight:700;">
+              SCHOLAR-WARRIOR
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Bandung Dojo Pass
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="status-pill graded" style="font-size:9px;">PASS ACTIVE</span>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Dashboard
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;">
+              Bandung Dojo Mat Admission Pass (BJJ & Aikido)
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="status-pill graded">MAT CLEARANCE: ACTIVE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Pass Card Container -->
+      <main class="dashboard-container" style="max-width:540px; padding:24px 20px;">
+        
+        <div class="card-box" style="border:2px solid rgba(251,191,36,0.4); background:radial-gradient(circle at 50% 0%, #291e0a 0%, #0b1329 100%); text-align:center; padding:32px 24px;">
+          
+          <div style="display:inline-block; padding:4px 12px; border-radius:9999px; background:rgba(251,191,36,0.2); color:var(--accent-gold); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;">
+            🥋 Official Mat Pass 2026
+          </div>
+
+          <h2 style="font-size:22px; font-weight:900; color:#ffffff; letter-spacing:-0.02em;" id="dojo-pass-name">
+            Zayd Al-Harithi
+          </h2>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+            Fellowship Cohort Batch 4 • Scholar-Warrior Track
+          </p>
+
+          <!-- QR Code Badge -->
+          <div style="background:#ffffff; padding:16px; border-radius:var(--radius-lg); display:inline-block; margin-bottom:20px; box-shadow:0 10px 30px rgba(0,0,0,0.6);">
+            <img 
+              id="qr-pass-img"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BUANA-DOJO-PASS-ZAYD-2026" 
+              alt="Dojo QR Pass" 
+              style="display:block; width:180px; height:180px;"
+            >
+          </div>
+
+          <div style="font-family:var(--font-mono); font-size:13px; color:var(--accent-gold); font-weight:800; margin-bottom:16px;" id="dojo-pass-code">
+            PASS-ID: BUANA-DOJO-2026-8819
+          </div>
+
+          <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; font-size:12px; text-align:left; line-height:1.6; color:var(--text-main);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:var(--text-muted);">Facility:</span>
+              <strong style="color:#ffffff;">Buana Dojo, Dago Bandung</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:var(--text-muted);">Disciplines:</span>
+              <strong style="color:#ffffff;">Brazilian Jiu-Jitsu & Aikido</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--text-muted);">Medical Waiver:</span>
+              <span style="color:#34d399; font-weight:700;">Signed & Verified ✓</span>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Bandung Dojo Facility • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Dashboard">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="portal-langlab.html" class="bottom-nav-item" title="Language Lab">
+      <span class="bottom-nav-icon">📜</span>
+      <span>Lang Lab</span>
+    </a>
+    <a href="portal-dojo.html" class="bottom-nav-item active" title="Dojo Pass">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>Dojo Pass</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth.getUser();
+      if (user) {
+        const name = user.full_name || 'Student';
+        document.getElementById('dojo-pass-name').innerText = name;
+        document.getElementById('sidebar-student-name').innerText = name;
+        document.getElementById('sidebar-avatar').innerText = name.charAt(0).toUpperCase();
+
+        const passData = `BUANA-DOJO-PASS-${user.id || '2026'}`;
+        document.getElementById('qr-pass-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(passData)}`;
+        document.getElementById('dojo-pass-code').innerText = `PASS-ID: BUANA-DOJO-${(user.id || '8819').substring(0, 8).toUpperCase()}`;
+      }
+    });
+  </script>
+</body>
+</html>

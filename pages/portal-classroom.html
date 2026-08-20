@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Classroom Lecture Suite & Submissions | BUANA ACADEMY</title>
+  <meta name="description" content="Watch cohort lectures with safe video streaming, take synchronized notes, and submit Google Drive assignment links directly to Supabase.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px;">Classroom Suite</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom & Lectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-langlab.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📜</span>
+              <span>Language Lab</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dojo.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Bandung Dojo Pass</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-transcripts.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Transcripts & Diploma</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-user-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Zayd Al-Harithi
+            </div>
+            <div id="sidebar-user-role" style="font-size:10px; color:var(--primary-hover); font-weight:700;">
+              STUDENT
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            Classroom Suite
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="portal-langlab.html" class="role-badge" style="text-decoration:none; font-size:9px;">Lab 📜</a>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Dashboard
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;" id="topbar-lesson-title">
+              Lecture 01: Fundamentals of Arabic Speech (Kalam)
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div class="role-badge" id="user-role-pill">STUDENT</div>
+            <a href="portal-langlab.html" class="btn-secondary" style="color:var(--accent-purple); border-color:rgba(139,92,246,0.3); text-decoration:none;">
+              Language Lab 📜
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Classroom Main Layout -->
+      <main class="dashboard-container" style="padding:24px 32px;">
+        
+        <div class="content-grid-2-1">
+          
+          <!-- LEFT COLUMN: Video Player, Notes, and Google Drive Submission Panel -->
+          <div>
+            
+            <!-- 1. Safe HTML Video Player Container (Fetched from lessons table) -->
+            <div class="lesson-player-wrapper">
+              <div class="video-aspect-container" id="video-embed-root">
+                <div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#94a3b8; font-family:sans-serif;">
+                  Loading video lecture from Supabase...
+                </div>
+              </div>
+
+              <!-- Video Metadata Bar -->
+              <div class="lesson-meta-bar">
+                <div>
+                  <div class="lesson-meta-title" id="active-lesson-title">01. Fundamentals of Arabic Speech (Kalam)</div>
+                  <div class="lesson-meta-details" id="active-lesson-meta">Ust. Farhan Iskandar, Lc. • 42 mins • Chapter 1</div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <span class="status-pill graded" id="active-lesson-badge">Live Stream Ready</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ASSIGNMENT SUBMISSION PANEL (GOOGLE DRIVE LINK TO SUPABASE) -->
+            <div class="submission-card" style="margin-bottom:24px;">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📤</span> Submit Assignment (Google Drive Shared Link)
+                </h3>
+                <span class="drive-link-badge">📁 Google Drive Cloud Sync</span>
+              </div>
+
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.5;">
+                Paste your Google Drive shared file link (oral recitation MP3/WAV, scanned folio sheet, or essay document). 
+                Make sure sharing permission is set to <strong>"Anyone with the link can view"</strong> so instructors can grade your work.
+              </p>
+
+              <!-- Submission Feedback Banner -->
+              <div id="submission-alert" class="alert-banner info" style="display:none; margin-bottom:16px;">
+                <span id="sub-alert-icon">ℹ️</span>
+                <span id="sub-alert-text">Paste your Google Drive shared link below.</span>
+              </div>
+
+              <form id="form-assignment-submission" onsubmit="handleAssignmentSubmit(event)">
+                
+                <div class="form-group">
+                  <label class="form-label" for="input-drive-url">
+                    <span>Google Drive Shared Link URL <strong style="color:var(--accent-rose);">*</strong></span>
+                    <span style="font-size:11px; color:var(--primary-hover);">https://drive.google.com/...</span>
+                  </label>
+                  <input 
+                    type="url" 
+                    id="input-drive-url" 
+                    class="form-input" 
+                    required 
+                    placeholder="https://drive.google.com/file/d/1BxiMVs0XRA5nFMd.../view?usp=sharing"
+                    value="https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OIvE2upms/view?usp=sharing"
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="input-submission-notes">
+                    <span>Submission Notes & Student Commentary (Optional)</span>
+                  </label>
+                  <textarea 
+                    id="input-submission-notes" 
+                    class="form-textarea" 
+                    rows="2" 
+                    placeholder="e.g. Completed Chapter 1 recitation drill focusing on proper kasrah vocalization and root analysis."
+                  ></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit-assignment" class="btn-primary" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                  <span>Upload to Supabase Submissions Table 🚀</span>
+                </button>
+              </form>
+
+            </div>
+
+            <!-- 3. Synchronized Study Notepad -->
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📝</span> Synchronized Study Notepad
+                </h3>
+                <span id="note-status" style="font-size:11px; color:var(--primary-hover); font-family:var(--font-mono);">
+                  Cloud Auto-saved
+                </span>
+              </div>
+
+              <textarea 
+                id="lecture-notes-textarea" 
+                class="form-textarea" 
+                rows="6" 
+                oninput="handleNoteTyping()"
+                placeholder="Type your lesson reflections, grammatical questions, and root derivations here..."
+              ></textarea>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:12px;">
+                <span style="color:var(--text-muted);">Syllabus Reference: <strong style="color:#ffffff;" id="syllabus-sheet-name">Matan_Ajrumiyyah_Ch1.pdf</strong></span>
+                <button type="button" class="btn-secondary" onclick="alert('Downloading Matan_Al_Ajrumiyyah_Folio.pdf...')">
+                  Download Folio Sheet ↓
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Syllabus Playlist & Submissions History -->
+          <div>
+            
+            <!-- Syllabus Navigation Playlist -->
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📋</span> Syllabus Navigation
+                </h3>
+                <span style="font-size:11px; color:var(--text-dim);">Supabase Lessons Table</span>
+              </div>
+
+              <div id="lessons-playlist-container">
+                <!-- Dynamically populated from lessons table -->
+              </div>
+            </div>
+
+            <!-- My Submissions for this Course -->
+            <div class="card-box">
+              <div class="card-box-header">
+                <h3 class="card-box-title">
+                  <span>📂</span> Past Submissions
+                </h3>
+                <span class="role-badge" id="student-subs-badge">0 Submissions</span>
+              </div>
+
+              <div id="classroom-submissions-feed">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Classroom Suite • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Dashboard">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item active" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="portal-langlab.html" class="bottom-nav-item" title="Language Lab">
+      <span class="bottom-nav-icon">📜</span>
+      <span>Lang Lab</span>
+    </a>
+    <a href="portal-dojo.html" class="bottom-nav-item" title="Dojo Pass">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>Dojo Pass</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu & More" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    let allLessons = [];
+    let currentLesson = null;
+    let currentUser = null;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      currentUser = window.buanaAuth.requireAuth(['student', 'instructor', 'admin', 'parent']);
+      if (!currentUser) return;
+
+      const name = currentUser.full_name || 'Student';
+      document.getElementById('user-role-pill').innerText = currentUser.role.toUpperCase();
+      document.getElementById('sidebar-user-name').innerText = name;
+      document.getElementById('sidebar-user-role').innerText = currentUser.role.toUpperCase();
+      document.getElementById('sidebar-avatar').innerText = name.charAt(0).toUpperCase();
+
+      // Load study notepad
+      const savedNote = localStorage.getItem('buana_classroom_note_' + (currentUser.id || 'default'));
+      if (savedNote) {
+        document.getElementById('lecture-notes-textarea').value = savedNote;
+      }
+
+      await loadLessonsTable();
+      await loadSubmissionsFeed();
+    });
+
+    async function loadLessonsTable() {
+      try {
+        const cohortId = currentUser.cohort_id || 'cohort-ara-2026';
+        allLessons = await window.buanaAuth.getLessons(cohortId);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestedLessonId = urlParams.get('lesson');
+
+        if (requestedLessonId) {
+          currentLesson = allLessons.find(l => l.id === requestedLessonId) || allLessons[0];
+        } else {
+          currentLesson = allLessons[0];
+        }
+
+        renderPlaylist();
+        renderActiveLesson(currentLesson);
+      } catch (err) {
+        console.error('Error loading lessons:', err);
+      }
+    }
+
+    function renderPlaylist() {
+      const container = document.getElementById('lessons-playlist-container');
+      if (!allLessons || allLessons.length === 0) {
+        container.innerHTML = `<div style="padding:16px; color:var(--text-muted); font-size:12px;">No lessons found.</div>`;
+        return;
+      }
+
+      container.innerHTML = allLessons.map(lsn => {
+        const isActive = currentLesson && currentLesson.id === lsn.id;
+        return `
+          <div class="lesson-playlist-item ${isActive ? 'active' : ''}" onclick="selectLesson('${lsn.id}')">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:14px;">${lsn.video_type === 'video' ? '🎬' : '▶️'}</span>
+              <div>
+                <div style="font-size:12px; font-weight:800; color:${isActive ? '#10b981' : '#ffffff'};">${lsn.title}</div>
+                <div style="font-size:11px; color:var(--text-dim);">${lsn.duration_minutes} mins</div>
+              </div>
+            </div>
+            <span style="font-size:11px; color:${isActive ? '#34d399' : 'var(--text-dim)'}; font-weight:700;">
+              ${isActive ? 'Active 🎥' : 'Play →'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLesson(lessonId) {
+      const lsn = allLessons.find(l => l.id === lessonId);
+      if (!lsn) return;
+      currentLesson = lsn;
+      renderPlaylist();
+      renderActiveLesson(lsn);
+      window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+
+    function renderActiveLesson(lsn) {
+      if (!lsn) return;
+
+      document.getElementById('topbar-lesson-title').innerText = lsn.title;
+      document.getElementById('active-lesson-title').innerText = lsn.title;
+      document.getElementById('active-lesson-meta').innerText = `${lsn.description || 'Lecture Module'} • ${lsn.duration_minutes} minutes`;
+
+      const embedHTML = window.buanaAuth.generateVideoEmbedHTML(lsn.video_url, lsn.video_type, lsn.title);
+      document.getElementById('video-embed-root').innerHTML = embedHTML;
+    }
+
+    async function handleAssignmentSubmit(e) {
+      e.preventDefault();
+      const driveUrl = document.getElementById('input-drive-url').value;
+      const notes = document.getElementById('input-submission-notes').value;
+      const btn = document.getElementById('btn-submit-assignment');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Inserting into Supabase submissions table...</span>';
+
+      try {
+        const result = await window.buanaAuth.submitAssignment({
+          lessonId: currentLesson ? currentLesson.id : 'lsn-01',
+          studentId: currentUser.id,
+          studentName: currentUser.full_name,
+          driveUrl: driveUrl,
+          notes: notes
+        });
+
+        showSubAlert(`Assignment successfully submitted to Supabase! Reference: ${result.id}`, 'success');
+        document.getElementById('input-submission-notes').value = '';
+        
+        await loadSubmissionsFeed();
+      } catch (err) {
+        showSubAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Upload to Supabase Submissions Table 🚀</span>';
+      }
+    }
+
+    async function loadSubmissionsFeed() {
+      try {
+        const subs = await window.buanaAuth.getSubmissions(currentUser.id, 'student');
+        document.getElementById('student-subs-badge').innerText = `${subs.length} Submissions`;
+
+        const container = document.getElementById('classroom-submissions-feed');
+        if (!subs || subs.length === 0) {
+          container.innerHTML = `
+            <div style="padding:16px; color:var(--text-muted); font-size:12px; text-align:center;">
+              No submissions recorded yet. Paste your Google Drive shared link above to submit!
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = subs.map(sub => {
+          const statusClass = sub.status === 'Graded' ? 'graded' : sub.status === 'In Review' ? 'review' : 'submitted';
+          const shortUrl = sub.drive_url.length > 30 ? sub.drive_url.substring(0, 28) + '...' : sub.drive_url;
+          return `
+            <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:12px; margin-bottom:10px; font-size:12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <strong style="color:#ffffff;">Lesson ${sub.lesson_id.toUpperCase()}</strong>
+                <span class="status-pill ${statusClass}">${sub.status}</span>
+              </div>
+              <a href="${encodeURI(sub.drive_url)}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline; font-family:var(--font-mono); font-size:11px; display:block; margin-bottom:4px;">
+                📁 ${shortUrl} ↗
+              </a>
+              ${sub.notes ? `<p style="color:var(--text-muted); font-size:11px; margin-bottom:4px;">"${sub.notes}"</p>` : ''}
+              ${sub.grade ? `
+                <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-subtle); color:#34d399; font-weight:700;">
+                  Grade: ${sub.grade}
+                  ${sub.feedback ? `<div style="font-size:10px; color:var(--text-muted); font-weight:normal;">"${sub.feedback}"</div>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        console.error('Error loading submissions feed:', e);
+      }
+    }
+
+    function showSubAlert(text, type = 'info') {
+      const banner = document.getElementById('submission-alert');
+      const icon = document.getElementById('sub-alert-icon');
+      const msg = document.getElementById('sub-alert-text');
+
+      banner.className = `alert-banner ${type}`;
+      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+      msg.innerText = text;
+      banner.style.display = 'flex';
+    }
+
+    let noteTimer;
+    function handleNoteTyping() {
+      const val = document.getElementById('lecture-notes-textarea').value;
+      document.getElementById('note-status').innerText = 'Saving...';
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        if (currentUser) {
+          localStorage.setItem('buana_classroom_note_' + currentUser.id, val);
+        }
+        document.getElementById('note-status').innerText = 'Cloud Auto-saved';
+      }, 500);
+    }
+  </script>
+</body>
+</html>

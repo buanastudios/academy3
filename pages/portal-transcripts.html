@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Official Transcripts & Credentials | BUANA ACADEMY</title>
+  <meta name="description" content="Official student academic transcript and cryptographic diploma verification.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px;">Registrar Office</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-classroom.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎥</span>
+              <span>Classroom & Lectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-langlab.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📜</span>
+              <span>Language Lab</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dojo.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🥋</span>
+              <span>Bandung Dojo Pass</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-transcripts.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Transcripts & Diploma</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-student-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              Zayd Al-Harithi
+            </div>
+            <div style="font-size:10px; color:var(--primary-hover); font-weight:700;">
+              STUDENT
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            Academic Transcripts
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" onclick="window.print()" class="btn-secondary" style="font-size:10px; padding:4px 8px;">Print 🖨️</button>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Dashboard
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:13px; font-weight:800; color:#ffffff;">
+              Official Academic Transcript & Diplomatic Record
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" onclick="window.print()" class="btn-secondary">
+              Print / Export PDF 🖨️
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Transcripts Content -->
+      <main class="dashboard-container" style="max-width:860px; padding:24px 32px;">
+        
+        <div class="card-box" style="border:1px solid rgba(255,255,255,0.15); background:#0c1222; padding:36px;">
+          
+          <!-- Transcript Header -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--border-color); padding-bottom:20px; margin-bottom:24px;">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--accent-gold); text-transform:uppercase;">
+                OFFICIAL RECORD • REGISTRAR DIVISION
+              </div>
+              <h1 style="font-size:24px; font-weight:900; color:#ffffff; margin:4px 0;">
+                BUANA ACADEMY OF ADVANCED STUDIES
+              </h1>
+              <p style="font-size:12px; color:var(--text-muted);">
+                Institut Studi Islam & Sains Terapan • Bandung Mat Facility
+              </p>
+            </div>
+
+            <div style="text-align:right; font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">
+              <div>DATE ISSUED: 2026-08-20</div>
+              <div>REG-ID: BUANA-TR-8819</div>
+              <div style="color:#34d399; font-weight:700; margin-top:4px;">STATUS: IN GOOD STANDING</div>
+            </div>
+          </div>
+
+          <!-- Student Metadata Box -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; background:var(--bg-input); padding:16px; border-radius:var(--radius-md); margin-bottom:28px; font-size:12px;">
+            <div>
+              <div style="color:var(--text-muted);">Student Candidate:</div>
+              <strong style="color:#ffffff; font-size:14px;" id="transcript-student-name">Zayd Al-Harithi</strong>
+            </div>
+            <div>
+              <div style="color:var(--text-muted);">Fellowship Program:</div>
+              <strong style="color:#ffffff;">Classical Arabic & TOAFL Mastery</strong>
+            </div>
+            <div>
+              <div style="color:var(--text-muted);">Cumulative GPA / Scale:</div>
+              <strong style="color:#34d399; font-size:14px; font-family:var(--font-mono);">3.92 / 4.00 (Mumtaz)</strong>
+            </div>
+          </div>
+
+          <!-- Course Modules Table -->
+          <table class="custom-table" style="margin-bottom:24px;">
+            <thead>
+              <tr>
+                <th>Course Code</th>
+                <th>Subject & Scope</th>
+                <th>Credits</th>
+                <th>Grade</th>
+                <th>Evaluation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:var(--font-mono); color:var(--primary-hover);">ARA-101</td>
+                <td>Matan Al-Ajrumiyyah: Syntax & I'rab</td>
+                <td>4.0</td>
+                <td><strong style="color:#34d399;">A (96)</strong></td>
+                <td>Passed with Distinction</td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); color:var(--primary-hover);">ARA-102</td>
+                <td>Sarf & Morphological Derivations</td>
+                <td>3.0</td>
+                <td><strong style="color:#34d399;">A (94)</strong></td>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); color:var(--primary-hover);">ENG-201</td>
+                <td>Scholarly Writing & Textual Synthesis</td>
+                <td>3.0</td>
+                <td><strong style="color:#34d399;">A- (90)</strong></td>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); color:var(--primary-hover);">DOJ-101</td>
+                <td>Bandung Mat Martial Discipline (BJJ/Aikido)</td>
+                <td>2.0</td>
+                <td><strong style="color:#34d399;">Pass (✓)</strong></td>
+                <td>Active Mat Hours</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="border-top:1px solid var(--border-color); padding-top:20px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--text-muted);">
+            <div>
+              Verified by <strong>Supabase Postgres DB Engine</strong>
+            </div>
+            <div style="font-family:var(--font-mono); color:var(--accent-gold);">
+              SHA-256: 4f8b9e...d021c7a
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • Registrar Division • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Dashboard">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Dashboard</span>
+    </a>
+    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
+      <span class="bottom-nav-icon">🎥</span>
+      <span>Classroom</span>
+    </a>
+    <a href="portal-langlab.html" class="bottom-nav-item" title="Language Lab">
+      <span class="bottom-nav-icon">📜</span>
+      <span>Lang Lab</span>
+    </a>
+    <a href="portal-dojo.html" class="bottom-nav-item" title="Dojo Pass">
+      <span class="bottom-nav-icon">🥋</span>
+      <span>Dojo Pass</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth.getUser();
+      if (user) {
+        const name = user.full_name || 'Student';
+        document.getElementById('transcript-student-name').innerText = name;
+        document.getElementById('sidebar-student-name').innerText = name;
+        document.getElementById('sidebar-avatar').innerText = name.charAt(0).toUpperCase();
+      }
+    });
+  </script>
+</body>
+</html>

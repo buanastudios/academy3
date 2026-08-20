@@ -492,4 +492,227 @@ const ZadTemplate = {
   }
 };
 
+/**
+ * Buana Academy Component Templating Engine
+ */
+const BuanaTemplate = {
+  renderHeader(user = {}, activePage = 'dashboard') {
+    const role = (user.role || 'student').toUpperCase();
+    const name = user.full_name || 'Participant';
+    const initial = name.charAt(0).toUpperCase();
+    const isPages = window.location.pathname.includes('/pages/');
+    const basePath = isPages ? '' : 'pages/';
+    const homePath = isPages ? '../index.html' : 'index.html';
+
+    return `
+      <header class="portal-header">
+        <div class="header-container">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <a href="${homePath}" class="brand-link">
+              <div class="brand-logo">📖</div>
+              <div>
+                <div class="brand-title">BUANA <span>ACADEMY</span></div>
+                <div class="brand-sub">Production Portal</div>
+              </div>
+            </a>
+
+            <div class="dash-nav-tabs">
+              <a href="${basePath}portal-dashboard.html" class="dash-nav-btn ${activePage === 'dashboard' ? 'active' : ''}">Dashboard</a>
+              <a href="${basePath}portal-classroom.html" class="dash-nav-btn ${activePage === 'classroom' ? 'active' : ''}">Classroom & Submissions</a>
+              <a href="${basePath}portal-langlab.html" class="dash-nav-btn ${activePage === 'langlab' ? 'active' : ''}">Language Lab</a>
+              <a href="${basePath}portal-dojo.html" class="dash-nav-btn ${activePage === 'dojo' ? 'active' : ''}">Dojo Pass</a>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div class="role-badge ${user.role || 'student'}">${role}</div>
+            <div class="user-avatar-btn">
+              <div class="user-avatar-img">${initial}</div>
+              <div style="font-size:12px; font-weight:800; color:#fff;">${name}</div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()">
+              Sign Out 🚪
+            </button>
+          </div>
+        </div>
+      </header>
+    `;
+  },
+
+  renderSubmissionsTable(submissions = []) {
+    if (!submissions || submissions.length === 0) {
+      return `
+        <tr>
+          <td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
+            No assignment submissions recorded yet.
+          </td>
+        </tr>
+      `;
+    }
+
+    return submissions.map(sub => {
+      const statusClass = sub.status === 'Graded' ? 'graded' : sub.status === 'In Review' ? 'review' : 'submitted';
+      const formattedDate = new Date(sub.submitted_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const shortUrl = sub.drive_url.length > 32 ? sub.drive_url.substring(0, 30) + '...' : sub.drive_url;
+
+      return `
+        <tr>
+          <td>
+            <strong style="color:#ffffff;">Lesson ${sub.lesson_id.toUpperCase()}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${sub.notes || 'No notes provided'}</div>
+          </td>
+          <td>
+            <a href="${encodeURI(sub.drive_url)}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline; font-family:var(--font-mono); font-size:11px;">
+              📁 ${shortUrl} ↗
+            </a>
+          </td>
+          <td>
+            <span class="status-pill ${statusClass}">${sub.status}</span>
+          </td>
+          <td>
+            <strong style="color:${sub.grade ? '#34d399' : 'var(--text-dim)'}; font-family:var(--font-mono);">
+              ${sub.grade || 'Pending Review'}
+            </strong>
+          </td>
+          <td style="color:var(--text-muted); font-size:11px;">
+            ${formattedDate}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  },
+
+  renderAdaptiveSidebar(user = {}, activePage = 'dashboard') {
+    const role = user.role || 'student';
+    const isInstructor = role === 'instructor';
+    const isPages = window.location.pathname.includes('/pages/');
+    const basePath = isPages ? '' : 'pages/';
+    const homePath = isPages ? '../index.html' : 'index.html';
+    const name = user.full_name || (isInstructor ? 'Ust. Farhan Iskandar, Lc.' : 'Student Candidate');
+    const initial = name.charAt(0).toUpperCase();
+
+    const studentItems = [
+      { id: 'dashboard', title: 'Dashboard', icon: '🎓', url: `${basePath}portal-dashboard.html` },
+      { id: 'classroom', title: 'Classroom & Lectures', icon: '🎥', url: `${basePath}portal-classroom.html` },
+      { id: 'langlab', title: 'Language Lab', icon: '📜', url: `${basePath}portal-langlab.html` },
+      { id: 'dojo', title: 'Bandung Dojo Pass', icon: '🥋', url: `${basePath}portal-dojo.html` },
+      { id: 'transcripts', title: 'Transcripts & Diploma', icon: '🏛️', url: `${basePath}portal-transcripts.html` }
+    ];
+
+    const instructorItems = [
+      { id: 'overview', title: 'Studio Overview', icon: '👨‍🏫', url: `${basePath}instructor-dashboard.html` },
+      { id: 'grading', title: 'Grading Queue', icon: '📝', url: `${basePath}instructor-evaluations.html` },
+      { id: 'scanner', title: 'Dojo QR Scanner', icon: '🥋', url: `${basePath}instructor-mat-scanner.html` },
+      { id: 'classroom', title: 'Classroom Studio', icon: '🎥', url: `${basePath}portal-classroom.html` }
+    ];
+
+    const navItems = isInstructor ? instructorItems : studentItems;
+
+    return `
+      <aside class="portal-sidebar" id="app-sidebar">
+        <div>
+          <a href="${homePath}" class="sidebar-brand-box">
+            <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
+            <div>
+              <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+              <div class="brand-sub" style="font-size:9px;">${role.toUpperCase()} PORTAL</div>
+            </div>
+          </a>
+
+          <ul class="sidebar-nav-list">
+            ${navItems.map(item => `
+              <li>
+                <a href="${item.url}" class="sidebar-nav-item ${activePage === item.id ? 'active' : ''}">
+                  <span class="sidebar-nav-icon">${item.icon}</span>
+                  <span>${item.title}</span>
+                </a>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="sidebar-user-footer">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div class="user-avatar-img" style="width:32px; height:32px; font-size:12px;">${initial}</div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${name}
+              </div>
+              <div style="font-size:10px; color:var(--primary-hover); font-weight:700;">
+                ${role.toUpperCase()}
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+            ⎋
+          </button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+    `;
+  },
+
+  renderAdaptiveBottomNav(user = {}, activePage = 'dashboard') {
+    const role = user.role || 'student';
+    const isInstructor = role === 'instructor';
+    const isPages = window.location.pathname.includes('/pages/');
+    const basePath = isPages ? '' : 'pages/';
+
+    if (isInstructor) {
+      return `
+        <nav class="portal-bottom-nav">
+          <a href="${basePath}instructor-dashboard.html" class="bottom-nav-item ${activePage === 'overview' ? 'active' : ''}" title="Studio">
+            <span class="bottom-nav-icon">👨‍🏫</span>
+            <span>Studio</span>
+          </a>
+          <a href="${basePath}instructor-evaluations.html" class="bottom-nav-item ${activePage === 'grading' ? 'active' : ''}" title="Grading">
+            <span class="bottom-nav-icon">📝</span>
+            <span>Grading</span>
+          </a>
+          <a href="${basePath}portal-classroom.html" class="bottom-nav-item ${activePage === 'classroom' ? 'active' : ''}" title="Classroom">
+            <span class="bottom-nav-icon">🎥</span>
+            <span>Classroom</span>
+          </a>
+          <a href="${basePath}instructor-mat-scanner.html" class="bottom-nav-item ${activePage === 'scanner' ? 'active' : ''}" title="Scanner">
+            <span class="bottom-nav-icon">🥋</span>
+            <span>Scanner</span>
+          </a>
+          <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+            <span class="bottom-nav-icon">☰</span>
+            <span>More</span>
+          </button>
+        </nav>
+      `;
+    }
+
+    return `
+      <nav class="portal-bottom-nav">
+        <a href="${basePath}portal-dashboard.html" class="bottom-nav-item ${activePage === 'dashboard' ? 'active' : ''}" title="Dashboard">
+          <span class="bottom-nav-icon">🎓</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="${basePath}portal-classroom.html" class="bottom-nav-item ${activePage === 'classroom' ? 'active' : ''}" title="Classroom">
+          <span class="bottom-nav-icon">🎥</span>
+          <span>Classroom</span>
+        </a>
+        <a href="${basePath}portal-langlab.html" class="bottom-nav-item ${activePage === 'langlab' ? 'active' : ''}" title="Language Lab">
+          <span class="bottom-nav-icon">📜</span>
+          <span>Lang Lab</span>
+        </a>
+        <a href="${basePath}portal-dojo.html" class="bottom-nav-item ${activePage === 'dojo' ? 'active' : ''}" title="Dojo Pass">
+          <span class="bottom-nav-icon">🥋</span>
+          <span>Dojo Pass</span>
+        </a>
+        <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+          <span class="bottom-nav-icon">☰</span>
+          <span>More</span>
+        </button>
+      </nav>
+    `;
+  }
+};
+
+
 window.ZadTemplate = ZadTemplate;
+window.BuanaTemplate = BuanaTemplate;

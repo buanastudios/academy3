@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SuperAdmin User Management | BUANA ACADEMY</title>
+  <meta name="description" content="SuperAdmin User Management — Enable/Disable Accounts, Reset Passwords, Wipe Account Data, Bulk Import CSV/JSON, and Export Registered Users powered by Supabase.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+</head>
+<body class="app-wrapper">
+
+  <div class="portal-app-layout">
+    
+    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
+    <aside class="portal-sidebar" id="app-sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand-box">
+          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #6d28d9, #8b5cf6); border-color:rgba(139,92,246,0.5);">🛡️</div>
+          <div>
+            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
+            <div class="brand-sub" style="font-size:9px; color:#c084fc;">SuperAdmin Portal</div>
+          </div>
+        </a>
+
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="admin-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🏛️</span>
+              <span>Executive Cockpit</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin-users.html" class="sidebar-nav-item active">
+              <span class="sidebar-nav-icon">👥</span>
+              <span>User Management</span>
+            </a>
+          </li>
+          <li>
+            <a href="portal-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">🎓</span>
+              <span>Student View</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-dashboard.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">👨‍🏫</span>
+              <span>Faculty View</span>
+            </a>
+          </li>
+          <li>
+            <a href="instructor-evaluations.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-icon">📝</span>
+              <span>Grading Queue</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-user-footer">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="user-avatar-img" id="sidebar-avatar" style="background:#7c3aed; color:#fff; font-weight:800;">A</div>
+          <div style="min-width:0; flex:1;">
+            <div id="sidebar-admin-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              System Administrator
+            </div>
+            <div style="font-size:10px; color:#c084fc; font-weight:700;">
+              SUPERADMIN
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
+          ⎋
+        </button>
+      </div>
+    </aside>
+
+    <!-- Slide-over Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Main Content Area -->
+    <div class="portal-main-area">
+      
+      <!-- Mobile Topbar with Hamburger Menu -->
+      <div class="portal-mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
+            ☰
+          </button>
+          <div style="font-size:13px; font-weight:800; color:#fff;">
+            User Management
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" onclick="openCreateUserModal()" class="btn-primary" style="font-size:10px; padding:4px 8px; width:auto;">+ User</button>
+        </div>
+      </div>
+
+      <!-- Desktop Header -->
+      <header class="portal-header" style="display:flex;">
+        <div class="header-container" style="max-width:100%; padding:0 32px;">
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <a href="admin-dashboard.html" class="btn-secondary" style="text-decoration:none;">
+              ← Executive Cockpit
+            </a>
+            <span style="color:var(--border-color);">|</span>
+            <div style="font-size:14px; font-weight:800; color:#ffffff;">
+              Registered Users & Access Control (Supabase Profiles)
+            </div>
+            <span style="font-size:11px; padding:4px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3); font-weight:700;">
+              🟢 Live Supabase DB: rqtjoyreslkwtkkuwith
+            </span>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" onclick="loadUsersTable()" class="btn-secondary" title="Sync & Refresh live from Supabase">
+              🔄 Refresh Supabase
+            </button>
+            <button type="button" onclick="openImportModal()" class="btn-secondary" style="color:var(--accent-purple); border-color:rgba(139,92,246,0.3);">
+              📥 Import CSV / JSON
+            </button>
+            <button type="button" onclick="handleExport('csv')" class="btn-secondary">
+              📤 Export CSV
+            </button>
+            <button type="button" onclick="openCreateUserModal()" class="btn-primary" style="width:auto; padding:8px 16px;">
+              + New User Account
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main User Management Cockpit -->
+      <main class="dashboard-container" style="padding:24px 32px;">
+        
+        <!-- Live Action Banner -->
+        <div id="admin-alert" class="alert-banner info" style="display:none; margin-bottom:20px;">
+          <span id="admin-alert-icon">ℹ️</span>
+          <span id="admin-alert-text">User directory loaded.</span>
+        </div>
+
+        <!-- 4 Summary Stat Cards -->
+        <div class="stats-grid" style="margin-bottom:24px;">
+          <div class="stat-card" style="border-color:rgba(139,92,246,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Total in Supabase</span>
+              <span class="stat-icon">👥</span>
+            </div>
+            <div class="stat-value" style="color:#c084fc;" id="stat-total-users">0</div>
+            <div class="stat-sub">Across All Roles & Providers</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Active Students</span>
+              <span class="stat-icon">🎓</span>
+            </div>
+            <div class="stat-value" style="color:#34d399;" id="stat-active-students">0</div>
+            <div class="stat-sub">Enrolled & In Good Standing</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(251,191,36,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Faculty Senseis</span>
+              <span class="stat-icon">👨‍🏫</span>
+            </div>
+            <div class="stat-value" style="color:#fde047;" id="stat-faculty-count">0</div>
+            <div class="stat-sub">Teaching & Grading Authority</div>
+          </div>
+
+          <div class="stat-card" style="border-color:rgba(244,63,94,0.3);">
+            <div class="stat-header">
+              <span class="stat-title">Suspended Accounts</span>
+              <span class="stat-icon">🚫</span>
+            </div>
+            <div class="stat-value" style="color:#fb7185;" id="stat-disabled-count">0</div>
+            <div class="stat-sub">Login Access Blocked</div>
+          </div>
+        </div>
+
+        <!-- Search, Filter & Quick Action Toolbar -->
+        <div class="card-box" style="margin-bottom:20px; padding:16px 20px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+            
+            <!-- Left Filters -->
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; flex:1; min-width:280px;">
+              
+              <!-- Search Box -->
+              <div style="position:relative; min-width:220px; flex:1;">
+                <input 
+                  type="text" 
+                  id="filter-search-input" 
+                  class="form-input" 
+                  placeholder="🔍 Search by name or email..." 
+                  oninput="handleSearchFilter()"
+                  style="padding-left:12px;"
+                >
+              </div>
+
+              <!-- Role Selector -->
+              <select id="filter-role-select" class="form-select" style="width:auto; min-width:130px;" onchange="loadUsersTable()">
+                <option value="all">All Roles</option>
+                <option value="student">🎓 Students</option>
+                <option value="instructor">👨‍🏫 Faculty</option>
+                <option value="admin">🛡️ Admins</option>
+                <option value="parent">👪 Parents</option>
+              </select>
+
+              <!-- Cohort Selector -->
+              <select id="filter-cohort-select" class="form-select" style="width:auto; min-width:160px;" onchange="loadUsersTable()">
+                <option value="all">All Cohorts</option>
+                <option value="cohort-ara-2026">Classical Arabic (ARA-2026)</option>
+                <option value="cohort-eng-2026">Academic English (ENG-2026)</option>
+                <option value="cohort-war-2026">Scholar-Warrior (WAR-2026)</option>
+              </select>
+
+              <!-- Status Selector -->
+              <select id="filter-status-select" class="form-select" style="width:auto; min-width:130px;" onchange="loadUsersTable()">
+                <option value="all">All Statuses</option>
+                <option value="active">Active Access</option>
+                <option value="disabled">🚫 Suspended / Disabled</option>
+              </select>
+
+            </div>
+
+            <!-- Right Fast Action Buttons -->
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-secondary" onclick="loadUsersTable()" title="Refresh live from Supabase">
+                🔄 Sync
+              </button>
+              <button type="button" class="btn-secondary" onclick="handleExport('csv')" title="Export to CSV">
+                CSV ↓
+              </button>
+              <button type="button" class="btn-secondary" onclick="handleExport('json')" title="Export to JSON">
+                JSON ↓
+              </button>
+              <button type="button" class="btn-secondary" onclick="openImportModal()" title="Bulk Import">
+                Import 📥
+              </button>
+              <button type="button" class="btn-primary" onclick="openCreateUserModal()" style="width:auto; padding:8px 16px;">
+                + Add User
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Registered Users Data Table -->
+        <div class="card-box" style="padding:0; overflow:hidden;">
+          <div class="table-responsive">
+            <table class="custom-table" id="users-directory-table">
+              <thead>
+                <tr>
+                  <th>User Profile</th>
+                  <th>Role</th>
+                  <th>Cohort Pathway</th>
+                  <th>Status</th>
+                  <th>Registered</th>
+                  <th style="text-align:right;">Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-directory-tbody">
+                <tr>
+                  <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
+                    Loading users from Supabase directory...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        © 2026 Buana Academy • SuperAdmin Management • Powered by Supabase
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav">
+    <a href="admin-dashboard.html" class="bottom-nav-item" title="Cockpit">
+      <span class="bottom-nav-icon">🏛️</span>
+      <span>Cockpit</span>
+    </a>
+    <a href="admin-users.html" class="bottom-nav-item active" title="User Management">
+      <span class="bottom-nav-icon">👥</span>
+      <span>Users</span>
+    </a>
+    <a href="portal-dashboard.html" class="bottom-nav-item" title="Student View">
+      <span class="bottom-nav-icon">🎓</span>
+      <span>Student</span>
+    </a>
+    <a href="instructor-dashboard.html" class="bottom-nav-item" title="Faculty View">
+      <span class="bottom-nav-icon">👨‍🏫</span>
+      <span>Faculty</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
+      <span class="bottom-nav-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- ====================================================================
+       MODALS: CREATE/EDIT USER, BULK IMPORT, RESET PASSWORD, RESET ACCOUNT
+       ==================================================================== -->
+
+  <!-- 1. CREATE / EDIT USER MODAL -->
+  <div class="config-modal-backdrop" id="modal-user-form" style="display:none;">
+    <div class="config-modal-card" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="color:#ffffff; font-size:16px; font-weight:800;" id="user-modal-title">
+          👤 Create New User Account
+        </h3>
+        <button type="button" class="btn-secondary" onclick="closeUserModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+      </div>
+
+      <form id="form-user-details" onsubmit="handleSaveUser(event)">
+        <input type="hidden" id="modal-user-id" value="">
+
+        <div class="form-group">
+          <label class="form-label" for="usr-fullname">Full Legal Name *</label>
+          <input type="text" id="usr-fullname" class="form-input" required placeholder="e.g. Zayd Al-Harithi">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="usr-email">Email Address *</label>
+            <input type="email" id="usr-email" class="form-input" required placeholder="zayd@buana.studio">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="usr-phone">WhatsApp / Phone</label>
+            <input type="tel" id="usr-phone" class="form-input" placeholder="+62 812 3456 7890">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="usr-role">Portal Role</label>
+            <select id="usr-role" class="form-select">
+              <option value="student" selected>🎓 Student</option>
+              <option value="instructor">👨‍🏫 Faculty Instructor</option>
+              <option value="admin">🛡️ SuperAdmin</option>
+              <option value="parent">👪 Parent / Sponsor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="usr-status">Account Access Status</label>
+            <select id="usr-status" class="form-select">
+              <option value="active" selected>Active Access</option>
+              <option value="disabled">🚫 Suspended / Disabled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="usr-cohort">Enrolled Cohort</label>
+          <select id="usr-cohort" class="form-select">
+            <option value="cohort-ara-2026">Classical Arabic & TOAFL Mastery (Batch 4)</option>
+            <option value="cohort-eng-2026">Academic English & TOEFL Accelerator</option>
+            <option value="cohort-war-2026">Scholar-Warrior Hybrid Fellowship</option>
+            <option value="all">All Access (Staff)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="group-initial-password">
+          <label class="form-label" for="usr-password">Initial Password (Min 8 chars)</label>
+          <input type="password" id="usr-password" class="form-input" placeholder="Temporary password (default: password123)" value="password123">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button type="button" class="btn-secondary" onclick="closeUserModal()">Cancel</button>
+          <button type="submit" id="btn-save-user-submit" class="btn-primary" style="width:auto; padding:10px 24px;">
+            Save to Supabase 💾
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. BULK IMPORT MODAL -->
+  <div class="config-modal-backdrop" id="modal-import" style="display:none;">
+    <div class="config-modal-card" style="max-width:620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:#ffffff; font-size:16px; font-weight:800;">
+          📥 Bulk Import User Accounts (CSV / JSON)
+        </h3>
+        <button type="button" class="btn-secondary" onclick="closeImportModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+        Upload or paste user rows. The importer validates email addresses, creates user profiles, and syncs them to the Supabase <code>profiles</code> table.
+      </p>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="tab-group" style="max-width:220px; margin-bottom:0;">
+          <button type="button" id="tab-import-csv" class="tab-btn active" onclick="switchImportFormat('csv')">CSV Text</button>
+          <button type="button" id="tab-import-json" class="tab-btn" onclick="switchImportFormat('json')">JSON Array</button>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="downloadImportSampleTemplate()" style="font-size:11px; padding:6px 12px;">
+          📄 Download CSV Template
+        </button>
+      </div>
+
+      <div class="form-group">
+        <textarea 
+          id="import-raw-text" 
+          class="form-textarea" 
+          rows="8" 
+          style="font-family:var(--font-mono); font-size:11px;"
+          placeholder="Full Name,Email,Role,Cohort ID,Phone,Status&#10;Ahmad Bilal,ahmad.bilal@buana.studio,student,cohort-ara-2026,+62 812 3456 7890,active&#10;Maryam Al-Attas,maryam@buana.studio,student,cohort-eng-2026,+62 813 9988 7766,active"
+        ></textarea>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px;">
+        <label class="btn-secondary" style="cursor:pointer; font-size:11px; padding:8px 14px;">
+          📁 Choose File (.csv, .json)
+          <input type="file" id="import-file-input" accept=".csv,.json,.txt" style="display:none;" onchange="handleImportFileUpload(event)">
+        </label>
+
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-secondary" onclick="closeImportModal()">Cancel</button>
+          <button type="button" id="btn-process-import" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="executeBulkImport()">
+            Run Batch Import 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RESET PASSWORD MODAL -->
+  <div class="config-modal-backdrop" id="modal-reset-password" style="display:none;">
+    <div class="config-modal-card" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:#ffffff; font-size:16px; font-weight:800;">
+          🔑 Reset User Password
+        </h3>
+        <button type="button" class="btn-secondary" onclick="closeResetPasswordModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
+        Reset password for <strong id="reset-pass-target-email" style="color:var(--primary-hover);">user@buana.studio</strong>:
+      </p>
+
+      <form onsubmit="handleAdminResetPassword(event)">
+        <input type="hidden" id="reset-pass-target-id" value="">
+
+        <div class="form-group">
+          <label class="form-label">Set New Temporary Password</label>
+          <input type="text" id="reset-pass-new-value" class="form-input" required minlength="8" value="Buana2026!" style="font-family:var(--font-mono);">
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+          <button type="submit" class="btn-primary">
+            Set Temporary Password & Update 💾
+          </button>
+          <button type="button" class="btn-secondary" onclick="dispatchRecoveryEmailFromModal()">
+            ✉️ Or Dispatch Official Recovery Email to User
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. ACCOUNT DATA WIPE & RESET CONFIRMATION MODAL -->
+  <div class="config-modal-backdrop" id="modal-reset-account" style="display:none;">
+    <div class="config-modal-card" style="max-width:480px; border-color:rgba(244,63,94,0.4);">
+      <div style="text-align:center; margin-bottom:16px;">
+        <div style="font-size:42px; margin-bottom:8px;">⚠️</div>
+        <h3 style="color:#ffffff; font-size:18px; font-weight:800;">
+          Reset Student Account Data?
+        </h3>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:6px; line-height:1.6;">
+          This will permanently delete all Google Drive assignment submissions, cached lecture study notes, and grading records for:
+          <br><strong id="reset-acc-target-name" style="color:#fb7185; font-size:13px;">User Name</strong>
+        </p>
+      </div>
+
+      <input type="hidden" id="reset-acc-target-id" value="">
+      <input type="hidden" id="reset-acc-target-email" value="">
+
+      <div style="display:flex; justify-content:center; gap:12px; margin-top:24px;">
+        <button type="button" class="btn-secondary" onclick="closeResetAccountModal()">Cancel</button>
+        <button type="button" class="btn-primary" onclick="confirmResetAccountExecution()" style="width:auto; padding:10px 24px; background:linear-gradient(135deg, #e11d48, #be123c);">
+          Confirm Account Wipe & Reset 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/buana-state.js"></script>
+  <script src="../js/template-engine.js"></script>
+
+  <script>
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    let allUsersList = [];
+    let importFormat = 'csv';
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const admin = window.buanaAuth.requireAuth(['admin']);
+      if (!admin) return;
+
+      document.getElementById('sidebar-admin-name').innerText = admin.full_name || 'Admin';
+      document.getElementById('sidebar-avatar').innerText = (admin.full_name || 'A').charAt(0).toUpperCase();
+
+      await loadUsersTable();
+    });
+
+    async function loadUsersTable() {
+      const roleFilter = document.getElementById('filter-role-select').value;
+      const cohortFilter = document.getElementById('filter-cohort-select').value;
+      const statusFilter = document.getElementById('filter-status-select').value;
+      const searchQuery = document.getElementById('filter-search-input').value;
+      const tbody = document.getElementById('users-directory-tbody');
+
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
+            <div style="display:inline-block; animation:spin 1s linear infinite; font-size:20px; margin-bottom:8px;">⏳</div>
+            <div>Querying live Supabase <code>public.profiles</code> table...</div>
+          </td>
+        </tr>
+      `;
+
+      try {
+        allUsersList = await window.buanaAuth.getAllUsers({
+          role: roleFilter,
+          cohort: cohortFilter,
+          status: statusFilter,
+          search: searchQuery
+        });
+
+        updateSummaryCards(allUsersList);
+        renderUsersTable(allUsersList);
+        showAdminAlert(`Synced live with Supabase: ${allUsersList.length} registered profiles loaded.`, 'success');
+      } catch (err) {
+        console.error('Error loading users from Supabase:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:30px 20px; color:#fb7185;">
+              <div style="font-size:24px; margin-bottom:8px;">⚠️</div>
+              <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Supabase Query Error</div>
+              <div style="font-size:12px; color:var(--text-muted); max-width:560px; margin:0 auto 16px;">
+                ${err.message}
+              </div>
+              <div style="background:var(--bg-input); padding:12px; border-radius:var(--radius-md); max-width:560px; margin:0 auto; text-align:left; font-size:11px; color:var(--text-main);">
+                <strong>To fix:</strong> Run <code>supabase_schema.sql</code> in your <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith/sql" target="_blank" style="color:var(--primary-hover);">Supabase SQL Editor</a> to ensure the <code>profiles</code> table and trigger are active.
+              </div>
+            </td>
+          </tr>
+        `;
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    function updateSummaryCards(users) {
+      document.getElementById('stat-total-users').innerText = users.length;
+      document.getElementById('stat-active-students').innerText = users.filter(u => u.role === 'student' && u.status === 'active').length;
+      document.getElementById('stat-faculty-count').innerText = users.filter(u => u.role === 'instructor').length;
+      document.getElementById('stat-disabled-count').innerText = users.filter(u => u.status === 'disabled').length;
+    }
+
+    function renderUsersTable(users) {
+      const tbody = document.getElementById('users-directory-tbody');
+
+      if (!users || users.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
+              No registered user records match your filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = users.map(user => {
+        const initial = (user.full_name || 'U').charAt(0).toUpperCase();
+        const roleClass = user.role === 'admin' ? 'admin' : user.role === 'instructor' ? 'instructor' : user.role === 'parent' ? 'parent' : '';
+        const isSuspended = user.status === 'disabled';
+        const formattedDate = user.created_at ? new Date(user.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+
+        return `
+          <tr style="${isSuspended ? 'opacity:0.65; background:rgba(244,63,94,0.03);' : ''}">
+            <td>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="user-avatar-img" style="width:36px; height:36px; font-size:13px; background:${user.role === 'admin' ? '#7c3aed' : user.role === 'instructor' ? 'var(--accent-gold)' : 'var(--primary)'}; color:#fff;">
+                  ${initial}
+                </div>
+                <div>
+                  <div style="font-weight:800; color:#ffffff; font-size:13px;">${user.full_name}</div>
+                  <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">${user.email}</div>
+                  ${user.phone ? `<div style="font-size:10px; color:var(--text-dim);">${user.phone}</div>` : ''}
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="role-badge ${roleClass}">${(user.role || 'student').toUpperCase()}</span>
+            </td>
+            <td>
+              <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-main);">
+                ${user.cohort_id || 'cohort-ara-2026'}
+              </span>
+            </td>
+            <td>
+              <span class="status-pill ${isSuspended ? 'revision' : 'graded'}" style="${isSuspended ? 'background:rgba(244,63,94,0.2); color:#fb7185; border-color:rgba(244,63,94,0.4);' : ''}">
+                ${isSuspended ? '🚫 Disabled' : '✓ Active'}
+              </span>
+            </td>
+            <td style="font-size:11px; color:var(--text-muted);">
+              ${formattedDate}
+            </td>
+            <td style="text-align:right;">
+              <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                
+                <!-- Toggle Enable / Disable -->
+                <button 
+                  type="button" 
+                  class="btn-secondary" 
+                  style="padding:4px 8px; font-size:11px; color:${isSuspended ? '#34d399' : '#fb7185'}; border-color:${isSuspended ? 'rgba(16,185,129,0.3)' : 'rgba(244,63,94,0.3)'};"
+                  onclick="toggleAccountStatus('${user.id}', '${isSuspended ? 'active' : 'disabled'}', '${user.full_name}')"
+                  title="${isSuspended ? 'Enable Account' : 'Disable Account'}"
+                >
+                  ${isSuspended ? '✅ Enable' : '🚫 Disable'}
+                </button>
+
+                <!-- Reset Password -->
+                <button 
+                  type="button" 
+                  class="btn-secondary" 
+                  style="padding:4px 8px; font-size:11px;"
+                  onclick="openResetPasswordModal('${user.id}', '${user.email}')"
+                  title="Reset Password"
+                >
+                  🔑 Reset
+                </button>
+
+                <!-- Reset Account Data -->
+                <button 
+                  type="button" 
+                  class="btn-secondary" 
+                  style="padding:4px 8px; font-size:11px; color:var(--accent-gold);"
+                  onclick="openResetAccountModal('${user.id}', '${user.full_name}', '${user.email}')"
+                  title="Reset Submissions & Notes"
+                >
+                  🔄 Wipe
+                </button>
+
+                <!-- Edit User -->
+                <button 
+                  type="button" 
+                  class="btn-secondary" 
+                  style="padding:4px 8px; font-size:11px;"
+                  onclick="openEditUserModal('${user.id}')"
+                  title="Edit Profile"
+                >
+                  ✏️
+                </button>
+
+                <!-- Delete User -->
+                <button 
+                  type="button" 
+                  class="btn-secondary" 
+                  style="padding:4px 6px; font-size:11px; color:#fb7185;"
+                  onclick="deleteUserRecord('${user.id}', '${user.email}')"
+                  title="Delete User"
+                >
+                  🗑️
+                </button>
+
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    let searchTimer;
+    function handleSearchFilter() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        loadUsersTable();
+      }, 250);
+    }
+
+    // 1. Toggle Account Enable / Disable
+    async function toggleAccountStatus(userId, newStatus, userName) {
+      const verb = newStatus === 'disabled' ? 'DISABLE / SUSPEND' : 'ENABLE / REACTIVATE';
+      const confirmAction = confirm(`Are you sure you want to ${verb} account access for "${userName}"?`);
+      if (!confirmAction) return;
+
+      try {
+        await window.buanaAuth.updateUserStatus(userId, newStatus);
+        showAdminAlert(`Account for "${userName}" has been set to ${newStatus.toUpperCase()}.`, 'success');
+        await loadUsersTable();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    // 2. Open Create / Edit User Modal
+    function openCreateUserModal() {
+      document.getElementById('user-modal-title').innerText = '👤 Create New User Account';
+      document.getElementById('modal-user-id').value = '';
+      document.getElementById('usr-fullname').value = '';
+      document.getElementById('usr-email').value = '';
+      document.getElementById('usr-phone').value = '';
+      document.getElementById('usr-role').value = 'student';
+      document.getElementById('usr-status').value = 'active';
+      document.getElementById('usr-cohort').value = 'cohort-ara-2026';
+      document.getElementById('usr-password').value = 'Buana2026!';
+      document.getElementById('usr-password').required = true;
+      document.getElementById('group-initial-password').style.display = 'block';
+      document.getElementById('btn-save-user-submit').innerText = 'Create User in Supabase 🚀';
+      document.getElementById('modal-user-form').classList.add('active');
+    }
+
+    function openEditUserModal(userId) {
+      const user = allUsersList.find(u => u.id === userId);
+      if (!user) return;
+
+      document.getElementById('user-modal-title').innerText = `✏️ Modify User: ${user.full_name}`;
+      document.getElementById('modal-user-id').value = user.id;
+      document.getElementById('usr-fullname').value = user.full_name || '';
+      document.getElementById('usr-email').value = user.email || '';
+      document.getElementById('usr-phone').value = user.phone || '';
+      document.getElementById('usr-role').value = user.role || 'student';
+      document.getElementById('usr-status').value = user.status || 'active';
+      document.getElementById('usr-cohort').value = user.cohort_id || 'cohort-ara-2026';
+      document.getElementById('usr-password').required = false;
+      document.getElementById('group-initial-password').style.display = 'none';
+      document.getElementById('btn-save-user-submit').innerText = 'Save Changes to Supabase 💾';
+      document.getElementById('modal-user-form').classList.add('active');
+    }
+
+    function closeUserModal() {
+      document.getElementById('modal-user-form').classList.remove('active');
+    }
+
+    async function handleSaveUser(e) {
+      e.preventDefault();
+      const userId = document.getElementById('modal-user-id').value;
+      const fullName = document.getElementById('usr-fullname').value.trim();
+      const email = document.getElementById('usr-email').value.trim();
+      const phone = document.getElementById('usr-phone').value.trim();
+      const role = document.getElementById('usr-role').value;
+      const status = document.getElementById('usr-status').value;
+      const cohortId = document.getElementById('usr-cohort').value;
+      const password = document.getElementById('usr-password').value;
+
+      const btn = document.getElementById('btn-save-user-submit');
+      btn.disabled = true;
+      btn.innerText = 'Saving to Supabase...';
+
+      try {
+        if (userId) {
+          // Modify existing registered user
+          await window.buanaAuth.adminUpdateUser(userId, {
+            fullName: fullName,
+            email: email,
+            phone: phone,
+            role: role,
+            status: status,
+            cohortId: cohortId
+          });
+          showAdminAlert(`User profile for "${fullName}" modified and updated in Supabase!`, 'success');
+        } else {
+          // Create brand new user account
+          await window.buanaAuth.adminCreateUser({
+            fullName, email, password, role, cohortId, phone, status
+          });
+          showAdminAlert(`User "${fullName}" (${email}) created and registered in Supabase!`, 'success');
+        }
+
+        closeUserModal();
+        await loadUsersTable();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = userId ? 'Save Changes to Supabase 💾' : 'Create User in Supabase 🚀';
+      }
+    }
+
+    // 3. Reset Password Modal
+    function openResetPasswordModal(userId, email) {
+      document.getElementById('reset-pass-target-id').value = userId;
+      document.getElementById('reset-pass-target-email').innerText = email;
+      document.getElementById('reset-pass-new-value').value = 'Buana2026!';
+      document.getElementById('modal-reset-password').classList.add('active');
+    }
+
+    function closeResetPasswordModal() {
+      document.getElementById('modal-reset-password').classList.remove('active');
+    }
+
+    async function handleAdminResetPassword(e) {
+      e.preventDefault();
+      const userId = document.getElementById('reset-pass-target-id').value;
+      const email = document.getElementById('reset-pass-target-email').innerText;
+      const newPass = document.getElementById('reset-pass-new-value').value;
+
+      try {
+        const res = await window.buanaAuth.adminResetUserPassword(userId, email, newPass);
+        showAdminAlert(res.message, 'success');
+        closeResetPasswordModal();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    async function dispatchRecoveryEmailFromModal() {
+      const email = document.getElementById('reset-pass-target-email').innerText;
+      try {
+        const res = await window.buanaAuth.sendPasswordResetEmail(email);
+        showAdminAlert(res.message, 'success');
+        closeResetPasswordModal();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    // 4. Reset Account Data Modal
+    function openResetAccountModal(userId, userName, email) {
+      document.getElementById('reset-acc-target-id').value = userId;
+      document.getElementById('reset-acc-target-name').innerText = `${userName} (${email})`;
+      document.getElementById('reset-acc-target-email').value = email;
+      document.getElementById('modal-reset-account').classList.add('active');
+    }
+
+    function closeResetAccountModal() {
+      document.getElementById('modal-reset-account').classList.remove('active');
+    }
+
+    async function confirmResetAccountExecution() {
+      const userId = document.getElementById('reset-acc-target-id').value;
+      const email = document.getElementById('reset-acc-target-email').value;
+
+      try {
+        const res = await window.buanaAuth.adminResetAccount(userId, email);
+        showAdminAlert(res.message, 'success');
+        closeResetAccountModal();
+        await loadUsersTable();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    // 5. Delete User Record
+    async function deleteUserRecord(userId, email) {
+      const confirmDelete = confirm(`Are you sure you want to permanently delete user record "${email}"? This action is irreversible.`);
+      if (!confirmDelete) return;
+
+      try {
+        const res = await window.buanaAuth.adminDeleteUser(userId, email);
+        showAdminAlert(res.message, 'success');
+        await loadUsersTable();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    // 6. Bulk Importer Controls
+    function openImportModal() {
+      document.getElementById('modal-import').classList.add('active');
+    }
+
+    function closeImportModal() {
+      document.getElementById('modal-import').classList.remove('active');
+    }
+
+    function switchImportFormat(fmt) {
+      importFormat = fmt;
+      document.getElementById('tab-import-csv').className = `tab-btn ${fmt === 'csv' ? 'active' : ''}`;
+      document.getElementById('tab-import-json').className = `tab-btn ${fmt === 'json' ? 'active' : ''}`;
+      const textarea = document.getElementById('import-raw-text');
+      if (fmt === 'json') {
+        textarea.placeholder = `[\n  {\n    "fullName": "Ahmad Bilal",\n    "email": "ahmad.bilal@buana.studio",\n    "role": "student",\n    "cohortId": "cohort-ara-2026",\n    "phone": "+62 812 3456 7890",\n    "status": "active"\n  }\n]`;
+      } else {
+        textarea.placeholder = `Full Name,Email,Role,Cohort ID,Phone,Status\nAhmad Bilal,ahmad.bilal@buana.studio,student,cohort-ara-2026,+62 812 3456 7890,active`;
+      }
+    }
+
+    function downloadImportSampleTemplate() {
+      const template = window.buanaAuth.getCsvImportTemplate();
+      const blob = new Blob([template], { type: 'text/csv;charset=utf-8;' });
+      window.buanaAuth.triggerFileDownload(blob, 'buana_user_import_template.csv');
+    }
+
+    function handleImportFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('import-raw-text').value = ev.target.result;
+        if (file.name.endsWith('.json')) {
+          switchImportFormat('json');
+        } else {
+          switchImportFormat('csv');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function executeBulkImport() {
+      const content = document.getElementById('import-raw-text').value;
+      const btn = document.getElementById('btn-process-import');
+
+      btn.disabled = true;
+      btn.innerText = 'Processing Batch Import...';
+
+      try {
+        const res = await window.buanaAuth.importUsersBulk(content, importFormat);
+        showAdminAlert(`Bulk import completed: ${res.importedCount} user profiles registered into Supabase!`, 'success');
+        closeImportModal();
+        document.getElementById('import-raw-text').value = '';
+        await loadUsersTable();
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Run Batch Import 🚀';
+      }
+    }
+
+    // 7. Export Users Handler
+    async function handleExport(format = 'csv') {
+      try {
+        const role = document.getElementById('filter-role-select').value;
+        const cohort = document.getElementById('filter-cohort-select').value;
+        const status = document.getElementById('filter-status-select').value;
+
+        showAdminAlert(`Exporting registered users to ${format.toUpperCase()}...`, 'info');
+        const res = await window.buanaAuth.exportUsers(format, { role, cohort, status });
+        showAdminAlert(`Exported ${res.count} user records to ${format.toUpperCase()} file successfully!`, 'success');
+      } catch (err) {
+        showAdminAlert(err.message, 'error');
+      }
+    }
+
+    function showAdminAlert(text, type = 'info') {
+      const banner = document.getElementById('admin-alert');
+      const icon = document.getElementById('admin-alert-icon');
+      const msg = document.getElementById('admin-alert-text');
+
+      banner.className = `alert-banner ${type}`;
+      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+      msg.innerText = text;
+      banner.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
