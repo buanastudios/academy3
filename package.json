@@ -7,5 +7,8 @@
     "supabase:link": "npx -y supabase link --project-ref rqtjoyreslkwtkkuwith",
     "supabase:status": "npx -y supabase status",
     "db:push": "npx -y supabase db push"
+  },
+  "devDependencies": {
+    "pg": "^8.23.0"
   }
 }

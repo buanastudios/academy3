@@ -1115,112 +1115,21 @@ class SupabaseAuthService {
   }
 
   // ==================================================================
-  // SUPERADMIN USER MANAGEMENT (ENABLE/DISABLE, RESETS, IMPORT, EXPORT)
+  // SUPERADMIN USER MANAGEMENT (REAL SUPABASE CRUD & PIPELINES)
   // ==================================================================
 
-  // Fallback seed users for offline or instant demo evaluation
-  getFallbackUsers() {
-    const defaultSeed = [
-      {
-        id: 'usr-student-001',
-        email: 'student@buana.studio',
-        full_name: 'Zayd Al-Harithi',
-        role: 'student',
-        status: 'active',
-        cohort_id: 'cohort-ara-2026',
-        phone: '+62 812 3456 7890',
-        bio: 'Scholar-Warrior Fellowship candidate.',
-        created_at: '2026-08-01T08:00:00.000Z'
-      },
-      {
-        id: 'usr-student-002',
-        email: 'fatimah.zahra@buana.studio',
-        full_name: 'Fatimah Az-Zahra',
-        role: 'student',
-        status: 'active',
-        cohort_id: 'cohort-eng-2026',
-        phone: '+62 813 9876 5432',
-        bio: 'Academic English & TOEFL Acceleration fellow.',
-        created_at: '2026-08-05T09:30:00.000Z'
-      },
-      {
-        id: 'usr-student-003',
-        email: 'hamzah.assad@buana.studio',
-        full_name: 'Hamzah Asadullah',
-        role: 'student',
-        status: 'active',
-        cohort_id: 'cohort-war-2026',
-        phone: '+62 811 5566 7788',
-        bio: 'Disciplined classical studies and martial arts fellow.',
-        created_at: '2026-08-10T11:15:00.000Z'
-      },
-      {
-        id: 'usr-instructor-001',
-        email: 'instructor@buana.studio',
-        full_name: 'Ust. Farhan Iskandar, Lc.',
-        role: 'instructor',
-        status: 'active',
-        cohort_id: 'cohort-ara-2026',
-        phone: '+62 812 9988 7766',
-        bio: 'Senior Faculty for Classical Arabic & Ajrumiyyah Syntax.',
-        created_at: '2026-07-15T10:00:00.000Z'
-      },
-      {
-        id: 'usr-admin-001',
-        email: 'admin@buana.studio',
-        full_name: 'Dr. Tariq Al-Banna',
-        role: 'admin',
-        status: 'active',
-        cohort_id: 'all',
-        phone: '+62 818 1122 3344',
-        bio: 'Executive Academy Director & Superadministrator.',
-        created_at: '2026-07-01T08:00:00.000Z'
-      },
-      {
-        id: 'usr-parent-001',
-        email: 'parent@buana.studio',
-        full_name: 'Abu Zayd Al-Harithi',
-        role: 'parent',
-        status: 'active',
-        cohort_id: 'cohort-ara-2026',
-        phone: '+62 812 7788 9900',
-        bio: 'Sponsor & Guardian.',
-        created_at: '2026-08-02T14:20:00.000Z'
-      },
-      {
-        id: 'usr-suspended-001',
-        email: 'suspended.candidate@buana.studio',
-        full_name: 'Malik At-Tawwab',
-        role: 'student',
-        status: 'disabled',
-        cohort_id: 'cohort-ara-2026',
-        phone: '+62 819 0000 1111',
-        bio: 'Account currently suspended pending tuition audit.',
-        created_at: '2026-08-12T16:00:00.000Z'
-      }
-    ];
-
-    try {
-      const stored = localStorage.getItem('buana_mock_users_v1');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
-      }
-    } catch (e) {}
-
-    localStorage.setItem('buana_mock_users_v1', JSON.stringify(defaultSeed));
-    return defaultSeed;
+  // Generate valid RFC4122 UUID for PostgreSQL primary keys
+  generateUUID() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
   }
 
-  saveFallbackUsers(users) {
-    try {
-      localStorage.setItem('buana_mock_users_v1', JSON.stringify(users));
-    } catch (e) {}
-  }
-
-  // 1. Get All Users (Strictly from Supabase public.profiles table)
+  // 1. Get All Users (Real query to Supabase public.profiles table)
   async getAllUsers({ role = 'all', cohort = 'all', status = 'all', search = '' } = {}) {
     if (!this.client) {
       throw new Error('Supabase client is not connected. Please verify your Supabase configuration.');
@@ -1231,9 +1140,6 @@ class SupabaseAuthService {
       if (role && role !== 'all') query = query.eq('role', role);
       if (cohort && cohort !== 'all') query = query.eq('cohort_id', cohort);
       if (status && status !== 'all') query = query.eq('status', status);
-      if (search && search.trim()) {
-        query = query.or(`full_name.ilike.%${search.trim()}%,email.ilike.%${search.trim()}%`);
-      }
 
       const { data, error } = await query;
       if (error) {
@@ -1241,10 +1147,22 @@ class SupabaseAuthService {
         throw new Error(`Failed to load users from Supabase: ${error.message}`);
       }
 
-      return (data || []).map(u => ({
+      let users = (data || []).map(u => ({
         ...u,
         status: u.status || 'active'
       }));
+
+      if (search && search.trim()) {
+        const term = search.trim().toLowerCase();
+        users = users.filter(u => 
+          (u.full_name && u.full_name.toLowerCase().includes(term)) ||
+          (u.email && u.email.toLowerCase().includes(term)) ||
+          (u.phone && u.phone.toLowerCase().includes(term)) ||
+          (u.id && u.id.toLowerCase().includes(term))
+        );
+      }
+
+      return users;
     } catch (err) {
       console.error('[SupabaseAuth] getAllUsers error:', err);
       throw err;
@@ -1290,18 +1208,15 @@ class SupabaseAuthService {
 
     if (newPassword && newPassword.length >= 8) {
       try {
-        // If master admin auth function exists
         if (this.client.auth.admin && typeof this.client.auth.admin.updateUserById === 'function') {
           await this.client.auth.admin.updateUserById(userId, { password: newPassword });
         } else {
-          // Send password recovery link
           await this.sendPasswordResetEmail(cleanEmail);
         }
       } catch (e) {
         console.warn('[SupabaseAuth] Admin password reset remote notice:', e);
       }
     } else {
-      // Dispatch official recovery email
       await this.sendPasswordResetEmail(cleanEmail);
     }
 
@@ -1338,19 +1253,8 @@ class SupabaseAuthService {
     };
   }
 
-  // Generate valid RFC4122 UUID for PostgreSQL primary keys
-  generateUUID() {
-    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      return crypto.randomUUID();
-    }
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-    });
-  }
-
   // 5. Admin Create User Manually directly in Supabase
-  async adminCreateUser({ fullName, email, password = 'password123', role = 'student', cohortId = 'cohort-ara-2026', phone = '', status = 'active' }) {
+  async adminCreateUser({ fullName, email, password = 'password123', role = 'student', cohortId = 'cohort-ara-2026', phone = '', status = 'active', bio = '' }) {
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanName = (fullName || cleanEmail.split('@')[0]).trim();
 
@@ -1364,20 +1268,32 @@ class SupabaseAuthService {
 
     let createdId = this.generateUUID();
 
-    try {
-      const { data, error } = await this.client.auth.signUp({
-        email: cleanEmail,
-        password: password,
-        options: {
-          data: { full_name: cleanName, role: role, cohort_id: cohortId, phone: phone }
-        }
-      });
+    // Use an ephemeral client to trigger Auth signUp WITHOUT destroying active superadmin session
+    const config = this.getConfig();
+    if (typeof window !== 'undefined' && window.supabase && config.url && config.anonKey) {
+      try {
+        const ephemeralClient = window.supabase.createClient(config.url, config.anonKey, {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        });
 
-      if (data && data.user && data.user.id) {
-        createdId = data.user.id;
+        const { data } = await ephemeralClient.auth.signUp({
+          email: cleanEmail,
+          password: password,
+          options: {
+            data: { full_name: cleanName, role: role, cohort_id: cohortId, phone: phone }
+          }
+        });
+
+        if (data && data.user && data.user.id) {
+          createdId = data.user.id;
+        }
+      } catch (authErr) {
+        console.warn('[SupabaseAuth] Ephemeral auth signup notice:', authErr);
       }
-    } catch (authErr) {
-      console.warn('[SupabaseAuth] Admin auth signUp notice:', authErr);
     }
 
     const newProfileRow = {
@@ -1388,13 +1304,14 @@ class SupabaseAuthService {
       status: status,
       cohort_id: cohortId,
       phone: phone,
+      bio: bio || '',
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
     };
 
     const { data: profData, error: profErr } = await this.client
       .from('profiles')
-      .upsert([newProfileRow], { onConflict: 'id' })
+      .upsert([newProfileRow], { onConflict: 'email' })
       .select();
 
     if (profErr) {
@@ -1460,7 +1377,7 @@ class SupabaseAuthService {
     return { success: true, message: `User record for ${email || userId} deleted from Supabase.` };
   }
 
-  // 7. Bulk Import Accounts directly into Supabase
+  // 8. Bulk Import Accounts directly into Supabase
   async importUsersBulk(rawContent, fileType = 'csv') {
     if (!rawContent || !rawContent.trim()) {
       throw new Error('Import file is empty. Please provide valid CSV or JSON content.');
@@ -1548,7 +1465,7 @@ class SupabaseAuthService {
     };
   }
 
-  // 8. Export Users to CSV or JSON with 1-Click File Download
+  // 9. Export Users to CSV or JSON with 1-Click File Download
   async exportUsers(format = 'csv', filters = {}) {
     const users = await this.getAllUsers(filters);
     const dateStr = new Date().toISOString().split('T')[0];
@@ -1635,4 +1552,5 @@ class SupabaseAuthService {
 
 // Global Singleton Export
 window.buanaAuth = new SupabaseAuthService();
+
 

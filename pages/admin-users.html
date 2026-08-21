@@ -2,441 +2,1578 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>SuperAdmin User Management | BUANA ACADEMY</title>
-  <meta name="description" content="SuperAdmin User Management — Enable/Disable Accounts, Reset Passwords, Wipe Account Data, Bulk Import CSV/JSON, and Export Registered Users powered by Supabase.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>Users & Access Control | Buana Academy (Supabase Studio)</title>
+  <meta name="description" content="Supabase Studio User Management — Multi-Role Directory, Live CRUD, Auth Controls, CSV/JSON Pipelines, and Audit Trail for Buana Academy.">
   
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Vanilla CSS Design System -->
   <link rel="stylesheet" href="../css/portal-supabase.css">
+
+  <style>
+    /* ====================================================================
+       OFFICIAL SUPABASE STUDIO THEME STYLES (MOBILE-FIRST RESPONSIVE)
+       ==================================================================== */
+    :root {
+      --sb-bg-darkest: #121212;
+      --sb-bg-panel: #171717;
+      --sb-bg-card: #1c1c1c;
+      --sb-bg-surface: #222222;
+      --sb-bg-input: #121212;
+      --sb-border: #2e2e2e;
+      --sb-border-subtle: #242424;
+      --sb-border-hover: #444444;
+      
+      --sb-green: #3ecf8e;
+      --sb-green-hover: #34b27b;
+      --sb-green-bg: rgba(62, 207, 142, 0.12);
+      --sb-green-border: rgba(62, 207, 142, 0.3);
+
+      --sb-text-bright: #ededed;
+      --sb-text-main: #e0e0e0;
+      --sb-text-muted: #8b8b8b;
+      --sb-text-dim: #606060;
+
+      --sb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sb-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--sb-bg-darkest) !important;
+      color: var(--sb-text-main) !important;
+      font-family: var(--sb-font) !important;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Workspace Header Bar */
+    .sb-global-header {
+      height: 48px;
+      background-color: var(--sb-bg-panel);
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+
+    .sb-breadcrumbs-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+    }
+
+    .sb-logo-bolt {
+      color: var(--sb-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-nav-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .sb-nav-select-btn:hover {
+      background-color: var(--sb-bg-surface);
+    }
+
+    .sb-badge-free {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: #242424;
+      color: #999;
+      border: 1px solid #333;
+      text-transform: uppercase;
+    }
+
+    .sb-badge-prod {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-connect-btn {
+      background-color: var(--sb-green);
+      color: #121212;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .sb-connect-btn:hover {
+      background-color: var(--sb-green-hover);
+      box-shadow: 0 0 12px rgba(62, 207, 142, 0.3);
+    }
+
+    .sb-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      width: 170px;
+      transition: border 0.15s;
+    }
+    .sb-search-box:hover {
+      border-color: var(--sb-border-hover);
+    }
+
+    .sb-kbd {
+      font-size: 10px;
+      font-family: var(--sb-mono);
+      background-color: #262626;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #999;
+      border: 1px solid #333;
+    }
+
+    /* Mobile Hamburger Button */
+    .sb-hamburger-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-size: 20px;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .sb-hamburger-btn:hover {
+      background-color: var(--sb-bg-surface);
+    }
+
+    /* Main Container Layout */
+    .sb-app-layout {
+      display: flex;
+      min-height: calc(100vh - 48px);
+      position: relative;
+    }
+
+    /* 1. Left Icon Dock (52px on Desktop) */
+    .sb-icon-dock {
+      width: 52px;
+      background-color: var(--sb-bg-darkest);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      flex-shrink: 0;
+    }
+
+    .sb-dock-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .sb-dock-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .sb-dock-item:hover {
+      background-color: var(--sb-bg-panel);
+      color: var(--sb-text-bright);
+    }
+    .sb-dock-item.active {
+      background-color: var(--sb-bg-panel);
+      color: var(--sb-green);
+      box-shadow: inset 2px 0 0 var(--sb-green);
+    }
+
+    /* 2. Secondary Sub-navigation (220px on Desktop) */
+    .sb-sub-sidebar {
+      width: 220px;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-sidebar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      margin-bottom: 20px;
+      padding-left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sb-sidebar-section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sb-text-dim);
+      padding: 10px 8px 6px 8px;
+    }
+
+    .sb-sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .sb-sidebar-nav-link:hover {
+      background-color: var(--sb-bg-surface);
+      color: var(--sb-text-bright);
+    }
+    .sb-sidebar-nav-link.active {
+      background-color: var(--sb-bg-surface);
+      color: var(--sb-green);
+      font-weight: 600;
+    }
+
+    /* 3. Main Workspace Area */
+    .sb-workspace {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--sb-bg-darkest);
+      padding: 32px 40px 60px 40px;
+    }
+
+    /* Page Hero Header Banner */
+    .sb-page-header {
+      margin-bottom: 24px;
+    }
+
+    .sb-page-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sb-badge-installed {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--sb-green-bg);
+      color: var(--sb-green);
+      border: 1px solid var(--sb-green-border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-title-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .sb-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--sb-text-bright);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .sb-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-title-row h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .sb-badge-official {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: #242424;
+      color: #aaa;
+      border: 1px solid #333;
+      text-transform: uppercase;
+    }
+
+    .sb-page-subtitle {
+      font-size: 13px;
+      color: var(--sb-text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Supabase Style Tabs (Horizontal Scroll on Mobile) */
+    .sb-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid var(--sb-border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .sb-tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sb-tab-item {
+      padding: 10px 0;
+      background: none;
+      border: none;
+      color: var(--sb-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .sb-tab-item:hover {
+      color: var(--sb-text-bright);
+    }
+    .sb-tab-item.active {
+      color: var(--sb-text-bright);
+    }
+    .sb-tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--sb-green);
+      border-radius: 2px;
+    }
+
+    .sb-tab-counter {
+      font-size: 11px;
+      font-family: var(--sb-mono);
+      background-color: #222;
+      color: #999;
+      padding: 1px 6px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    /* Supabase Studio Action Toolbar */
+    .sb-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sb-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+      flex-wrap: wrap;
+    }
+
+    .sb-search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sb-filter-input {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      font-size: 13px;
+      padding: 7px 12px 7px 32px;
+      border-radius: 6px;
+      width: 100%;
+      transition: all 0.15s;
+      outline: none;
+    }
+    .sb-filter-input:focus {
+      border-color: var(--sb-green);
+      box-shadow: 0 0 0 2px rgba(62, 207, 142, 0.2);
+    }
+
+    .sb-select {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-main);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      transition: border 0.15s;
+      min-height: 34px;
+    }
+    .sb-select:focus, .sb-select:hover {
+      border-color: var(--sb-border-hover);
+    }
+
+    .sb-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-btn {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      text-decoration: none;
+      min-height: 34px;
+      user-select: none;
+    }
+    .sb-btn:hover {
+      background-color: var(--sb-bg-surface);
+      border-color: var(--sb-border-hover);
+    }
+
+    .sb-btn-primary {
+      background-color: var(--sb-green);
+      border: 1px solid var(--sb-green);
+      color: #121212;
+      font-weight: 700;
+    }
+    .sb-btn-primary:hover {
+      background-color: var(--sb-green-hover);
+      border-color: var(--sb-green-hover);
+      box-shadow: 0 0 12px rgba(62, 207, 142, 0.3);
+    }
+
+    /* Supabase Studio Data Table Container */
+    .sb-table-container {
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      background-color: var(--sb-bg-panel);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      min-width: 700px;
+    }
+
+    .sb-table th {
+      background-color: #171717;
+      color: var(--sb-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--sb-border);
+      user-select: none;
+    }
+
+    .sb-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--sb-border-subtle);
+      color: var(--sb-text-bright);
+      vertical-align: middle;
+    }
+
+    .sb-table tr:hover td {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .sb-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Role Badges */
+    .sb-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sb-role-badge.admin {
+      background-color: rgba(139, 92, 246, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .sb-role-badge.instructor {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .sb-role-badge.student {
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .sb-role-badge.parent {
+      background-color: rgba(6, 182, 212, 0.15);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    /* Status Dots */
+    .sb-status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sb-status-dot.active {
+      color: var(--sb-green);
+    }
+    .sb-status-dot.active::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--sb-green);
+      box-shadow: 0 0 8px var(--sb-green);
+    }
+    .sb-status-dot.disabled {
+      color: #f43f5e;
+    }
+    .sb-status-dot.disabled::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #f43f5e;
+    }
+
+    /* User Profile Cell */
+    .sb-user-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #fff;
+      background-color: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      flex-shrink: 0;
+    }
+
+    .sb-user-info {
+      min-width: 0;
+    }
+
+    .sb-user-name {
+      font-weight: 600;
+      color: var(--sb-text-bright);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sb-user-email {
+      font-size: 11px;
+      color: var(--sb-text-muted);
+      font-family: var(--sb-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Action Icon Buttons */
+    .sb-action-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--sb-text-muted);
+      padding: 5px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+    .sb-action-btn:hover {
+      background-color: var(--sb-bg-surface);
+      border-color: var(--sb-border);
+      color: var(--sb-text-bright);
+    }
+    .sb-action-btn.danger:hover {
+      background-color: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.3);
+      color: #fda4af;
+    }
+
+    /* Table Footer Summary */
+    .sb-table-footer {
+      padding: 10px 16px;
+      background-color: #171717;
+      border-top: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ====================================================================
+       MOBILE SLIDE-OVER DRAWER (ADAPTIVE TO PHONES & TABLETS)
+       ==================================================================== */
+    .sb-mobile-drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .sb-mobile-drawer-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sb-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 85vw;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .sb-mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .sb-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--sb-border);
+      margin-bottom: 16px;
+    }
+
+    /* ====================================================================
+       MOBILE FIXED BOTTOM NAVIGATION BAR (SUPABASE STYLE)
+       ==================================================================== */
+    .sb-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background-color: rgba(23, 23, 23, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--sb-border);
+      z-index: 900;
+      padding: 0 8px env(safe-area-inset-bottom, 0px) 8px;
+    }
+
+    .sb-bottom-nav-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 100%;
+    }
+
+    .sb-bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 600;
+      flex: 1;
+      height: 100%;
+      transition: color 0.15s;
+    }
+    .sb-bottom-nav-item:hover, .sb-bottom-nav-item.active {
+      color: var(--sb-green);
+    }
+    .sb-bottom-nav-icon {
+      font-size: 16px;
+    }
+
+    /* Supabase Modal Styles */
+    .sb-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+      padding: 16px;
+    }
+    .sb-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sb-modal-card {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .sb-modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .sb-modal-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      margin: 0;
+    }
+
+    .sb-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .sb-modal-footer {
+      padding: 12px 18px;
+      background-color: #141414;
+      border-top: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sb-form-group {
+      margin-bottom: 14px;
+    }
+    .sb-form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sb-text-muted);
+      margin-bottom: 6px;
+    }
+    .sb-form-input, .sb-form-select, .sb-form-textarea {
+      width: 100%;
+      background-color: var(--sb-bg-input);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--sb-text-bright);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.15s;
+    }
+    .sb-form-input:focus, .sb-form-select:focus, .sb-form-textarea:focus {
+      border-color: var(--sb-green);
+      box-shadow: 0 0 0 2px rgba(62, 207, 142, 0.2);
+    }
+
+    /* Live Toast Notification */
+    .sb-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90vw;
+    }
+    .sb-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .sb-toast.success {
+      border-color: var(--sb-green-border);
+    }
+    .sb-toast.error {
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+
+    /* ====================================================================
+       RESPONSIVE BREAKPOINTS (TABLETS & MOBILE PHONES)
+       ==================================================================== */
+    @media (max-width: 1024px) {
+      .sb-sub-sidebar {
+        display: none;
+      }
+      .sb-workspace {
+        padding: 24px 20px 70px 20px;
+      }
+      .sb-search-box {
+        width: 140px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sb-icon-dock {
+        display: none;
+      }
+      .sb-hamburger-btn {
+        display: block;
+      }
+      .sb-bottom-nav {
+        display: block;
+      }
+      .sb-search-box {
+        display: none;
+      }
+      .sb-connect-btn span:last-child {
+        display: none;
+      }
+      .sb-breadcrumbs-group button:first-of-type {
+        display: none;
+      }
+      .sb-breadcrumbs-group span:first-of-type {
+        display: none;
+      }
+
+      .sb-workspace {
+        padding: 16px 14px 80px 14px;
+      }
+
+      .sb-title-card {
+        gap: 12px;
+      }
+      .sb-icon-box {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+      .sb-title-row h1 {
+        font-size: 18px;
+      }
+
+      .sb-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sb-toolbar-left {
+        width: 100%;
+        min-width: unset;
+      }
+      .sb-search-wrapper {
+        width: 100%;
+      }
+      .sb-select {
+        flex: 1;
+        min-width: 130px;
+      }
+      .sb-toolbar-right {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .sb-toolbar-right .sb-btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .sb-toast {
+        bottom: 70px;
+        right: 14px;
+        left: 14px;
+      }
+    }
+  </style>
 </head>
-<body class="app-wrapper">
+<body>
 
-  <div class="portal-app-layout">
-    
-    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
-    <aside class="portal-sidebar" id="app-sidebar">
-      <div>
-        <a href="../index.html" class="sidebar-brand-box">
-          <div class="brand-logo" style="width:36px; height:36px; font-size:18px; background:linear-gradient(135deg, #6d28d9, #8b5cf6); border-color:rgba(139,92,246,0.5);">🛡️</div>
-          <div>
-            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
-            <div class="brand-sub" style="font-size:9px; color:#c084fc;">SuperAdmin Portal</div>
-          </div>
-        </a>
+  <!-- ====================================================================
+       1. TOP GLOBAL WORKSPACE HEADER (SUPABASE STUDIO STYLE)
+       ==================================================================== -->
+  <header class="sb-global-header">
+    <div class="sb-breadcrumbs-group">
+      <!-- Mobile Drawer Trigger -->
+      <button type="button" class="sb-hamburger-btn" onclick="toggleMobileDrawer(true)" aria-label="Open Navigation Menu">
+        ☰
+      </button>
 
-        <ul class="sidebar-nav-list">
-          <li>
-            <a href="admin-dashboard.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🏛️</span>
-              <span>Executive Cockpit</span>
-            </a>
-          </li>
-          <li>
-            <a href="admin-users.html" class="sidebar-nav-item active">
-              <span class="sidebar-nav-icon">👥</span>
-              <span>User Management</span>
-            </a>
-          </li>
-          <li>
-            <a href="portal-dashboard.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🎓</span>
-              <span>Student View</span>
-            </a>
-          </li>
-          <li>
-            <a href="instructor-dashboard.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">👨‍🏫</span>
-              <span>Faculty View</span>
-            </a>
-          </li>
-          <li>
-            <a href="instructor-evaluations.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">📝</span>
-              <span>Grading Queue</span>
-            </a>
-          </li>
-        </ul>
+      <div class="sb-logo-bolt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#3ECF8E" stroke="#3ECF8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
 
-      <div class="sidebar-user-footer">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <div class="user-avatar-img" id="sidebar-avatar" style="background:#7c3aed; color:#fff; font-weight:800;">A</div>
-          <div style="min-width:0; flex:1;">
-            <div id="sidebar-admin-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-              System Administrator
-            </div>
-            <div style="font-size:10px; color:#c084fc; font-weight:700;">
-              SUPERADMIN
-            </div>
+      <button type="button" class="sb-nav-select-btn">
+        <span>🏛️ Buana Studios</span>
+        <span class="sb-badge-free">FREE</span>
+        <span style="font-size:10px; opacity:0.6;">▼</span>
+      </button>
+
+      <span>/</span>
+
+      <button type="button" class="sb-nav-select-btn">
+        <span>Buana Academy</span>
+        <span style="font-size:10px; opacity:0.6;">▼</span>
+      </button>
+
+      <span>/</span>
+
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:12px; font-weight:600; color:var(--sb-text-bright);">main</span>
+        <span class="sb-badge-prod">PROD</span>
+      </div>
+
+      <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith" target="_blank" class="sb-connect-btn" title="Open Supabase Cloud Project">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>Connect</span>
+      </a>
+    </div>
+
+    <div class="sb-header-right">
+      <div class="sb-search-box" onclick="document.getElementById('sb-filter-search').focus()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Search...</span>
+        <span class="sb-kbd" style="margin-left:auto;">Ctrl K</span>
+      </div>
+
+      <button type="button" class="sb-btn" style="padding:4px 8px; font-size:11px;" onclick="loadUsersTable()">
+        🔄 Sync
+      </button>
+
+      <div style="display:flex; align-items:center; gap:8px; margin-left:4px; cursor:pointer;" onclick="window.buanaAuth.signOut()" title="Sign Out">
+        <div class="sb-avatar" id="header-admin-avatar" style="width:26px; height:26px; font-size:11px; background-color:#7c3aed;">A</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       2. MOBILE SLIDE-OVER DRAWER (ADAPTIVE)
+       ==================================================================== -->
+  <div class="sb-mobile-drawer-backdrop" id="mobile-drawer-backdrop" onclick="toggleMobileDrawer(false)"></div>
+  <aside class="sb-mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="sb-drawer-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="color:var(--sb-green); font-size:20px;">⚡</div>
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#fff;">Buana Academy</div>
+            <div style="font-size:10px; color:var(--sb-green); font-weight:700;">SUPERADMIN STUDIO</div>
           </div>
         </div>
+        <button type="button" class="sb-btn" onclick="toggleMobileDrawer(false)" style="padding:2px 8px; font-size:12px;">✕</button>
+      </div>
 
-        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
-          ⎋
-        </button>
+      <div class="sb-sidebar-section-label">PORTAL VIEWS</div>
+      <a href="admin-dashboard.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🏛️</span>
+        <span>Executive Cockpit</span>
+      </a>
+      <a href="admin-users.html" class="sb-sidebar-nav-link active">
+        <span style="font-size:16px;">👥</span>
+        <span>User Management & Auth</span>
+      </a>
+      <a href="portal-dashboard.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🎓</span>
+        <span>Student Learning View</span>
+      </a>
+      <a href="instructor-dashboard.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">👨‍🏫</span>
+        <span>Faculty Sensei View</span>
+      </a>
+      <a href="instructor-evaluations.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">📝</span>
+        <span>Grading Queue</span>
+      </a>
+
+      <div class="sb-sidebar-section-label" style="margin-top:14px;">DATA ACTIONS</div>
+      <a href="javascript:void(0)" onclick="openCreateUserModal(); toggleMobileDrawer(false);" class="sb-sidebar-nav-link" style="color:var(--sb-green);">
+        <span>➕</span>
+        <span>Add New User Account</span>
+      </a>
+      <a href="javascript:void(0)" onclick="openImportModal(); toggleMobileDrawer(false);" class="sb-sidebar-nav-link">
+        <span>📥</span>
+        <span>Bulk CSV / JSON Import</span>
+      </a>
+      <a href="javascript:void(0)" onclick="handleExport('csv'); toggleMobileDrawer(false);" class="sb-sidebar-nav-link">
+        <span>📤</span>
+        <span>Export User Directory CSV</span>
+      </a>
+
+      <div class="sb-sidebar-section-label" style="margin-top:14px;">CLOUD RESOURCES</div>
+      <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith/sql" target="_blank" class="sb-sidebar-nav-link">
+        <span>🗄️</span>
+        <span>Supabase SQL Editor ↗</span>
+      </a>
+      <a href="https://supabase.com/docs" target="_blank" class="sb-sidebar-nav-link">
+        <span>📖</span>
+        <span>Supabase Docs ↗</span>
+      </a>
+    </div>
+
+    <div style="border-top:1px solid var(--sb-border); padding-top:14px; margin-top:16px;">
+      <button type="button" class="sb-btn" style="width:100%; justify-content:center; color:#fb7185; border-color:rgba(244,63,94,0.3);" onclick="window.buanaAuth.signOut()">
+        ⎋ Sign Out SuperAdmin
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       3. MAIN APPLICATION LAYOUT (DOCK + SUB-SIDEBAR + WORKSPACE)
+       ==================================================================== -->
+  <div class="sb-app-layout">
+
+    <!-- 1. Left Icon Dock (Desktop Only) -->
+    <nav class="sb-icon-dock">
+      <ul class="sb-dock-list">
+        <li>
+          <a href="admin-dashboard.html" class="sb-dock-item" title="Executive Cockpit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="admin-users.html" class="sb-dock-item active" title="User Management & Auth">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="portal-dashboard.html" class="sb-dock-item" title="Student Portal View">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="instructor-dashboard.html" class="sb-dock-item" title="Faculty Sensei View">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="instructor-evaluations.html" class="sb-dock-item" title="Google Drive Grading Queue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="sb-dock-list">
+        <li>
+          <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith/sql" target="_blank" class="sb-dock-item" title="Supabase SQL Editor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="admin-dashboard.html" class="sb-dock-item" title="Project Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 2. Secondary Sidebar (Desktop Only) -->
+    <aside class="sb-sub-sidebar">
+      <div>
+        <div class="sb-sidebar-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Authentication</span>
+        </div>
+
+        <div class="sb-sidebar-section-label">DIRECTORIES</div>
+        <a href="admin-users.html" class="sb-sidebar-nav-link active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          <span>Users & Profiles</span>
+        </a>
+        <a href="javascript:void(0)" onclick="setFilterRole('instructor')" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Faculty Senseis</span>
+        </a>
+        <a href="javascript:void(0)" onclick="setFilterRole('student')" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg>
+          <span>Active Students</span>
+        </a>
+
+        <div class="sb-sidebar-section-label">DATA PIPELINES</div>
+        <a href="javascript:void(0)" onclick="openImportModal()" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Bulk Importer</span>
+        </a>
+        <a href="javascript:void(0)" onclick="handleExport('csv')" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>Export CSV</span>
+        </a>
+
+        <div class="sb-sidebar-section-label">RESOURCES</div>
+        <a href="https://supabase.com/docs/guides/auth" target="_blank" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span>Supabase Auth Docs</span>
+        </a>
+        <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith/sql" target="_blank" class="sb-sidebar-nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span>SQL Editor</span>
+        </a>
+      </div>
+
+      <div style="font-size:11px; color:var(--sb-text-dim); padding:8px;">
+        <div>Project ID: <span style="font-family:var(--sb-mono); color:var(--sb-text-muted);">rqtjoyres...</span></div>
+        <div style="margin-top:2px;">Region: <span style="color:var(--sb-green);">ap-southeast-2</span></div>
       </div>
     </aside>
 
-    <!-- Slide-over Backdrop for Mobile Drawer -->
-    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+    <!-- 3. Main Workspace Area -->
+    <main class="sb-workspace">
 
-    <!-- Main Content Area -->
-    <div class="portal-main-area">
-      
-      <!-- Mobile Topbar with Hamburger Menu -->
-      <div class="portal-mobile-topbar">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
-            ☰
-          </button>
-          <div style="font-size:13px; font-weight:800; color:#fff;">
-            User Management
-          </div>
+      <!-- Breadcrumbs & Feature Banner -->
+      <div class="sb-page-header">
+        <div class="sb-page-breadcrumbs">
+          <span>Authentication</span>
+          <span>&gt;</span>
+          <span style="color:var(--sb-text-bright); font-weight:600;">Users</span>
+          <span class="sb-badge-installed">CONNECTED</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" onclick="openCreateUserModal()" class="btn-primary" style="font-size:10px; padding:4px 8px; width:auto;">+ User</button>
+        <div class="sb-title-card">
+          <div class="sb-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="sb-title-row">
+              <h1>User Management</h1>
+              <span class="sb-badge-official">OFFICIAL</span>
+              <span class="sb-badge-prod">PROD</span>
+            </div>
+            <div class="sb-page-subtitle">
+              Manage registered user profiles, authentication roles, access statuses, and academic cohorts.
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Desktop Header -->
-      <header class="portal-header" style="display:flex;">
-        <div class="header-container" style="max-width:100%; padding:0 32px;">
-          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-            <a href="admin-dashboard.html" class="btn-secondary" style="text-decoration:none;">
-              ← Executive Cockpit
-            </a>
-            <span style="color:var(--border-color);">|</span>
-            <div style="font-size:14px; font-weight:800; color:#ffffff;">
-              Registered Users & Access Control (Supabase Profiles)
-            </div>
-            <span style="font-size:11px; padding:4px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3); font-weight:700;">
-              🟢 Live Supabase DB: rqtjoyreslkwtkkuwith
-            </span>
-          </div>
-
-          <div class="header-actions">
-            <button type="button" onclick="loadUsersTable()" class="btn-secondary" title="Sync & Refresh live from Supabase">
-              🔄 Refresh Supabase
-            </button>
-            <button type="button" onclick="openImportModal()" class="btn-secondary" style="color:var(--accent-purple); border-color:rgba(139,92,246,0.3);">
-              📥 Import CSV / JSON
-            </button>
-            <button type="button" onclick="handleExport('csv')" class="btn-secondary">
-              📤 Export CSV
-            </button>
-            <button type="button" onclick="openCreateUserModal()" class="btn-primary" style="width:auto; padding:8px 16px;">
-              + New User Account
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <!-- Main User Management Cockpit -->
-      <main class="dashboard-container" style="padding:24px 32px;">
-        
-        <!-- Live Action Banner -->
-        <div id="admin-alert" class="alert-banner info" style="display:none; margin-bottom:20px;">
-          <span id="admin-alert-icon">ℹ️</span>
-          <span id="admin-alert-text">User directory loaded.</span>
-        </div>
-
-        <!-- 4 Summary Stat Cards -->
-        <div class="stats-grid" style="margin-bottom:24px;">
-          <div class="stat-card" style="border-color:rgba(139,92,246,0.3);">
-            <div class="stat-header">
-              <span class="stat-title">Total in Supabase</span>
-              <span class="stat-icon">👥</span>
-            </div>
-            <div class="stat-value" style="color:#c084fc;" id="stat-total-users">0</div>
-            <div class="stat-sub">Across All Roles & Providers</div>
-          </div>
-
-          <div class="stat-card" style="border-color:rgba(16,185,129,0.3);">
-            <div class="stat-header">
-              <span class="stat-title">Active Students</span>
-              <span class="stat-icon">🎓</span>
-            </div>
-            <div class="stat-value" style="color:#34d399;" id="stat-active-students">0</div>
-            <div class="stat-sub">Enrolled & In Good Standing</div>
-          </div>
-
-          <div class="stat-card" style="border-color:rgba(251,191,36,0.3);">
-            <div class="stat-header">
-              <span class="stat-title">Faculty Senseis</span>
-              <span class="stat-icon">👨‍🏫</span>
-            </div>
-            <div class="stat-value" style="color:#fde047;" id="stat-faculty-count">0</div>
-            <div class="stat-sub">Teaching & Grading Authority</div>
-          </div>
-
-          <div class="stat-card" style="border-color:rgba(244,63,94,0.3);">
-            <div class="stat-header">
-              <span class="stat-title">Suspended Accounts</span>
-              <span class="stat-icon">🚫</span>
-            </div>
-            <div class="stat-value" style="color:#fb7185;" id="stat-disabled-count">0</div>
-            <div class="stat-sub">Login Access Blocked</div>
-          </div>
-        </div>
-
-        <!-- Search, Filter & Quick Action Toolbar -->
-        <div class="card-box" style="margin-bottom:20px; padding:16px 20px;">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-            
-            <!-- Left Filters -->
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; flex:1; min-width:280px;">
-              
-              <!-- Search Box -->
-              <div style="position:relative; min-width:220px; flex:1;">
-                <input 
-                  type="text" 
-                  id="filter-search-input" 
-                  class="form-input" 
-                  placeholder="🔍 Search by name or email..." 
-                  oninput="handleSearchFilter()"
-                  style="padding-left:12px;"
-                >
-              </div>
-
-              <!-- Role Selector -->
-              <select id="filter-role-select" class="form-select" style="width:auto; min-width:130px;" onchange="loadUsersTable()">
-                <option value="all">All Roles</option>
-                <option value="student">🎓 Students</option>
-                <option value="instructor">👨‍🏫 Faculty</option>
-                <option value="admin">🛡️ Admins</option>
-                <option value="parent">👪 Parents</option>
-              </select>
-
-              <!-- Cohort Selector -->
-              <select id="filter-cohort-select" class="form-select" style="width:auto; min-width:160px;" onchange="loadUsersTable()">
-                <option value="all">All Cohorts</option>
-                <option value="cohort-ara-2026">Classical Arabic (ARA-2026)</option>
-                <option value="cohort-eng-2026">Academic English (ENG-2026)</option>
-                <option value="cohort-war-2026">Scholar-Warrior (WAR-2026)</option>
-              </select>
-
-              <!-- Status Selector -->
-              <select id="filter-status-select" class="form-select" style="width:auto; min-width:130px;" onchange="loadUsersTable()">
-                <option value="all">All Statuses</option>
-                <option value="active">Active Access</option>
-                <option value="disabled">🚫 Suspended / Disabled</option>
-              </select>
-
-            </div>
-
-            <!-- Right Fast Action Buttons -->
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button type="button" class="btn-secondary" onclick="loadUsersTable()" title="Refresh live from Supabase">
-                🔄 Sync
-              </button>
-              <button type="button" class="btn-secondary" onclick="handleExport('csv')" title="Export to CSV">
-                CSV ↓
-              </button>
-              <button type="button" class="btn-secondary" onclick="handleExport('json')" title="Export to JSON">
-                JSON ↓
-              </button>
-              <button type="button" class="btn-secondary" onclick="openImportModal()" title="Bulk Import">
-                Import 📥
-              </button>
-              <button type="button" class="btn-primary" onclick="openCreateUserModal()" style="width:auto; padding:8px 16px;">
-                + Add User
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Registered Users Data Table -->
-        <div class="card-box" style="padding:0; overflow:hidden;">
-          <div class="table-responsive">
-            <table class="custom-table" id="users-directory-table">
-              <thead>
-                <tr>
-                  <th>User Profile</th>
-                  <th>Role</th>
-                  <th>Cohort Pathway</th>
-                  <th>Status</th>
-                  <th>Registered</th>
-                  <th style="text-align:right;">Admin Actions</th>
-                </tr>
-              </thead>
-              <tbody id="users-directory-tbody">
-                <tr>
-                  <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
-                    Loading users from Supabase directory...
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </main>
-
-      <!-- Footer -->
-      <footer class="portal-footer">
-        © 2026 Buana Academy • SuperAdmin Management • Powered by Supabase
-      </footer>
-
-    </div>
-
-  </div>
-
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="portal-bottom-nav">
-    <a href="admin-dashboard.html" class="bottom-nav-item" title="Cockpit">
-      <span class="bottom-nav-icon">🏛️</span>
-      <span>Cockpit</span>
-    </a>
-    <a href="admin-users.html" class="bottom-nav-item active" title="User Management">
-      <span class="bottom-nav-icon">👥</span>
-      <span>Users</span>
-    </a>
-    <a href="portal-dashboard.html" class="bottom-nav-item" title="Student View">
-      <span class="bottom-nav-icon">🎓</span>
-      <span>Student</span>
-    </a>
-    <a href="instructor-dashboard.html" class="bottom-nav-item" title="Faculty View">
-      <span class="bottom-nav-icon">👨‍🏫</span>
-      <span>Faculty</span>
-    </a>
-    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
-      <span class="bottom-nav-icon">☰</span>
-      <span>More</span>
-    </button>
-  </nav>
-
-  <!-- ====================================================================
-       MODALS: CREATE/EDIT USER, BULK IMPORT, RESET PASSWORD, RESET ACCOUNT
-       ==================================================================== -->
-
-  <!-- 1. CREATE / EDIT USER MODAL -->
-  <div class="config-modal-backdrop" id="modal-user-form" style="display:none;">
-    <div class="config-modal-card" style="max-width:540px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 style="color:#ffffff; font-size:16px; font-weight:800;" id="user-modal-title">
-          👤 Create New User Account
-        </h3>
-        <button type="button" class="btn-secondary" onclick="closeUserModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+      <!-- Navigation Tabs Row (Supabase Underline Style with Mobile Touch Scroll) -->
+      <div class="sb-tabs-row">
+        <button type="button" class="sb-tab-item active" id="tab-btn-all" onclick="filterByTab('all')">
+          <span>All Users</span>
+          <span class="sb-tab-counter" id="tab-cnt-all">0</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-students" onclick="filterByTab('student')">
+          <span>Students</span>
+          <span class="sb-tab-counter" id="tab-cnt-students">0</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-faculty" onclick="filterByTab('instructor')">
+          <span>Faculty Senseis</span>
+          <span class="sb-tab-counter" id="tab-cnt-faculty">0</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-admins" onclick="filterByTab('admin')">
+          <span>Administrators</span>
+          <span class="sb-tab-counter" id="tab-cnt-admins">0</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-suspended" onclick="filterByTab('suspended')">
+          <span>Suspended</span>
+          <span class="sb-tab-counter" id="tab-cnt-suspended">0</span>
+        </button>
       </div>
 
-      <form id="form-user-details" onsubmit="handleSaveUser(event)">
-        <input type="hidden" id="modal-user-id" value="">
-
-        <div class="form-group">
-          <label class="form-label" for="usr-fullname">Full Legal Name *</label>
-          <input type="text" id="usr-fullname" class="form-input" required placeholder="e.g. Zayd Al-Harithi">
-        </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="usr-email">Email Address *</label>
-            <input type="email" id="usr-email" class="form-input" required placeholder="zayd@buana.studio">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="usr-phone">WhatsApp / Phone</label>
-            <input type="tel" id="usr-phone" class="form-input" placeholder="+62 812 3456 7890">
-          </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="usr-role">Portal Role</label>
-            <select id="usr-role" class="form-select">
-              <option value="student" selected>🎓 Student</option>
-              <option value="instructor">👨‍🏫 Faculty Instructor</option>
-              <option value="admin">🛡️ SuperAdmin</option>
-              <option value="parent">👪 Parent / Sponsor</option>
-            </select>
+      <!-- Filter, Search & Action Toolbar -->
+      <div class="sb-toolbar">
+        <!-- Left Filter Group -->
+        <div class="sb-toolbar-left">
+          <div class="sb-search-wrapper">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:10px; color:var(--sb-text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input 
+              type="text" 
+              id="sb-filter-search" 
+              class="sb-filter-input" 
+              placeholder="Search name, email, UUID..." 
+              oninput="handleSearchFilter()"
+            >
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="usr-status">Account Access Status</label>
-            <select id="usr-status" class="form-select">
-              <option value="active" selected>Active Access</option>
-              <option value="disabled">🚫 Suspended / Disabled</option>
-            </select>
-          </div>
-        </div>
+          <select id="sb-filter-cohort" class="sb-select" onchange="loadUsersTable()">
+            <option value="all">All Cohorts</option>
+            <option value="cohort-ara-2026">Classical Arabic (ARA-2026-B4)</option>
+            <option value="cohort-eng-2026">Academic English (ENG-2026-B2)</option>
+            <option value="cohort-war-2026">Scholar-Warrior (WAR-2026-B1)</option>
+          </select>
 
-        <div class="form-group">
-          <label class="form-label" for="usr-cohort">Enrolled Cohort</label>
-          <select id="usr-cohort" class="form-select">
-            <option value="cohort-ara-2026">Classical Arabic & TOAFL Mastery (Batch 4)</option>
-            <option value="cohort-eng-2026">Academic English & TOEFL Accelerator</option>
-            <option value="cohort-war-2026">Scholar-Warrior Hybrid Fellowship</option>
-            <option value="all">All Access (Staff)</option>
+          <select id="sb-filter-status" class="sb-select" onchange="loadUsersTable()">
+            <option value="all">All Statuses</option>
+            <option value="active">Active Access</option>
+            <option value="disabled">Suspended Access</option>
           </select>
         </div>
 
-        <div class="form-group" id="group-initial-password">
-          <label class="form-label" for="usr-password">Initial Password (Min 8 chars)</label>
-          <input type="password" id="usr-password" class="form-input" placeholder="Temporary password (default: password123)" value="password123">
+        <!-- Right Actions Group -->
+        <div class="sb-toolbar-right">
+          <button type="button" class="sb-btn" onclick="openImportModal()" title="Bulk Import CSV/JSON">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Import
+          </button>
+
+          <button type="button" class="sb-btn" onclick="handleExport('csv')" title="Export to CSV">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Export
+          </button>
+
+          <button type="button" class="sb-btn sb-btn-primary" onclick="openCreateUserModal()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add user
+          </button>
+        </div>
+      </div>
+
+      <!-- Supabase Studio Data Table Container -->
+      <div class="sb-table-container">
+        <table class="sb-table">
+          <thead>
+            <tr>
+              <th style="width:30%;">USER</th>
+              <th style="width:20%;">ID (UUID)</th>
+              <th style="width:12%;">ROLE</th>
+              <th style="width:18%;">COHORT</th>
+              <th style="width:10%;">STATUS</th>
+              <th style="text-align:right; width:10%;">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="sb-users-tbody">
+            <tr>
+              <td colspan="6" style="text-align:center; padding:50px; color:var(--sb-text-muted);">
+                <div style="display:inline-block; animation:spin 1s linear infinite; font-size:18px; margin-bottom:8px;">⚡</div>
+                <div>Fetching profiles from Supabase...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Table Footer -->
+        <div class="sb-table-footer">
+          <div id="sb-table-count-summary">
+            Showing 0 users
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span>PostgREST: <strong style="color:var(--sb-green);">Live</strong></span>
+            <span>•</span>
+            <span>Storage: <strong>PostgreSQL (ap-southeast-2)</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       4. MOBILE BOTTOM NAVIGATION BAR (FIXED ON SMARTPHONES)
+       ==================================================================== -->
+  <nav class="sb-bottom-nav">
+    <div class="sb-bottom-nav-grid">
+      <a href="admin-dashboard.html" class="sb-bottom-nav-item" title="Executive Cockpit">
+        <span class="sb-bottom-nav-icon">🏛️</span>
+        <span>Cockpit</span>
+      </a>
+      <a href="admin-users.html" class="sb-bottom-nav-item active" title="User Management">
+        <span class="sb-bottom-nav-icon">👥</span>
+        <span>Users</span>
+      </a>
+      <a href="portal-dashboard.html" class="sb-bottom-nav-item" title="Student Portal">
+        <span class="sb-bottom-nav-icon">🎓</span>
+        <span>Student</span>
+      </a>
+      <a href="instructor-dashboard.html" class="sb-bottom-nav-item" title="Faculty Sensei">
+        <span class="sb-bottom-nav-icon">👨‍🏫</span>
+        <span>Faculty</span>
+      </a>
+      <button type="button" class="sb-bottom-nav-item" onclick="toggleMobileDrawer(true)" style="background:none; border:none; cursor:pointer;" title="Open Menu Drawer">
+        <span class="sb-bottom-nav-icon">☰</span>
+        <span>More</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====================================================================
+       MODALS: CREATE/EDIT USER, BULK IMPORT, RESET PASSWORD, RESET DATA
+       ==================================================================== -->
+
+  <!-- 1. CREATE / EDIT USER MODAL (SUPABASE DIALOG STYLE) -->
+  <div class="sb-modal-backdrop" id="modal-user-form">
+    <div class="sb-modal-card">
+      <div class="sb-modal-header">
+        <h3 id="user-modal-title">Add New User</h3>
+        <button type="button" class="sb-btn" onclick="closeUserModal()" style="padding:2px 8px; font-size:12px;">✕</button>
+      </div>
+
+      <form id="form-user-details" onsubmit="handleSaveUser(event)">
+        <div class="sb-modal-body">
+          <input type="hidden" id="modal-user-id" value="">
+
+          <div class="sb-form-group">
+            <label class="sb-form-label" for="usr-fullname">Full Legal Name *</label>
+            <input type="text" id="usr-fullname" class="sb-form-input" required placeholder="e.g. Zayd Al-Harithi">
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+            <div class="sb-form-group">
+              <label class="sb-form-label" for="usr-email">Email Address *</label>
+              <input type="email" id="usr-email" class="sb-form-input" required placeholder="user@buana.studio">
+            </div>
+            <div class="sb-form-group">
+              <label class="sb-form-label" for="usr-phone">WhatsApp / Phone</label>
+              <input type="tel" id="usr-phone" class="sb-form-input" placeholder="+62 812 3456 7890">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+            <div class="sb-form-group">
+              <label class="sb-form-label" for="usr-role">Portal Role</label>
+              <select id="usr-role" class="sb-form-select">
+                <option value="student" selected>Student</option>
+                <option value="instructor">Faculty Sensei</option>
+                <option value="admin">SuperAdmin</option>
+                <option value="parent">Parent / Sponsor</option>
+              </select>
+            </div>
+
+            <div class="sb-form-group">
+              <label class="sb-form-label" for="usr-status">Account Access Status</label>
+              <select id="usr-status" class="sb-form-select">
+                <option value="active" selected>Active</option>
+                <option value="disabled">Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sb-form-group">
+            <label class="sb-form-label" for="usr-cohort">Enrolled Cohort</label>
+            <select id="usr-cohort" class="sb-form-select">
+              <option value="cohort-ara-2026">Classical Arabic & TOAFL Mastery (Batch 4)</option>
+              <option value="cohort-eng-2026">Academic English & TOEFL Accelerator</option>
+              <option value="cohort-war-2026">Scholar-Warrior Hybrid Fellowship</option>
+              <option value="all">All Access (Staff)</option>
+            </select>
+          </div>
+
+          <div class="sb-form-group" id="group-initial-password">
+            <label class="sb-form-label" for="usr-password">Initial Password (Min 8 chars)</label>
+            <input type="password" id="usr-password" class="sb-form-input" placeholder="Temporary password (default: password123)" value="password123">
+          </div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-          <button type="button" class="btn-secondary" onclick="closeUserModal()">Cancel</button>
-          <button type="submit" id="btn-save-user-submit" class="btn-primary" style="width:auto; padding:10px 24px;">
-            Save to Supabase 💾
+        <div class="sb-modal-footer">
+          <button type="button" class="sb-btn" onclick="closeUserModal()">Cancel</button>
+          <button type="submit" id="btn-save-user-submit" class="sb-btn sb-btn-primary">
+            Save User
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 2. BULK IMPORT MODAL -->
-  <div class="config-modal-backdrop" id="modal-import" style="display:none;">
-    <div class="config-modal-card" style="max-width:620px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:#ffffff; font-size:16px; font-weight:800;">
-          📥 Bulk Import User Accounts (CSV / JSON)
-        </h3>
-        <button type="button" class="btn-secondary" onclick="closeImportModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+  <!-- 2. BULK IMPORTER MODAL -->
+  <div class="sb-modal-backdrop" id="modal-import">
+    <div class="sb-modal-card" style="max-width:600px;">
+      <div class="sb-modal-header">
+        <h3>Bulk Import Users (CSV / JSON)</h3>
+        <button type="button" class="sb-btn" onclick="closeImportModal()" style="padding:2px 8px; font-size:12px;">✕</button>
       </div>
 
-      <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
-        Upload or paste user rows. The importer validates email addresses, creates user profiles, and syncs them to the Supabase <code>profiles</code> table.
-      </p>
+      <div class="sb-modal-body">
+        <p style="font-size:12px; color:var(--sb-text-muted); margin-top:0; margin-bottom:14px; line-height:1.5;">
+          Upload or paste structured records. Validated rows are batch-upserted directly into the Supabase <code>profiles</code> table.
+        </p>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div class="tab-group" style="max-width:220px; margin-bottom:0;">
-          <button type="button" id="tab-import-csv" class="tab-btn active" onclick="switchImportFormat('csv')">CSV Text</button>
-          <button type="button" id="tab-import-json" class="tab-btn" onclick="switchImportFormat('json')">JSON Array</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="tab-import-csv" class="sb-btn" style="background:var(--sb-bg-surface);" onclick="switchImportFormat('csv')">CSV</button>
+            <button type="button" id="tab-import-json" class="sb-btn" onclick="switchImportFormat('json')">JSON</button>
+          </div>
+
+          <button type="button" class="sb-btn" onclick="downloadImportSampleTemplate()" style="font-size:11px;">
+            📄 Download CSV Template
+          </button>
         </div>
 
-        <button type="button" class="btn-secondary" onclick="downloadImportSampleTemplate()" style="font-size:11px; padding:6px 12px;">
-          📄 Download CSV Template
-        </button>
-      </div>
-
-      <div class="form-group">
         <textarea 
           id="import-raw-text" 
-          class="form-textarea" 
-          rows="8" 
-          style="font-family:var(--font-mono); font-size:11px;"
-          placeholder="Full Name,Email,Role,Cohort ID,Phone,Status&#10;Ahmad Bilal,ahmad.bilal@buana.studio,student,cohort-ara-2026,+62 812 3456 7890,active&#10;Maryam Al-Attas,maryam@buana.studio,student,cohort-eng-2026,+62 813 9988 7766,active"
+          class="sb-form-textarea" 
+          rows="7" 
+          style="font-family:var(--sb-mono); font-size:11px;"
+          placeholder="Full Name,Email,Role,Cohort ID,Phone,Status&#10;Ahmad Bilal,ahmad.bilal@buana.studio,student,cohort-ara-2026,+62 812 3456 7890,active"
         ></textarea>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px;">
-        <label class="btn-secondary" style="cursor:pointer; font-size:11px; padding:8px 14px;">
+      <div class="sb-modal-footer" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <label class="sb-btn" style="cursor:pointer; font-size:11px;">
           📁 Choose File (.csv, .json)
           <input type="file" id="import-file-input" accept=".csv,.json,.txt" style="display:none;" onchange="handleImportFileUpload(event)">
         </label>
 
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn-secondary" onclick="closeImportModal()">Cancel</button>
-          <button type="button" id="btn-process-import" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="executeBulkImport()">
-            Run Batch Import 🚀
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="sb-btn" onclick="closeImportModal()">Cancel</button>
+          <button type="button" id="btn-process-import" class="sb-btn sb-btn-primary" onclick="executeBulkImport()">
+            Run Import
           </button>
         </div>
       </div>
@@ -444,108 +1581,117 @@
   </div>
 
   <!-- 3. RESET PASSWORD MODAL -->
-  <div class="config-modal-backdrop" id="modal-reset-password" style="display:none;">
-    <div class="config-modal-card" style="max-width:460px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:#ffffff; font-size:16px; font-weight:800;">
-          🔑 Reset User Password
-        </h3>
-        <button type="button" class="btn-secondary" onclick="closeResetPasswordModal()" style="padding:4px 8px; font-size:11px;">✕</button>
+  <div class="sb-modal-backdrop" id="modal-reset-password">
+    <div class="sb-modal-card" style="max-width:440px;">
+      <div class="sb-modal-header">
+        <h3>Reset Password</h3>
+        <button type="button" class="sb-btn" onclick="closeResetPasswordModal()" style="padding:2px 8px; font-size:12px;">✕</button>
       </div>
 
-      <p style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
-        Reset password for <strong id="reset-pass-target-email" style="color:var(--primary-hover);">user@buana.studio</strong>:
-      </p>
-
       <form onsubmit="handleAdminResetPassword(event)">
-        <input type="hidden" id="reset-pass-target-id" value="">
+        <div class="sb-modal-body">
+          <input type="hidden" id="reset-pass-target-id" value="">
+          <p style="font-size:12px; color:var(--sb-text-muted); margin-top:0; margin-bottom:14px;">
+            Reset password credentials for <strong id="reset-pass-target-email" style="color:var(--sb-green);">user@buana.studio</strong>:
+          </p>
 
-        <div class="form-group">
-          <label class="form-label">Set New Temporary Password</label>
-          <input type="text" id="reset-pass-new-value" class="form-input" required minlength="8" value="Buana2026!" style="font-family:var(--font-mono);">
+          <div class="sb-form-group">
+            <label class="sb-form-label">Temporary Password</label>
+            <input type="text" id="reset-pass-new-value" class="sb-form-input" required minlength="8" value="Buana2026!" style="font-family:var(--sb-mono);">
+          </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
-          <button type="submit" class="btn-primary">
-            Set Temporary Password & Update 💾
-          </button>
-          <button type="button" class="btn-secondary" onclick="dispatchRecoveryEmailFromModal()">
-            ✉️ Or Dispatch Official Recovery Email to User
-          </button>
+        <div class="sb-modal-footer">
+          <button type="button" class="sb-btn" onclick="closeResetPasswordModal()">Cancel</button>
+          <button type="submit" class="sb-btn sb-btn-primary">Update Password</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. ACCOUNT DATA WIPE & RESET CONFIRMATION MODAL -->
-  <div class="config-modal-backdrop" id="modal-reset-account" style="display:none;">
-    <div class="config-modal-card" style="max-width:480px; border-color:rgba(244,63,94,0.4);">
-      <div style="text-align:center; margin-bottom:16px;">
-        <div style="font-size:42px; margin-bottom:8px;">⚠️</div>
-        <h3 style="color:#ffffff; font-size:18px; font-weight:800;">
-          Reset Student Account Data?
-        </h3>
-        <p style="font-size:12px; color:var(--text-muted); margin-top:6px; line-height:1.6;">
-          This will permanently delete all Google Drive assignment submissions, cached lecture study notes, and grading records for:
-          <br><strong id="reset-acc-target-name" style="color:#fb7185; font-size:13px;">User Name</strong>
+  <!-- 4. ACCOUNT DATA WIPE MODAL -->
+  <div class="sb-modal-backdrop" id="modal-reset-account">
+    <div class="sb-modal-card" style="max-width:440px; border-color:rgba(244,63,94,0.4);">
+      <div class="sb-modal-header">
+        <h3 style="color:#fb7185;">Wipe Student Submissions</h3>
+        <button type="button" class="sb-btn" onclick="closeResetAccountModal()" style="padding:2px 8px; font-size:12px;">✕</button>
+      </div>
+
+      <div class="sb-modal-body">
+        <input type="hidden" id="reset-acc-target-id" value="">
+        <input type="hidden" id="reset-acc-target-email" value="">
+
+        <p style="font-size:13px; color:var(--sb-text-main); line-height:1.6; margin-top:0;">
+          Are you sure you want to permanently delete all assignment submissions and grading records for:
+          <br><strong id="reset-acc-target-name" style="color:#fb7185; font-size:14px;">User</strong>
+        </p>
+        <p style="font-size:11px; color:var(--sb-text-muted); margin-bottom:0;">
+          This action wipes records from the <code>submissions</code> table in Supabase.
         </p>
       </div>
 
-      <input type="hidden" id="reset-acc-target-id" value="">
-      <input type="hidden" id="reset-acc-target-email" value="">
-
-      <div style="display:flex; justify-content:center; gap:12px; margin-top:24px;">
-        <button type="button" class="btn-secondary" onclick="closeResetAccountModal()">Cancel</button>
-        <button type="button" class="btn-primary" onclick="confirmResetAccountExecution()" style="width:auto; padding:10px 24px; background:linear-gradient(135deg, #e11d48, #be123c);">
-          Confirm Account Wipe & Reset 🔄
+      <div class="sb-modal-footer">
+        <button type="button" class="sb-btn" onclick="closeResetAccountModal()">Cancel</button>
+        <button type="button" class="sb-btn" onclick="confirmResetAccountExecution()" style="background:#e11d48; border-color:#e11d48; color:#fff; font-weight:700;">
+          Wipe Submissions
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Supabase CDN & Client -->
+  <!-- 5. TOAST NOTIFICATION -->
+  <div class="sb-toast" id="sb-toast">
+    <span id="sb-toast-icon">⚡</span>
+    <span id="sb-toast-text" style="font-size:13px; color:var(--sb-text-bright);">Notification</span>
+  </div>
+
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/supabase-client.js"></script>
   <script src="../js/buana-state.js"></script>
   <script src="../js/template-engine.js"></script>
 
   <script>
-    function toggleMobileSidebar(open) {
-      const sidebar = document.getElementById('app-sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
+    let allUsersList = [];
+    let currentRoleFilter = 'all';
+    let importFormat = 'csv';
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
       if (open) {
-        sidebar.classList.add('open');
+        drawer.classList.add('open');
         backdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
       } else {
-        sidebar.classList.remove('open');
+        drawer.classList.remove('open');
         backdrop.classList.remove('active');
+        document.body.style.overflow = '';
       }
     }
-
-    let allUsersList = [];
-    let importFormat = 'csv';
 
     window.addEventListener('DOMContentLoaded', async () => {
       const admin = window.buanaAuth.requireAuth(['admin']);
       if (!admin) return;
 
-      document.getElementById('sidebar-admin-name').innerText = admin.full_name || 'Admin';
-      document.getElementById('sidebar-avatar').innerText = (admin.full_name || 'A').charAt(0).toUpperCase();
+      const avatarEl = document.getElementById('header-admin-avatar');
+      if (avatarEl) {
+        avatarEl.innerText = (admin.full_name || 'A').charAt(0).toUpperCase();
+      }
 
       await loadUsersTable();
     });
 
     async function loadUsersTable() {
-      const roleFilter = document.getElementById('filter-role-select').value;
-      const cohortFilter = document.getElementById('filter-cohort-select').value;
-      const statusFilter = document.getElementById('filter-status-select').value;
-      const searchQuery = document.getElementById('filter-search-input').value;
-      const tbody = document.getElementById('users-directory-tbody');
+      const cohortFilter = document.getElementById('sb-filter-cohort').value;
+      const statusFilter = document.getElementById('sb-filter-status').value;
+      const searchQuery = document.getElementById('sb-filter-search').value;
+      const tbody = document.getElementById('sb-users-tbody');
 
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
-            <div style="display:inline-block; animation:spin 1s linear infinite; font-size:20px; margin-bottom:8px;">⏳</div>
+          <td colspan="6" style="text-align:center; padding:50px; color:var(--sb-text-muted);">
+            <div style="display:inline-block; animation:spin 1s linear infinite; font-size:18px; margin-bottom:8px;">⚡</div>
             <div>Querying live Supabase <code>public.profiles</code> table...</div>
           </td>
         </tr>
@@ -553,50 +1699,90 @@
 
       try {
         allUsersList = await window.buanaAuth.getAllUsers({
-          role: roleFilter,
+          role: currentRoleFilter,
           cohort: cohortFilter,
           status: statusFilter,
           search: searchQuery
         });
 
-        updateSummaryCards(allUsersList);
+        updateTabCounters();
         renderUsersTable(allUsersList);
-        showAdminAlert(`Synced live with Supabase: ${allUsersList.length} registered profiles loaded.`, 'success');
       } catch (err) {
         console.error('Error loading users from Supabase:', err);
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" style="text-align:center; padding:30px 20px; color:#fb7185;">
-              <div style="font-size:24px; margin-bottom:8px;">⚠️</div>
-              <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Supabase Query Error</div>
-              <div style="font-size:12px; color:var(--text-muted); max-width:560px; margin:0 auto 16px;">
+            <td colspan="6" style="text-align:center; padding:40px 20px; color:#fb7185;">
+              <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Failed to load from Supabase</div>
+              <div style="font-size:12px; color:var(--sb-text-muted); max-width:500px; margin:0 auto 12px;">
                 ${err.message}
-              </div>
-              <div style="background:var(--bg-input); padding:12px; border-radius:var(--radius-md); max-width:560px; margin:0 auto; text-align:left; font-size:11px; color:var(--text-main);">
-                <strong>To fix:</strong> Run <code>supabase_schema.sql</code> in your <a href="https://supabase.com/dashboard/project/rqtjoyreslkwtkkuwith/sql" target="_blank" style="color:var(--primary-hover);">Supabase SQL Editor</a> to ensure the <code>profiles</code> table and trigger are active.
               </div>
             </td>
           </tr>
         `;
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    function updateSummaryCards(users) {
-      document.getElementById('stat-total-users').innerText = users.length;
-      document.getElementById('stat-active-students').innerText = users.filter(u => u.role === 'student' && u.status === 'active').length;
-      document.getElementById('stat-faculty-count').innerText = users.filter(u => u.role === 'instructor').length;
-      document.getElementById('stat-disabled-count').innerText = users.filter(u => u.status === 'disabled').length;
+    function updateTabCounters() {
+      const all = allUsersList.length;
+      const students = allUsersList.filter(u => u.role === 'student').length;
+      const faculty = allUsersList.filter(u => u.role === 'instructor').length;
+      const admins = allUsersList.filter(u => u.role === 'admin').length;
+      const suspended = allUsersList.filter(u => u.status === 'disabled').length;
+
+      document.getElementById('tab-cnt-all').innerText = all;
+      document.getElementById('tab-cnt-students').innerText = students;
+      document.getElementById('tab-cnt-faculty').innerText = faculty;
+      document.getElementById('tab-cnt-admins').innerText = admins;
+      document.getElementById('tab-cnt-suspended').innerText = suspended;
+
+      document.getElementById('sb-table-count-summary').innerText = `Showing ${all} registered users in live Supabase`;
+    }
+
+    function filterByTab(tab) {
+      document.querySelectorAll('.sb-tab-item').forEach(b => b.classList.remove('active'));
+
+      if (tab === 'all') {
+        document.getElementById('tab-btn-all').classList.add('active');
+        currentRoleFilter = 'all';
+        document.getElementById('sb-filter-status').value = 'all';
+      } else if (tab === 'student') {
+        document.getElementById('tab-btn-students').classList.add('active');
+        currentRoleFilter = 'student';
+        document.getElementById('sb-filter-status').value = 'all';
+      } else if (tab === 'instructor') {
+        document.getElementById('tab-btn-faculty').classList.add('active');
+        currentRoleFilter = 'instructor';
+        document.getElementById('sb-filter-status').value = 'all';
+      } else if (tab === 'admin') {
+        document.getElementById('tab-btn-admins').classList.add('active');
+        currentRoleFilter = 'admin';
+        document.getElementById('sb-filter-status').value = 'all';
+      } else if (tab === 'suspended') {
+        document.getElementById('tab-btn-suspended').classList.add('active');
+        currentRoleFilter = 'all';
+        document.getElementById('sb-filter-status').value = 'disabled';
+      }
+
+      loadUsersTable();
+    }
+
+    function setFilterRole(role) {
+      filterByTab(role);
     }
 
     function renderUsersTable(users) {
-      const tbody = document.getElementById('users-directory-tbody');
+      const tbody = document.getElementById('sb-users-tbody');
 
       if (!users || users.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
-              No registered user records match your filter criteria.
+            <td colspan="6" style="text-align:center; padding:60px 20px; color:var(--sb-text-muted);">
+              <div style="font-size:24px; margin-bottom:8px; opacity:0.6;">👥</div>
+              <div style="font-weight:700; color:var(--sb-text-bright); font-size:14px; margin-bottom:4px;">No users found</div>
+              <div style="font-size:12px; max-width:400px; margin:0 auto 16px;">
+                No user profiles match your search criteria. Create one using the green button above.
+              </div>
             </td>
           </tr>
         `;
@@ -605,98 +1791,98 @@
 
       tbody.innerHTML = users.map(user => {
         const initial = (user.full_name || 'U').charAt(0).toUpperCase();
-        const roleClass = user.role === 'admin' ? 'admin' : user.role === 'instructor' ? 'instructor' : user.role === 'parent' ? 'parent' : '';
+        const roleClass = user.role === 'admin' ? 'admin' : user.role === 'instructor' ? 'instructor' : user.role === 'parent' ? 'parent' : 'student';
         const isSuspended = user.status === 'disabled';
         const formattedDate = user.created_at ? new Date(user.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+        const uuidDisplay = user.id ? user.id.substring(0, 8) + '...' + user.id.substring(user.id.length - 4) : '—';
 
         return `
-          <tr style="${isSuspended ? 'opacity:0.65; background:rgba(244,63,94,0.03);' : ''}">
+          <tr style="${isSuspended ? 'opacity:0.6;' : ''}">
             <td>
-              <div style="display:flex; align-items:center; gap:12px;">
-                <div class="user-avatar-img" style="width:36px; height:36px; font-size:13px; background:${user.role === 'admin' ? '#7c3aed' : user.role === 'instructor' ? 'var(--accent-gold)' : 'var(--primary)'}; color:#fff;">
+              <div class="sb-user-cell">
+                <div class="sb-avatar" style="background:${user.role === 'admin' ? '#7c3aed' : user.role === 'instructor' ? '#b45309' : '#0d7e63'};">
                   ${initial}
                 </div>
-                <div>
-                  <div style="font-weight:800; color:#ffffff; font-size:13px;">${user.full_name}</div>
-                  <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">${user.email}</div>
-                  ${user.phone ? `<div style="font-size:10px; color:var(--text-dim);">${user.phone}</div>` : ''}
+                <div class="sb-user-info">
+                  <div class="sb-user-name">${user.full_name}</div>
+                  <div class="sb-user-email">${user.email}</div>
                 </div>
               </div>
             </td>
             <td>
-              <span class="role-badge ${roleClass}">${(user.role || 'student').toUpperCase()}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-family:var(--sb-mono); font-size:11px; color:var(--sb-text-muted);" title="${user.id}">
+                  ${uuidDisplay}
+                </span>
+                <button type="button" class="sb-action-btn" onclick="copyToClipboard('${user.id}')" title="Copy UUID" style="padding:2px 4px; font-size:10px;">
+                  📋
+                </button>
+              </div>
             </td>
             <td>
-              <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-main);">
+              <span class="sb-role-badge ${roleClass}">${(user.role || 'student').toUpperCase()}</span>
+            </td>
+            <td>
+              <span style="font-size:11px; font-family:var(--sb-mono); color:var(--sb-text-muted);">
                 ${user.cohort_id || 'cohort-ara-2026'}
               </span>
             </td>
             <td>
-              <span class="status-pill ${isSuspended ? 'revision' : 'graded'}" style="${isSuspended ? 'background:rgba(244,63,94,0.2); color:#fb7185; border-color:rgba(244,63,94,0.4);' : ''}">
-                ${isSuspended ? '🚫 Disabled' : '✓ Active'}
+              <span class="sb-status-dot ${isSuspended ? 'disabled' : 'active'}">
+                ${isSuspended ? 'Suspended' : 'Active'}
               </span>
             </td>
-            <td style="font-size:11px; color:var(--text-muted);">
-              ${formattedDate}
-            </td>
             <td style="text-align:right;">
-              <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                
-                <!-- Toggle Enable / Disable -->
+              <div style="display:inline-flex; align-items:center; gap:4px; justify-content:flex-end;">
+                <!-- Toggle Status -->
                 <button 
                   type="button" 
-                  class="btn-secondary" 
-                  style="padding:4px 8px; font-size:11px; color:${isSuspended ? '#34d399' : '#fb7185'}; border-color:${isSuspended ? 'rgba(16,185,129,0.3)' : 'rgba(244,63,94,0.3)'};"
+                  class="sb-action-btn" 
                   onclick="toggleAccountStatus('${user.id}', '${isSuspended ? 'active' : 'disabled'}', '${user.full_name}')"
-                  title="${isSuspended ? 'Enable Account' : 'Disable Account'}"
+                  title="${isSuspended ? 'Reactivate Account' : 'Suspend Account'}"
                 >
-                  ${isSuspended ? '✅ Enable' : '🚫 Disable'}
+                  ${isSuspended ? '✅' : '🚫'}
                 </button>
 
                 <!-- Reset Password -->
                 <button 
                   type="button" 
-                  class="btn-secondary" 
-                  style="padding:4px 8px; font-size:11px;"
+                  class="sb-action-btn" 
                   onclick="openResetPasswordModal('${user.id}', '${user.email}')"
                   title="Reset Password"
                 >
-                  🔑 Reset
+                  🔑
                 </button>
 
-                <!-- Reset Account Data -->
+                <!-- Wipe Submissions -->
                 <button 
                   type="button" 
-                  class="btn-secondary" 
-                  style="padding:4px 8px; font-size:11px; color:var(--accent-gold);"
+                  class="sb-action-btn" 
                   onclick="openResetAccountModal('${user.id}', '${user.full_name}', '${user.email}')"
-                  title="Reset Submissions & Notes"
+                  title="Wipe Submissions"
                 >
-                  🔄 Wipe
+                  🔄
                 </button>
 
-                <!-- Edit User -->
+                <!-- Edit Profile -->
                 <button 
                   type="button" 
-                  class="btn-secondary" 
-                  style="padding:4px 8px; font-size:11px;"
+                  class="sb-action-btn" 
                   onclick="openEditUserModal('${user.id}')"
                   title="Edit Profile"
                 >
                   ✏️
                 </button>
 
-                <!-- Delete User -->
+                <!-- Delete Record -->
                 <button 
                   type="button" 
-                  class="btn-secondary" 
-                  style="padding:4px 6px; font-size:11px; color:#fb7185;"
+                  class="sb-action-btn danger" 
                   onclick="deleteUserRecord('${user.id}', '${user.email}')"
                   title="Delete User"
                 >
                   🗑️
                 </button>
-
               </div>
             </td>
           </tr>
@@ -709,27 +1895,34 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         loadUsersTable();
-      }, 250);
+      }, 200);
     }
 
-    // 1. Toggle Account Enable / Disable
+    function copyToClipboard(text) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast('UUID copied to clipboard!', 'success');
+      }
+    }
+
+    // Toggle Account Status
     async function toggleAccountStatus(userId, newStatus, userName) {
-      const verb = newStatus === 'disabled' ? 'DISABLE / SUSPEND' : 'ENABLE / REACTIVATE';
-      const confirmAction = confirm(`Are you sure you want to ${verb} account access for "${userName}"?`);
+      const verb = newStatus === 'disabled' ? 'SUSPEND' : 'REACTIVATE';
+      const confirmAction = confirm(`Are you sure you want to ${verb} access for "${userName}" in Supabase?`);
       if (!confirmAction) return;
 
       try {
         await window.buanaAuth.updateUserStatus(userId, newStatus);
-        showAdminAlert(`Account for "${userName}" has been set to ${newStatus.toUpperCase()}.`, 'success');
+        showToast(`Account "${userName}" set to ${newStatus.toUpperCase()}`, 'success');
         await loadUsersTable();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    // 2. Open Create / Edit User Modal
+    // Create / Edit User Modal Handlers
     function openCreateUserModal() {
-      document.getElementById('user-modal-title').innerText = '👤 Create New User Account';
+      document.getElementById('user-modal-title').innerText = 'Add New User';
       document.getElementById('modal-user-id').value = '';
       document.getElementById('usr-fullname').value = '';
       document.getElementById('usr-email').value = '';
@@ -737,10 +1930,9 @@
       document.getElementById('usr-role').value = 'student';
       document.getElementById('usr-status').value = 'active';
       document.getElementById('usr-cohort').value = 'cohort-ara-2026';
-      document.getElementById('usr-password').value = 'Buana2026!';
-      document.getElementById('usr-password').required = true;
+      document.getElementById('usr-password').value = 'password123';
       document.getElementById('group-initial-password').style.display = 'block';
-      document.getElementById('btn-save-user-submit').innerText = 'Create User in Supabase 🚀';
+      document.getElementById('btn-save-user-submit').innerText = 'Create User';
       document.getElementById('modal-user-form').classList.add('active');
     }
 
@@ -748,7 +1940,7 @@
       const user = allUsersList.find(u => u.id === userId);
       if (!user) return;
 
-      document.getElementById('user-modal-title').innerText = `✏️ Modify User: ${user.full_name}`;
+      document.getElementById('user-modal-title').innerText = `Edit User: ${user.full_name}`;
       document.getElementById('modal-user-id').value = user.id;
       document.getElementById('usr-fullname').value = user.full_name || '';
       document.getElementById('usr-email').value = user.email || '';
@@ -756,9 +1948,8 @@
       document.getElementById('usr-role').value = user.role || 'student';
       document.getElementById('usr-status').value = user.status || 'active';
       document.getElementById('usr-cohort').value = user.cohort_id || 'cohort-ara-2026';
-      document.getElementById('usr-password').required = false;
       document.getElementById('group-initial-password').style.display = 'none';
-      document.getElementById('btn-save-user-submit').innerText = 'Save Changes to Supabase 💾';
+      document.getElementById('btn-save-user-submit').innerText = 'Save Changes';
       document.getElementById('modal-user-form').classList.add('active');
     }
 
@@ -779,39 +1970,32 @@
 
       const btn = document.getElementById('btn-save-user-submit');
       btn.disabled = true;
-      btn.innerText = 'Saving to Supabase...';
+      btn.innerText = 'Saving...';
 
       try {
         if (userId) {
-          // Modify existing registered user
           await window.buanaAuth.adminUpdateUser(userId, {
-            fullName: fullName,
-            email: email,
-            phone: phone,
-            role: role,
-            status: status,
-            cohortId: cohortId
+            fullName, email, phone, role, status, cohortId
           });
-          showAdminAlert(`User profile for "${fullName}" modified and updated in Supabase!`, 'success');
+          showToast(`Profile "${fullName}" updated in Supabase!`, 'success');
         } else {
-          // Create brand new user account
           await window.buanaAuth.adminCreateUser({
             fullName, email, password, role, cohortId, phone, status
           });
-          showAdminAlert(`User "${fullName}" (${email}) created and registered in Supabase!`, 'success');
+          showToast(`User "${fullName}" registered in Supabase!`, 'success');
         }
 
         closeUserModal();
         await loadUsersTable();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.innerText = userId ? 'Save Changes to Supabase 💾' : 'Create User in Supabase 🚀';
+        btn.innerText = userId ? 'Save Changes' : 'Create User';
       }
     }
 
-    // 3. Reset Password Modal
+    // Password Reset Modal Handlers
     function openResetPasswordModal(userId, email) {
       document.getElementById('reset-pass-target-id').value = userId;
       document.getElementById('reset-pass-target-email').innerText = email;
@@ -831,25 +2015,14 @@
 
       try {
         const res = await window.buanaAuth.adminResetUserPassword(userId, email, newPass);
-        showAdminAlert(res.message, 'success');
+        showToast(res.message, 'success');
         closeResetPasswordModal();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    async function dispatchRecoveryEmailFromModal() {
-      const email = document.getElementById('reset-pass-target-email').innerText;
-      try {
-        const res = await window.buanaAuth.sendPasswordResetEmail(email);
-        showAdminAlert(res.message, 'success');
-        closeResetPasswordModal();
-      } catch (err) {
-        showAdminAlert(err.message, 'error');
-      }
-    }
-
-    // 4. Reset Account Data Modal
+    // Reset Account Data Modal Handlers
     function openResetAccountModal(userId, userName, email) {
       document.getElementById('reset-acc-target-id').value = userId;
       document.getElementById('reset-acc-target-name').innerText = `${userName} (${email})`;
@@ -867,29 +2040,29 @@
 
       try {
         const res = await window.buanaAuth.adminResetAccount(userId, email);
-        showAdminAlert(res.message, 'success');
+        showToast(res.message, 'success');
         closeResetAccountModal();
         await loadUsersTable();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    // 5. Delete User Record
+    // Delete Record
     async function deleteUserRecord(userId, email) {
-      const confirmDelete = confirm(`Are you sure you want to permanently delete user record "${email}"? This action is irreversible.`);
+      const confirmDelete = confirm(`Permanently delete user record "${email}" from Supabase?`);
       if (!confirmDelete) return;
 
       try {
         const res = await window.buanaAuth.adminDeleteUser(userId, email);
-        showAdminAlert(res.message, 'success');
+        showToast(res.message, 'success');
         await loadUsersTable();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    // 6. Bulk Importer Controls
+    // Bulk Import Handlers
     function openImportModal() {
       document.getElementById('modal-import').classList.add('active');
     }
@@ -900,14 +2073,8 @@
 
     function switchImportFormat(fmt) {
       importFormat = fmt;
-      document.getElementById('tab-import-csv').className = `tab-btn ${fmt === 'csv' ? 'active' : ''}`;
-      document.getElementById('tab-import-json').className = `tab-btn ${fmt === 'json' ? 'active' : ''}`;
-      const textarea = document.getElementById('import-raw-text');
-      if (fmt === 'json') {
-        textarea.placeholder = `[\n  {\n    "fullName": "Ahmad Bilal",\n    "email": "ahmad.bilal@buana.studio",\n    "role": "student",\n    "cohortId": "cohort-ara-2026",\n    "phone": "+62 812 3456 7890",\n    "status": "active"\n  }\n]`;
-      } else {
-        textarea.placeholder = `Full Name,Email,Role,Cohort ID,Phone,Status\nAhmad Bilal,ahmad.bilal@buana.studio,student,cohort-ara-2026,+62 812 3456 7890,active`;
-      }
+      document.getElementById('tab-import-csv').style.background = fmt === 'csv' ? 'var(--sb-bg-surface)' : 'transparent';
+      document.getElementById('tab-import-json').style.background = fmt === 'json' ? 'var(--sb-bg-surface)' : 'transparent';
     }
 
     function downloadImportSampleTemplate() {
@@ -937,47 +2104,51 @@
       const btn = document.getElementById('btn-process-import');
 
       btn.disabled = true;
-      btn.innerText = 'Processing Batch Import...';
+      btn.innerText = 'Importing...';
 
       try {
         const res = await window.buanaAuth.importUsersBulk(content, importFormat);
-        showAdminAlert(`Bulk import completed: ${res.importedCount} user profiles registered into Supabase!`, 'success');
+        showToast(`Imported ${res.importedCount} user profiles into Supabase!`, 'success');
         closeImportModal();
         document.getElementById('import-raw-text').value = '';
         await loadUsersTable();
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Run Batch Import 🚀';
+        btn.innerText = 'Run Import';
       }
     }
 
-    // 7. Export Users Handler
+    // Export Users Handler
     async function handleExport(format = 'csv') {
       try {
-        const role = document.getElementById('filter-role-select').value;
-        const cohort = document.getElementById('filter-cohort-select').value;
-        const status = document.getElementById('filter-status-select').value;
+        const cohort = document.getElementById('sb-filter-cohort').value;
+        const status = document.getElementById('sb-filter-status').value;
 
-        showAdminAlert(`Exporting registered users to ${format.toUpperCase()}...`, 'info');
-        const res = await window.buanaAuth.exportUsers(format, { role, cohort, status });
-        showAdminAlert(`Exported ${res.count} user records to ${format.toUpperCase()} file successfully!`, 'success');
+        showToast(`Exporting users to ${format.toUpperCase()}...`, 'info');
+        const res = await window.buanaAuth.exportUsers(format, { role: currentRoleFilter, cohort, status });
+        showToast(`Exported ${res.count} user records to ${format.toUpperCase()}!`, 'success');
       } catch (err) {
-        showAdminAlert(err.message, 'error');
+        showToast(err.message, 'error');
       }
     }
 
-    function showAdminAlert(text, type = 'info') {
-      const banner = document.getElementById('admin-alert');
-      const icon = document.getElementById('admin-alert-icon');
-      const msg = document.getElementById('admin-alert-text');
+    // Toast Notification System
+    let toastTimer;
+    function showToast(message, type = 'success') {
+      clearTimeout(toastTimer);
+      const toast = document.getElementById('sb-toast');
+      const icon = document.getElementById('sb-toast-icon');
+      const text = document.getElementById('sb-toast-text');
 
-      banner.className = `alert-banner ${type}`;
-      icon.innerText = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
-      msg.innerText = text;
-      banner.style.display = 'flex';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast.className = `sb-toast show ${type}`;
+      icon.innerText = type === 'success' ? '⚡' : type === 'error' ? '⚠️' : 'ℹ️';
+      text.innerText = message;
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
     }
   </script>
 </body>

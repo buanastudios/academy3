@@ -193,6 +193,23 @@ insert into public.cohorts (id, name, code, description, max_capacity, status) v
 ('cohort-war-2026', 'Scholar-Warrior Hybrid Fellowship', 'WAR-2026-B1', 'Integrated classical humanities, cloud engineering, and disciplined combat arts.', 25, 'Active')
 on conflict (id) do nothing;
 
+-- Insert Sample Initial Profiles (Real Supabase User Directory)
+insert into public.profiles (id, email, full_name, role, status, cohort_id, phone, bio) values
+('a0000000-0000-0000-0000-000000000001', 'admin@buana.studio', 'Dr. Tariq Al-Banna', 'admin', 'active', 'all', '+62 818 1122 3344', 'Executive Academy Director & Superadministrator.'),
+('b0000000-0000-0000-0000-000000000001', 'instructor@buana.studio', 'Ust. Farhan Iskandar, Lc.', 'instructor', 'active', 'cohort-ara-2026', '+62 812 9988 7766', 'Senior Faculty for Classical Arabic & Ajrumiyyah Syntax.'),
+('c0000000-0000-0000-0000-000000000001', 'student@buana.studio', 'Zayd Al-Harithi', 'student', 'active', 'cohort-ara-2026', '+62 812 3456 7890', 'Scholar-Warrior Fellowship candidate.'),
+('c0000000-0000-0000-0000-000000000002', 'fatimah.zahra@buana.studio', 'Fatimah Az-Zahra', 'student', 'active', 'cohort-eng-2026', '+62 813 9876 5432', 'Academic English & TOEFL Acceleration fellow.'),
+('c0000000-0000-0000-0000-000000000003', 'hamzah.assad@buana.studio', 'Hamzah Asadullah', 'student', 'active', 'cohort-war-2026', '+62 811 5566 7788', 'Disciplined classical studies and martial arts fellow.'),
+('d0000000-0000-0000-0000-000000000001', 'parent@buana.studio', 'Abu Zayd Al-Harithi', 'parent', 'active', 'cohort-ara-2026', '+62 812 7788 9900', 'Sponsor & Guardian.')
+on conflict (email) do update set
+  full_name = excluded.full_name,
+  role = excluded.role,
+  status = excluded.status,
+  cohort_id = excluded.cohort_id,
+  phone = excluded.phone,
+  bio = excluded.bio,
+  updated_at = now();
+
 -- Insert Sample Lessons (with YouTube, Vimeo, and direct Video URLs)
 insert into public.lessons (id, cohort_id, title, description, video_url, video_type, duration_minutes, order_index, syllabus_notes) values
 ('lsn-01', 'cohort-ara-2026', '01. Fundamentals of Arabic Speech (Kalam)', 'Detailed breakdown of Ism, Fi''il, and Harf according to Matan Al-Ajrumiyyah.', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'iframe', 42, 1, 'Key takeaway: Speech in Arabic is composed of structured utterances conveying complete meaning.'),
@@ -206,3 +223,4 @@ on conflict (id) do nothing;
 -- ====================================================================
 NOTIFY pgrst, 'reload schema';
 NOTIFY pgrst, 'reload config';
+
