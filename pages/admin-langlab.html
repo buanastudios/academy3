@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>Language Lab & Test Management Studio | Buana Academy</title>
+  <meta name="description" content="Comprehensive test bank authoring, audio/media management, question approval workflows, and student skill deficiency analytics for TOEFL & TOAFL.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js for High-Definition Diagnostic Diagrams & Radar Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="/css/portal-supabase.css">
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+
+  <style>
+    :root {
+      --sb-bg-darkest: #121212;
+      --sb-bg-panel: #171717;
+      --sb-bg-card: #1c1c1c;
+      --sb-bg-surface: #222222;
+      --sb-border: #2e2e2e;
+      --sb-border-subtle: #242424;
+      --sb-green: #3ecf8e;
+      --sb-green-hover: #34b27b;
+      --sb-green-bg: rgba(62, 207, 142, 0.12);
+      --sb-green-border: rgba(62, 207, 142, 0.3);
+      --sb-gold: #fbbf24;
+      --sb-gold-bg: rgba(251, 191, 36, 0.12);
+      --sb-gold-border: rgba(251, 191, 36, 0.3);
+      --sb-blue: #38bdf8;
+      --sb-blue-bg: rgba(56, 189, 248, 0.12);
+      --sb-blue-border: rgba(56, 189, 248, 0.3);
+      --sb-purple: #a855f7;
+      --sb-purple-bg: rgba(168, 85, 247, 0.12);
+      --sb-purple-border: rgba(168, 85, 247, 0.3);
+      --sb-rose: #fb7185;
+      --sb-rose-bg: rgba(251, 113, 133, 0.12);
+      --sb-rose-border: rgba(251, 113, 133, 0.3);
+      --sb-text-bright: #ededed;
+      --sb-text-main: #e0e0e0;
+      --sb-text-muted: #8b8b8b;
+      --sb-text-dim: #606060;
+      --sb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sb-arabic: "Amiri", serif;
+      --sb-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--sb-bg-darkest) !important;
+      color: var(--sb-text-main) !important;
+      font-family: var(--sb-font) !important;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Top Workspace Header */
+    .sb-global-header {
+      height: 48px;
+      background-color: var(--sb-bg-panel);
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .sb-breadcrumbs-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+    }
+    .sb-logo-bolt { color: var(--sb-green); display: flex; align-items: center; }
+    .sb-nav-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .sb-nav-select-btn:hover { background-color: var(--sb-bg-surface); }
+    .sb-badge-prod {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--sb-green-bg);
+      color: var(--sb-green);
+      border: 1px solid var(--sb-green-border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-header-right { display: flex; align-items: center; gap: 10px; }
+    .sb-user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--sb-bg-surface);
+      border: 1px solid var(--sb-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sb-text-bright);
+    }
+    .sb-user-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sb-green);
+      color: #121212;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .sb-signout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-signout-btn:hover {
+      border-color: var(--sb-rose);
+      color: var(--sb-rose);
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.2);
+    }
+
+    /* Layout Structure */
+    .sb-app-layout { display: flex; min-height: calc(100vh - 48px); }
+    .sb-icon-dock {
+      width: 52px;
+      background-color: var(--sb-bg-darkest);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-dock-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-dock-btn:hover { background-color: var(--sb-bg-surface); color: var(--sb-text-bright); }
+    .sb-dock-btn.active { background-color: var(--sb-green-bg); color: var(--sb-green); border: 1px solid var(--sb-green-border); }
+    .sb-dock-logout { margin-top: auto; color: var(--sb-text-dim); }
+    .sb-dock-logout:hover { color: var(--sb-rose); background-color: rgba(251, 113, 133, 0.15); }
+
+    /* Sub-sidebar for Segment Management Navigation */
+    .sb-sub-sidebar {
+      width: 250px;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-sub-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-text-muted);
+      margin-bottom: 4px;
+      padding-left: 8px;
+    }
+    .sb-sub-nav { display: flex; flex-direction: column; gap: 3px; }
+    .sb-sub-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-sub-nav-item:hover { background-color: var(--sb-bg-surface); color: var(--sb-text-bright); }
+    .sb-sub-nav-item.active { background-color: var(--sb-bg-surface); color: var(--sb-green); font-weight: 600; }
+    .sb-sub-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--sb-mono);
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-muted);
+    }
+
+    /* Main Management Workspace */
+    .sb-workspace {
+      flex: 1;
+      min-width: 0;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Tab Controls */
+    .sb-tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--sb-border);
+      padding-bottom: 12px;
+    }
+    .sb-tab-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--sb-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .sb-tab-btn:hover { background: var(--sb-bg-surface); color: var(--sb-text-bright); }
+    .sb-tab-btn.active {
+      background: var(--sb-bg-panel);
+      border-color: var(--sb-border);
+      color: var(--sb-green);
+    }
+
+    /* Action & Search Bar */
+    .sb-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sb-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      width: 300px;
+    }
+    .sb-search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--sb-text-bright);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .sb-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .sb-btn-primary { background: var(--sb-green); color: #121212; border: 1px solid var(--sb-green); font-weight: 700; }
+    .sb-btn-primary:hover { background: var(--sb-green-hover); }
+    .sb-btn-secondary { background: var(--sb-bg-panel); border: 1px solid var(--sb-border); color: var(--sb-text-bright); }
+    .sb-btn-secondary:hover { background: var(--sb-bg-surface); }
+    .sb-btn-rose { background: var(--sb-rose-bg); border: 1px solid var(--sb-rose-border); color: var(--sb-rose); }
+    .sb-btn-rose:hover { background: rgba(251, 113, 133, 0.2); }
+
+    /* Question Bank Data Table */
+    .sb-table-card {
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .sb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .sb-table th {
+      background: var(--sb-bg-darkest);
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sb-text-muted);
+      border-bottom: 1px solid var(--sb-border);
+    }
+    .sb-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--sb-border-subtle);
+      color: var(--sb-text-main);
+      vertical-align: middle;
+    }
+    .sb-table tr:hover td { background-color: rgba(255, 255, 255, 0.02); }
+
+    .sb-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--sb-mono);
+      text-transform: uppercase;
+    }
+    .sb-status-published { background: var(--sb-green-bg); color: var(--sb-green); border: 1px solid var(--sb-green-border); }
+    .sb-status-approved { background: var(--sb-blue-bg); color: var(--sb-blue); border: 1px solid var(--sb-blue-border); }
+    .sb-status-review { background: var(--sb-gold-bg); color: var(--sb-gold); border: 1px solid var(--sb-gold-border); }
+    .sb-status-draft { background: var(--sb-bg-surface); color: var(--sb-text-muted); border: 1px solid var(--sb-border); }
+
+    /* Modals */
+    .sb-modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sb-modal-backdrop.show { display: flex; }
+    .sb-modal {
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    .sb-modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sb-modal-title { font-size: 16px; font-weight: 700; color: var(--sb-text-bright); }
+    .sb-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sb-modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--sb-bg-darkest);
+    }
+
+    .sb-form-group { display: flex; flex-direction: column; gap: 6px; }
+    .sb-form-label { font-size: 12px; font-weight: 600; color: var(--sb-text-muted); }
+    .sb-form-input, .sb-form-select, .sb-form-textarea {
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--sb-text-bright);
+      font-family: var(--sb-font);
+      font-size: 13px;
+      outline: none;
+    }
+    .sb-form-input:focus, .sb-form-select:focus, .sb-form-textarea:focus {
+      border-color: var(--sb-green);
+    }
+    .sb-form-textarea { min-height: 80px; resize: vertical; }
+
+    /* Media Uploader Zone */
+    .sb-upload-zone {
+      border: 2px dashed var(--sb-border);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+      background: var(--sb-bg-darkest);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-upload-zone:hover {
+      border-color: var(--sb-green);
+      background: var(--sb-green-bg);
+    }
+
+    /* Diagnostics & Radar Chart Card */
+    .sb-diagnostics-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+    }
+    .sb-diag-card {
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sb-skill-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .sb-skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sb-skill-track {
+      height: 8px;
+      background: var(--sb-bg-darkest);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--sb-border);
+    }
+    .sb-skill-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    @media (max-width: 1024px) {
+      .sb-sub-sidebar { display: none; }
+      .sb-diagnostics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sb-icon-dock { display: none; }
+      .sb-workspace { padding: 16px; }
+      .sb-search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="sb-global-header">
+    <div class="sb-breadcrumbs-group">
+      <a href="/pages/portal-dashboard.html" class="sb-logo-bolt" title="Buana Academy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </a>
+      <span>/</span>
+      <a href="/pages/admin-users.html" class="sb-nav-select-btn">Admin Studio</a>
+      <span>/</span>
+      <span style="color: var(--sb-text-bright); font-weight: 600;">Test Bank & Diagnostics</span>
+      <span class="sb-badge-prod">Content Ops</span>
+    </div>
+
+    <div class="sb-header-right">
+      <a href="/pages/portal-langlab.html" class="sb-nav-select-btn" style="border: 1px solid var(--sb-border); padding: 4px 10px; font-size: 12px;">
+        👁️ View Student Portal
+      </a>
+
+      <div class="sb-user-chip">
+        <div class="sb-user-avatar" id="header-admin-avatar">A</div>
+        <span id="header-admin-name">Admin Instructor</span>
+      </div>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-signout-btn" title="Sign Out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main App Layout -->
+  <div class="sb-app-layout">
+    
+    <!-- Left Icon Dock -->
+    <aside class="sb-icon-dock">
+      <a href="/pages/admin-users.html" class="sb-dock-btn" title="User Management">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </a>
+      <a href="/pages/admin-langlab.html" class="sb-dock-btn active" title="Language Lab & Test Management">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </a>
+      <a href="/pages/portal-classroom.html" class="sb-dock-btn" title="Classroom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </a>
+      <a href="/pages/portal-dashboard.html" class="sb-dock-btn" title="Student Dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </a>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-dock-btn sb-dock-logout" title="Sign Out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </a>
+    </aside>
+
+    <!-- Sub Sidebar Navigation -->
+    <aside class="sb-sub-sidebar">
+      <div class="sb-sub-title">🇬🇧 TOEFL iBT Suite</div>
+      <nav class="sb-sub-nav">
+        <div class="sb-sub-nav-item active" onclick="switchSegment('TOEFL_READING', this)">
+          <span>📖 Reading Section</span>
+          <span class="sb-sub-badge" id="badge-toefl-reading">30 Qs</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOEFL_LISTENING', this)">
+          <span>🎧 Listening Section</span>
+          <span class="sb-sub-badge" id="badge-toefl-listening">28 Qs</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOEFL_SPEAKING', this)">
+          <span>🎙️ Speaking Section</span>
+          <span class="sb-sub-badge" id="badge-toefl-speaking">4 Tasks</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOEFL_WRITING', this)">
+          <span>✍️ Writing Section</span>
+          <span class="sb-sub-badge" id="badge-toefl-writing">2 Tasks</span>
+        </div>
+      </nav>
+
+      <div class="sb-sub-title" style="margin-top: 14px;">🇸🇦 TOAFL Arabic Suite</div>
+      <nav class="sb-sub-nav">
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOAFL_ISTIMA', this)">
+          <span>🎧 Istima' (الاستماع)</span>
+          <span class="sb-sub-badge" id="badge-toafl-istima">30 Qs</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOAFL_QAWAID', this)">
+          <span>⚖️ Qawa'id (القواعد)</span>
+          <span class="sb-sub-badge" id="badge-toafl-qawaid">40 Qs</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOAFL_TARAKIB', this)">
+          <span>🧩 Tarakib (التراكيب)</span>
+          <span class="sb-sub-badge" id="badge-toafl-tarakib">30 Qs</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchSegment('TOAFL_QIRAAH', this)">
+          <span>📜 Qira'ah (القراءة)</span>
+          <span class="sb-sub-badge" id="badge-toafl-qiraah">40 Qs</span>
+        </div>
+      </nav>
+
+      <div class="sb-sub-title" style="margin-top: 14px;">📊 Analytics & Submissions</div>
+      <nav class="sb-sub-nav">
+        <div class="sb-sub-nav-item" onclick="switchTab('ATTEMPTS')">
+          <span>👥 Student Attempts Log</span>
+          <span class="sb-sub-badge" style="color: var(--sb-green);">Live</span>
+        </div>
+        <div class="sb-sub-nav-item" onclick="switchTab('DIAGNOSTICS')">
+          <span>📉 Skill Deficiency Radar</span>
+          <span class="sb-sub-badge" style="color: var(--sb-gold);">AI</span>
+        </div>
+      </nav>
+
+      <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--sb-border);">
+        <button onclick="openImportExportModal()" class="sb-btn sb-btn-secondary" style="width: 100%; justify-content: center;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Import / Export Bank</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="sb-workspace">
+      
+      <!-- Primary Tab Bar -->
+      <div class="sb-tab-bar">
+        <button class="sb-tab-btn active" id="tab-btn-questions" onclick="switchTab('QUESTIONS')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span id="active-segment-title">TOEFL: Reading Section Bank</span>
+        </button>
+        <button class="sb-tab-btn" id="tab-btn-media" onclick="switchTab('MEDIA')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Audio & Media Hub</span>
+        </button>
+        <button class="sb-tab-btn" id="tab-btn-attempts" onclick="switchTab('ATTEMPTS')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+          <span>Student Submissions & Scoring</span>
+        </button>
+        <button class="sb-tab-btn" id="tab-btn-diagnostics" onclick="switchTab('DIAGNOSTICS')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Skill Gap & Deficiency Analytics</span>
+        </button>
+      </div>
+
+      <!-- VIEW 1: QUESTIONS & CONTENT MANAGEMENT -->
+      <section id="view-questions" style="display: flex; flex-direction: column; gap: 16px;">
+        
+        <!-- Action Toolbar -->
+        <div class="sb-action-bar">
+          <div class="sb-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="filter-question-search" oninput="filterQuestions()" placeholder="Search questions, prompts, keywords..." class="sb-search-input">
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <select id="filter-status-select" onchange="filterQuestions()" class="sb-form-select" style="padding: 6px 10px; font-size: 12px;">
+              <option value="ALL">All Statuses (Draft, Approved, Published)</option>
+              <option value="PUBLISHED">Published Only</option>
+              <option value="APPROVED">Approved (Ready to Publish)</option>
+              <option value="REVIEW">Under Review</option>
+              <option value="DRAFT">Drafts</option>
+            </select>
+
+            <button onclick="openQuestionModal()" class="sb-btn sb-btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Question</span>
+            </button>
+
+            <button onclick="approveAllSelected()" class="sb-btn sb-btn-secondary" title="Batch Approve Selected">
+              ✓ Batch Approve
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Table -->
+        <div class="sb-table-card">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th style="width: 32px;"><input type="checkbox" id="select-all-q" onchange="toggleSelectAll(this)"></th>
+                <th style="width: 60px;">ID</th>
+                <th>Question Prompt / Arabic Text</th>
+                <th style="width: 140px;">Competency / Skill</th>
+                <th style="width: 90px;">Correct Key</th>
+                <th style="width: 110px;">Status</th>
+                <th style="width: 130px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="questions-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AUDIO & MEDIA UPLOADER HUB -->
+      <section id="view-media" style="display: none; flex-direction: column; gap: 20px;">
+        
+        <div class="sb-action-bar">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 700; color: var(--sb-text-bright);">Audio & Media Assets for Language Lab</h3>
+            <p style="font-size: 13px; color: var(--sb-text-muted);">Manage lecture tracks, dialogues, reading passages, and reference PDFs attached to TOEFL & TOAFL sections.</p>
+          </div>
+          <button onclick="document.getElementById('audio-file-input').click()" class="sb-btn sb-btn-primary">
+            Upload Audio File (FLAC/MP3)
+          </button>
+          <input type="file" id="audio-file-input" accept="audio/*,.pdf,.txt" style="display: none;" onchange="handleMediaUpload(this)">
+        </div>
+
+        <div class="sb-upload-zone" onclick="document.getElementById('audio-file-input').click()">
+          <div style="font-size: 32px; margin-bottom: 8px;">🎙️ 📤</div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--sb-text-bright); margin-bottom: 4px;">Drag and drop audio/passage files here, or click to browse</div>
+          <div style="font-size: 12px; color: var(--sb-text-muted);">Supports FLAC, MP3, WAV, AAC (Up to 100MB per file)</div>
+        </div>
+
+        <div class="sb-table-card">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th>Asset Name</th>
+                <th>Linked Test Section</th>
+                <th>Format & Quality</th>
+                <th>Duration / Size</th>
+                <th>Uploaded At</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="media-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: STUDENT SUBMISSIONS & SCORING -->
+      <section id="view-attempts" style="display: none; flex-direction: column; gap: 16px;">
+        
+        <div class="sb-action-bar">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 700; color: var(--sb-text-bright);">Student Test Attempts & Gradebook</h3>
+            <p style="font-size: 13px; color: var(--sb-text-muted);">Real-time log of student attempts, time duration, raw scores, and diagnostic reports.</p>
+          </div>
+          <button onclick="exportGradebookCSV()" class="sb-btn sb-btn-secondary">
+            📥 Export Gradebook CSV
+          </button>
+        </div>
+
+        <div class="sb-table-card">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Test Segment</th>
+                <th>Date & Time</th>
+                <th>Duration</th>
+                <th>Raw Score</th>
+                <th>Scaled / Band</th>
+                <th>Deficiency Alert</th>
+                <th style="text-align: right;">Diagnostic Action</th>
+              </tr>
+            </thead>
+            <tbody id="attempts-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SKILL GAP & DEFICIENCY ANALYTICS -->
+      <section id="view-diagnostics" style="display: none; flex-direction: column; gap: 20px;">
+        
+        <div class="sb-action-bar">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 700; color: var(--sb-text-bright);">Cohort & Individual Competency Diagnostics</h3>
+            <p style="font-size: 13px; color: var(--sb-text-muted);">Interactive radar analysis identifying specific grammatical, phonetic, and inference weaknesses across test segments.</p>
+          </div>
+          <select id="diagnostic-student-select" onchange="renderStudentDiagnostics(this.value)" class="sb-form-select" style="width: 260px;">
+            <option value="ZAYD">Zayd Al-Harithi (Student ID: #BA-9021)</option>
+            <option value="MARIAM">Mariam Qasim (Student ID: #BA-9044)</option>
+            <option value="OMAR">Omar Farooq (Student ID: #BA-9102)</option>
+            <option value="COHORT">Entire Cohort Average (68 Students)</option>
+          </select>
+        </div>
+
+        <div class="sb-diagnostics-grid">
+          
+          <!-- Radar Chart Card -->
+          <div class="sb-diag-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4 style="font-size: 14px; font-weight: 700; color: var(--sb-text-bright);">Visual Skill Competency Matrix</h4>
+              <span class="sb-badge-prod">Multi-Axis Radar</span>
+            </div>
+            <div style="height: 320px; position: relative;">
+              <canvas id="skillRadarCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Identified Deficiencies & Targeted Recommendations Card -->
+          <div class="sb-diag-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4 style="font-size: 14px; font-weight: 700; color: var(--sb-text-bright);">Identified Critical Deficiencies</h4>
+              <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--sb-rose-bg); color: var(--sb-rose); font-family: var(--sb-mono); font-weight: 700;">Needs Remediation</span>
+            </div>
+
+            <!-- Skill Progress Breakdown -->
+            <div id="skill-bars-container">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Automated Remedial Prescription -->
+            <div style="background: var(--sb-bg-darkest); border: 1px solid var(--sb-border); border-radius: 8px; padding: 14px; margin-top: auto;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--sb-gold); margin-bottom: 4px;">🎯 Recommended Remedial Prescription:</div>
+              <div style="font-size: 12.5px; color: var(--sb-text-muted); line-height: 1.5;" id="remedial-text">
+                Assign 3 sets of <strong>Nahw Mansubat</strong> drills and high-speed audio discrimination exercises (1.25x tempo) to correct acoustic fatigue in lecture inference.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL 1: QUESTION AUTHORING / EDIT MODAL -->
+  <div id="modal-question" class="sb-modal-backdrop">
+    <div class="sb-modal">
+      <div class="sb-modal-header">
+        <div class="sb-modal-title" id="modal-q-title">Author New Question</div>
+        <button onclick="closeModal('modal-question')" style="background: none; border: none; color: var(--sb-text-muted); font-size: 18px; cursor: pointer;">✕</button>
+      </div>
+      <div class="sb-modal-body">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="sb-form-group">
+            <label class="sb-form-label">Test Segment</label>
+            <select id="modal-q-segment" class="sb-form-select">
+              <option value="TOEFL_READING">🇬🇧 TOEFL: Reading Section</option>
+              <option value="TOEFL_LISTENING">🇬🇧 TOEFL: Listening Section</option>
+              <option value="TOEFL_SPEAKING">🇬🇧 TOEFL: Speaking Section</option>
+              <option value="TOEFL_WRITING">🇬🇧 TOEFL: Writing Section</option>
+              <option value="TOAFL_ISTIMA">🇸🇦 TOAFL: Istima' (الاستماع)</option>
+              <option value="TOAFL_QAWAID">🇸🇦 TOAFL: Qawa'id (القواعد والإعراب)</option>
+              <option value="TOAFL_TARAKIB">🇸🇦 TOAFL: Tarakib (التراكيب والأساليب)</option>
+              <option value="TOAFL_QIRAAH">🇸🇦 TOAFL: Qira'ah (القراءة والنصوص)</option>
+            </select>
+          </div>
+
+          <div class="sb-form-group">
+            <label class="sb-form-label">Competency / Skill Category</label>
+            <input type="text" id="modal-q-skill" class="sb-form-input" placeholder="e.g., Factual Inference, I'rab, Syntax Spotting">
+          </div>
+        </div>
+
+        <div class="sb-form-group">
+          <label class="sb-form-label">Question Prompt / Sentence (Arabic or English)</label>
+          <textarea id="modal-q-prompt" class="sb-form-textarea" placeholder="Enter question prompt text here..."></textarea>
+        </div>
+
+        <!-- 4 Options Matrix -->
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label class="sb-form-label">Multiple Choice Options & Correct Key</label>
+          
+          <div style="display: grid; grid-template-columns: 32px 1fr 40px; gap: 8px; align-items: center;">
+            <span style="font-weight: 700; color: #38bdf8;">A / أ</span>
+            <input type="text" id="modal-q-opt-a" class="sb-form-input" placeholder="Option A text...">
+            <input type="radio" name="correct-opt" value="A" checked title="Set as Correct">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 32px 1fr 40px; gap: 8px; align-items: center;">
+            <span style="font-weight: 700; color: #38bdf8;">B / ب</span>
+            <input type="text" id="modal-q-opt-b" class="sb-form-input" placeholder="Option B text...">
+            <input type="radio" name="correct-opt" value="B" title="Set as Correct">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 32px 1fr 40px; gap: 8px; align-items: center;">
+            <span style="font-weight: 700; color: #38bdf8;">C / ج</span>
+            <input type="text" id="modal-q-opt-c" class="sb-form-input" placeholder="Option C text...">
+            <input type="radio" name="correct-opt" value="C" title="Set as Correct">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 32px 1fr 40px; gap: 8px; align-items: center;">
+            <span style="font-weight: 700; color: #38bdf8;">D / د</span>
+            <input type="text" id="modal-q-opt-d" class="sb-form-input" placeholder="Option D text...">
+            <input type="radio" name="correct-opt" value="D" title="Set as Correct">
+          </div>
+        </div>
+
+        <div class="sb-form-group">
+          <label class="sb-form-label">Pedagogical Explanation & Rationale</label>
+          <textarea id="modal-q-explanation" class="sb-form-textarea" placeholder="Explain why the chosen option is correct..."></textarea>
+        </div>
+
+        <div class="sb-form-group">
+          <label class="sb-form-label">Approval Status</label>
+          <select id="modal-q-status" class="sb-form-select">
+            <option value="DRAFT">Draft (Unreviewed)</option>
+            <option value="REVIEW">Under Review</option>
+            <option value="APPROVED">Approved (Staged)</option>
+            <option value="PUBLISHED" selected>Published to Live Exam</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="sb-modal-footer">
+        <button onclick="closeModal('modal-question')" class="sb-btn sb-btn-secondary">Cancel</button>
+        <button onclick="saveQuestionItem()" class="sb-btn sb-btn-primary">Save Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: IMPORT / EXPORT MODAL -->
+  <div id="modal-import-export" class="sb-modal-backdrop">
+    <div class="sb-modal" style="max-width: 560px;">
+      <div class="sb-modal-header">
+        <div class="sb-modal-title">Bulk Import & Export Test Bank</div>
+        <button onclick="closeModal('modal-import-export')" style="background: none; border: none; color: var(--sb-text-muted); font-size: 18px; cursor: pointer;">✕</button>
+      </div>
+      <div class="sb-modal-body">
+        
+        <div>
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--sb-green); margin-bottom: 6px;">1. Export Current Question Bank</h4>
+          <p style="font-size: 12px; color: var(--sb-text-muted); margin-bottom: 10px;">Download complete JSON database backup or CSV spreadsheet of all test segments.</p>
+          <div style="display: flex; gap: 8px;">
+            <button onclick="exportQuestionsJSON()" class="sb-btn sb-btn-secondary">📥 Export JSON</button>
+            <button onclick="exportQuestionsCSV()" class="sb-btn sb-btn-secondary">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--sb-border); padding-top: 16px;">
+          <h4 style="font-size: 13px; font-weight: 700; color: #38bdf8; margin-bottom: 6px;">2. Import Questions from File</h4>
+          <p style="font-size: 12px; color: var(--sb-text-muted); margin-bottom: 10px;">Upload a JSON dataset to bulk append or update questions in the database.</p>
+          
+          <input type="file" id="import-file-input" accept=".json,.csv" style="display: none;" onchange="handleFileImport(this)">
+          <div class="sb-upload-zone" style="padding: 16px;" onclick="document.getElementById('import-file-input').click()">
+            <div style="font-size: 20px; margin-bottom: 4px;">📄 ⬆️</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--sb-text-bright);">Select JSON file to import</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="sb-modal-footer">
+        <button onclick="closeModal('modal-import-export')" class="sb-btn sb-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="sb-toast" style="position: fixed; bottom: 24px; right: 24px; background: var(--sb-bg-panel); border: 1px solid var(--sb-green-border); color: var(--sb-green); padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 10000; display: none;">
+    <span id="sb-toast-msg">Operation completed</span>
+  </div>
+
+  <script src="/js/supabase-client.js"></script>
+  <script>
+    // --- In-Memory State & Question Bank ---
+    let currentSegment = 'TOEFL_READING';
+    let currentTab = 'QUESTIONS';
+    let editIndex = null;
+    let radarChartInstance = null;
+
+    // Database Mock Datasets
+    let questionBank = [
+      {
+        id: 'TR-101',
+        segment: 'TOEFL_READING',
+        prompt: 'According to Paragraph 2, what physiological condition is mandatory for extracellular calcium (Ca²⁺) to enter the postsynaptic neuron via NMDA receptors?',
+        skill: 'Factual Inference',
+        options: {
+          A: 'Sufficient postsynaptic membrane depolarization to eliminate steric magnesium blockade.',
+          B: 'Complete dephosphorylation of CaMKII enzymes prior to presynaptic glutamate discharge.',
+          C: 'The immediate degradation of AMPA receptor subunits from postsynaptic density.',
+          D: 'Transcription of CREB-mediated structural genes within the nuclear envelope.'
+        },
+        correct: 'A',
+        explanation: 'Depolarization dislodges the magnesium ion block allowing calcium influx.',
+        status: 'PUBLISHED'
+      },
+      {
+        id: 'TL-201',
+        segment: 'TOEFL_LISTENING',
+        prompt: 'What is the primary evolutionary significance of the non-shattering "tough rachis" mutation discussed by the professor?',
+        skill: 'Main Idea / Detail',
+        options: {
+          A: 'It prevented seed dispersal in the wild, rendering crops dependent on human harvesting.',
+          B: 'It allowed wild einkorn grains to germinate at sub-zero temperatures.',
+          C: 'It increased photosynthetic surface area within the glume bracts.',
+          D: 'It mutated the grain starch composition to withstand fungal pathogens.'
+        },
+        correct: 'A',
+        explanation: 'Tough rachis prevents shattering, making harvesting viable.',
+        status: 'PUBLISHED'
+      },
+      {
+        id: 'TI-301',
+        segment: 'TOAFL_ISTIMA',
+        prompt: 'ما الفرق الجوهري بين منهج المدرسة البصرية والمدرسة الكوفية في اعتماد الشواهد النحوية؟',
+        skill: 'الفهم العام والاستنتاج',
+        options: {
+          A: 'اعتمد البصريون القياس المطرد واشترطوا الفصاحة المستفيضة، بينما توسع الكوفيون في السماع.',
+          B: 'رفض الكوفيون رواية الشعر الجاهلي واقتصروا على نثر العصر العباسي المتأخر.',
+          C: 'اشترط البصريون مطابقة اللهجات الحضرية بينما رفضوا الاحتجاج بلسان بوادي نجد.',
+          D: 'اتفق الفريقان على منع التأويل النحوي في النصوص النثرية القديمة.'
+        },
+        correct: 'A',
+        explanation: 'البصريون اتبعوا القياس الصارم والكوفيون توسعوا في السماع والشواهد النادرة.',
+        status: 'PUBLISHED'
+      },
+      {
+        id: 'TQ-401',
+        segment: 'TOAFL_QAWAID',
+        prompt: '« كَادَ المَطَرُ يَنْهَمِرُ عَلَى رُؤُوسِ السَّائِرِينَ » — ما الموقع الإعرابي لجملة (ينهمر)؟',
+        skill: 'باب النواسخ والإعراب',
+        options: {
+          A: 'في محلّ نصب خبر الفعل الناسخ الناقص (كَادَ).',
+          B: 'في محلّ رفع نعت لكلمة (المَطَرُ).',
+          C: 'في محلّ نصب حال لازمة من الفاعل المستتر.',
+          D: 'في محلّ جزم جواب شرط محذوف.'
+        },
+        correct: 'A',
+        explanation: 'خبر كاد يكون جملة فعلية فعلها مضارع في محل نصب.',
+        status: 'PUBLISHED'
+      },
+      {
+        id: 'TT-501',
+        segment: 'TOAFL_TARAKIB',
+        prompt: '« لَمْ [أ] يَكُونُوا المُفَكِّرُونَ [ب] غَافِلِينَ عَنْ [ج] آثَارِ التَّقَدُّمِ، بَلْ [د] بَاحِثُونَ فِي جُذُورِهِ » — حدد موضع الخطأ التركيبي:',
+        skill: 'تصويب الأخطاء التركيبية',
+        options: {
+          A: 'الموضع [أ]: (يَكُونُوا) — لا تلحق واو الجماعة بالفعل إذا تقدّم الفاعل الظاهر.',
+          B: 'الموضع [ب]: (غَافِلِينَ) — لأن خبر كان يجب أن يكون مرفوعاً.',
+          C: 'الموضع [ج]: (آثَارِ) — لأنها ممنوعة من الصرف.',
+          D: 'الموضع [د]: (بَاحِثُونَ) — لأن حرف الإضراب لا يعطف إلا الجمل.'
+        },
+        correct: 'A',
+        explanation: 'الصواب: لم يكن المفكرون.',
+        status: 'PUBLISHED'
+      },
+      {
+        id: 'TQR-601',
+        segment: 'TOAFL_QIRAAH',
+        prompt: 'ما الخاصية المنهجية التي ميزت عمل المترجمين في بيت الحكمة كما يفهم من النص؟',
+        skill: 'تحليل النصوص والاستدلال',
+        options: {
+          A: 'اعتماد التحقيق المخطوطي ومقابلة النسخ المتعددة لضبط النص قبل تعريبه.',
+          B: 'الاقتصار على النقل الحرفي دون تصرف في البناء المصطلحي.',
+          C: 'ترجمة الكتب الشعرية والأدبية واستبعاد المؤلفات الرياضية والطبية.',
+          D: 'الاعتماد الحصري على النسخ السريانية دون الرجوع للأصول الإغريقية.'
+        },
+        correct: 'A',
+        explanation: 'حنين بن إسحاق وفريقه اتبعوا تحقيق المخطوطات ومقابلة النسخ.',
+        status: 'PUBLISHED'
+      }
+    ];
+
+    let mediaAssets = [
+      { name: 'einkorn_domestication_lecture.flac', segment: 'TOEFL_LISTENING', format: 'FLAC 48kHz HD', duration: '05:30 (42.1 MB)', uploaded: '2026-08-24' },
+      { name: 'synaptic_plasticity_passage.txt', segment: 'TOEFL_READING', format: 'UTF-8 Text (720w)', duration: 'N/A (4.2 KB)', uploaded: '2026-08-24' },
+      { name: 'nahw_basra_kufa_lecture.flac', segment: 'TOAFL_ISTIMA', format: 'FLAC 48kHz Master', duration: '04:15 (36.8 MB)', uploaded: '2026-08-24' },
+      { name: 'bayt_al_hikmah_text.txt', segment: 'TOAFL_QIRAAH', format: 'Arabic UTF-8 with Harakat', duration: 'N/A (6.5 KB)', uploaded: '2026-08-24' }
+    ];
+
+    let studentAttempts = [
+      { student: 'Zayd Al-Harithi', avatar: 'Z', segment: 'TOAFL Qawa\'id', date: '2026-08-24 10:45', duration: '32m 14s', raw: '38/40', band: '575 / 600 (C1 Mumtaz)', deficit: 'Sarf Conjugations', alertType: 'gold' },
+      { student: 'Mariam Qasim', avatar: 'M', segment: 'TOEFL Listening', date: '2026-08-24 09:12', duration: '41m 05s', raw: '21/28', band: '24 / 30 (B2)', deficit: 'Acoustic Distractors', alertType: 'rose' },
+      { student: 'Omar Farooq', avatar: 'O', segment: 'TOAFL Tarakib', date: '2026-08-23 16:30', duration: '28m 40s', raw: '24/30', band: '490 / 600 (B2 Jayyid)', deficit: 'Sentence Connectors', alertType: 'rose' },
+      { student: 'Zayd Al-Harithi', avatar: 'Z', segment: 'TOEFL Reading', date: '2026-08-23 14:20', duration: '34m 18s', raw: '29/30', band: '29 / 30 (C1 Advanced)', deficit: 'None (High Mastery)', alertType: 'green' }
+    ];
+
+    const studentDiagnosticsData = {
+      ZAYD: {
+        labels: ['Vocabulary & Lexis', 'Syntactic Case (I\'rab)', 'Text Deduction', 'Acoustic Discrimination', 'Structural Connectors', 'Time Management'],
+        scores: [94, 90, 96, 85, 78, 92],
+        deficiencies: [
+          { skill: 'Structural Connectors (Balaghah & Tarakib)', score: 78, level: 'Moderate Deficiency', color: 'var(--sb-gold)' },
+          { skill: 'Acoustic Discrimination at 1.25x', score: 85, level: 'Minor Distractor Risk', color: '#38bdf8' },
+          { skill: 'Textual Deduction & Inference', score: 96, level: 'Mastery (C1)', color: 'var(--sb-green)' }
+        ],
+        prescription: 'Zayd exhibits near-native academic comprehension (96%). Recommend targeted drills on Balaghah conditional inversion connectors to eliminate the 6% gap in Tarakib.'
+      },
+      MARIAM: {
+        labels: ['Vocabulary & Lexis', 'Syntactic Case (I\'rab)', 'Text Deduction', 'Acoustic Discrimination', 'Structural Connectors', 'Time Management'],
+        scores: [82, 70, 75, 54, 68, 60],
+        deficiencies: [
+          { skill: 'Acoustic Discrimination (High Speed)', score: 54, level: 'Critical Deficiency', color: 'var(--sb-rose)' },
+          { skill: 'Syntactic Case (I\'rab Accusatives)', score: 70, level: 'Needs Review', color: 'var(--sb-gold)' },
+          { skill: 'Vocabulary in Context', score: 82, level: 'Proficient', color: 'var(--sb-green)' }
+        ],
+        prescription: 'Mariam suffers from auditory cognitive fatigue on multi-speaker lecture recordings. Prescribe 15 minutes of daily audio shadow-listening at 1.0x tempo before re-testing.'
+      },
+      OMAR: {
+        labels: ['Vocabulary & Lexis', 'Syntactic Case (I\'rab)', 'Text Deduction', 'Acoustic Discrimination', 'Structural Connectors', 'Time Management'],
+        scores: [76, 62, 80, 72, 58, 65],
+        deficiencies: [
+          { skill: 'Structural Connectors & Word Order', score: 58, level: 'Critical Deficiency', color: 'var(--sb-rose)' },
+          { skill: 'Nahw Case Endings (Jazm & Nasb)', score: 62, level: 'Needs Practice', color: 'var(--sb-gold)' }
+        ],
+        prescription: 'Omar requires foundational review of verbal particle agreement (Adawat al-Jazm). Recommend 5 dedicated Tarakib interactive sentence re-ordering sets.'
+      },
+      COHORT: {
+        labels: ['Vocabulary & Lexis', 'Syntactic Case (I\'rab)', 'Text Deduction', 'Acoustic Discrimination', 'Structural Connectors', 'Time Management'],
+        scores: [84, 76, 82, 71, 69, 80],
+        deficiencies: [
+          { skill: 'Structural Connectors across Cohort', score: 69, level: 'Cohort Weak Point', color: 'var(--sb-gold)' },
+          { skill: 'Acoustic Discrimination', score: 71, level: 'Average', color: '#38bdf8' }
+        ],
+        prescription: 'Cohort wide average is solid at 80.4%. Curriculum should reinforce sentence boundary error identification in Week 6 modules.'
+      }
+    };
+
+    // --- UI Logic ---
+
+    function switchSegment(segKey, el) {
+      currentSegment = segKey;
+      document.querySelectorAll('.sb-sub-nav-item').forEach(i => i.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const titleMap = {
+        TOEFL_READING: 'TOEFL: Reading Section Bank',
+        TOEFL_LISTENING: 'TOEFL: Listening Section Bank',
+        TOEFL_SPEAKING: 'TOEFL: Speaking Section Tasks',
+        TOEFL_WRITING: 'TOEFL: Writing Section Prompts',
+        TOAFL_ISTIMA: 'TOAFL: Istima\' (الاستماع) Bank',
+        TOAFL_QAWAID: 'TOAFL: Qawa\'id (القواعد والإعراب) Bank',
+        TOAFL_TARAKIB: 'TOAFL: Tarakib (التراكيب والأساليب) Bank',
+        TOAFL_QIRAAH: 'TOAFL: Qira\'ah (القراءة والنصوص) Bank'
+      };
+
+      document.getElementById('active-segment-title').innerText = titleMap[segKey] || segKey;
+      switchTab('QUESTIONS');
+      renderQuestionsTable();
+    }
+
+    function switchTab(tabKey) {
+      currentTab = tabKey;
+      
+      // Update Tab Buttons
+      document.querySelectorAll('.sb-tab-btn').forEach(b => b.classList.remove('active'));
+      if (tabKey === 'QUESTIONS') document.getElementById('tab-btn-questions').classList.add('active');
+      if (tabKey === 'MEDIA') document.getElementById('tab-btn-media').classList.add('active');
+      if (tabKey === 'ATTEMPTS') document.getElementById('tab-btn-attempts').classList.add('active');
+      if (tabKey === 'DIAGNOSTICS') document.getElementById('tab-btn-diagnostics').classList.add('active');
+
+      // Toggle Views
+      document.getElementById('view-questions').style.display = tabKey === 'QUESTIONS' ? 'flex' : 'none';
+      document.getElementById('view-media').style.display = tabKey === 'MEDIA' ? 'flex' : 'none';
+      document.getElementById('view-attempts').style.display = tabKey === 'ATTEMPTS' ? 'flex' : 'none';
+      document.getElementById('view-diagnostics').style.display = tabKey === 'DIAGNOSTICS' ? 'flex' : 'none';
+
+      if (tabKey === 'QUESTIONS') renderQuestionsTable();
+      if (tabKey === 'MEDIA') renderMediaTable();
+      if (tabKey === 'ATTEMPTS') renderAttemptsTable();
+      if (tabKey === 'DIAGNOSTICS') renderStudentDiagnostics('ZAYD');
+    }
+
+    function renderQuestionsTable() {
+      const tbody = document.getElementById('questions-table-body');
+      const searchVal = (document.getElementById('filter-question-search').value || '').toLowerCase();
+      const statusVal = document.getElementById('filter-status-select').value;
+
+      const filtered = questionBank.filter(q => {
+        const matchesSeg = q.segment === currentSegment;
+        const matchesSearch = q.prompt.toLowerCase().includes(searchVal) || q.skill.toLowerCase().includes(searchVal) || q.id.toLowerCase().includes(searchVal);
+        const matchesStatus = statusVal === 'ALL' || q.status === statusVal;
+        return matchesSeg && matchesSearch && matchesStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--sb-text-muted);">
+              No questions found for this filter. Click <strong>+ New Question</strong> to author one.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((q, idx) => {
+        const isArabic = q.segment.startsWith('TOAFL');
+        const statusBadge = getStatusBadge(q.status);
+        return `
+          <tr>
+            <td><input type="checkbox" class="q-row-checkbox" value="${q.id}"></td>
+            <td style="font-family: var(--sb-mono); font-size: 11.5px; color: #38bdf8; font-weight: 700;">${q.id}</td>
+            <td style="${isArabic ? 'font-family: var(--sb-arabic); font-size: 15px; direction: rtl; text-align: right;' : 'font-size: 13px;'}">
+              ${q.prompt}
+            </td>
+            <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--sb-bg-darkest); border: 1px solid var(--sb-border);">${q.skill}</span></td>
+            <td style="font-family: var(--sb-mono); font-weight: 700; color: var(--sb-green);">${q.correct}</td>
+            <td>${statusBadge}</td>
+            <td style="text-align: right;">
+              <div style="display: inline-flex; gap: 4px;">
+                <button onclick="editQuestion('${q.id}')" class="sb-btn sb-btn-secondary" style="padding: 4px 8px; font-size: 11px;">Edit</button>
+                <button onclick="toggleApprove('${q.id}')" class="sb-btn sb-btn-primary" style="padding: 4px 8px; font-size: 11px;" title="Approve & Publish">✓</button>
+                <button onclick="deleteQuestion('${q.id}')" class="sb-btn sb-btn-rose" style="padding: 4px 8px; font-size: 11px;">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'PUBLISHED') return `<span class="sb-status-pill sb-status-published">● Live</span>`;
+      if (status === 'APPROVED') return `<span class="sb-status-pill sb-status-approved">✓ Approved</span>`;
+      if (status === 'REVIEW') return `<span class="sb-status-pill sb-status-review">⏳ In Review</span>`;
+      return `<span class="sb-status-pill sb-status-draft">Draft</span>`;
+    }
+
+    function filterQuestions() {
+      renderQuestionsTable();
+    }
+
+    function toggleSelectAll(master) {
+      document.querySelectorAll('.q-row-checkbox').forEach(cb => cb.checked = master.checked);
+    }
+
+    function approveAllSelected() {
+      const selected = Array.from(document.querySelectorAll('.q-row-checkbox:checked')).map(cb => cb.value);
+      if (selected.length === 0) {
+        showToast('Please check at least one question to approve.');
+        return;
+      }
+      questionBank.forEach(q => {
+        if (selected.includes(q.id)) q.status = 'PUBLISHED';
+      });
+      renderQuestionsTable();
+      showToast(`Batch approved & published ${selected.length} questions.`);
+    }
+
+    function toggleApprove(id) {
+      const q = questionBank.find(item => item.id === id);
+      if (q) {
+        q.status = q.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED';
+        renderQuestionsTable();
+        showToast(`Question ${id} status set to ${q.status}.`);
+      }
+    }
+
+    function deleteQuestion(id) {
+      if (confirm(`Delete question ${id}?`)) {
+        questionBank = questionBank.filter(item => item.id !== id);
+        renderQuestionsTable();
+        showToast(`Question ${id} deleted.`);
+      }
+    }
+
+    // Modal Operations
+    function openQuestionModal(editId = null) {
+      editIndex = editId;
+      const modal = document.getElementById('modal-question');
+      
+      if (editId) {
+        const q = questionBank.find(item => item.id === editId);
+        document.getElementById('modal-q-title').innerText = `Edit Question ${q.id}`;
+        document.getElementById('modal-q-segment').value = q.segment;
+        document.getElementById('modal-q-skill').value = q.skill;
+        document.getElementById('modal-q-prompt').value = q.prompt;
+        document.getElementById('modal-q-opt-a').value = q.options.A || '';
+        document.getElementById('modal-q-opt-b').value = q.options.B || '';
+        document.getElementById('modal-q-opt-c').value = q.options.C || '';
+        document.getElementById('modal-q-opt-d').value = q.options.D || '';
+        document.getElementById('modal-q-explanation').value = q.explanation || '';
+        document.getElementById('modal-q-status').value = q.status || 'PUBLISHED';
+        
+        const radio = document.querySelector(`input[name="correct-opt"][value="${q.correct}"]`);
+        if (radio) radio.checked = true;
+      } else {
+        document.getElementById('modal-q-title').innerText = 'Author New Question';
+        document.getElementById('modal-q-segment').value = currentSegment;
+        document.getElementById('modal-q-skill').value = '';
+        document.getElementById('modal-q-prompt').value = '';
+        document.getElementById('modal-q-opt-a').value = '';
+        document.getElementById('modal-q-opt-b').value = '';
+        document.getElementById('modal-q-opt-c').value = '';
+        document.getElementById('modal-q-opt-d').value = '';
+        document.getElementById('modal-q-explanation').value = '';
+        document.getElementById('modal-q-status').value = 'PUBLISHED';
+      }
+
+      modal.classList.add('show');
+    }
+
+    function editQuestion(id) {
+      openQuestionModal(id);
+    }
+
+    function saveQuestionItem() {
+      const seg = document.getElementById('modal-q-segment').value;
+      const skill = document.getElementById('modal-q-skill').value.trim() || 'General Skill';
+      const prompt = document.getElementById('modal-q-prompt').value.trim();
+      const optA = document.getElementById('modal-q-opt-a').value.trim();
+      const optB = document.getElementById('modal-q-opt-b').value.trim();
+      const optC = document.getElementById('modal-q-opt-c').value.trim();
+      const optD = document.getElementById('modal-q-opt-d').value.trim();
+      const explanation = document.getElementById('modal-q-explanation').value.trim();
+      const status = document.getElementById('modal-q-status').value;
+      const correctRadio = document.querySelector('input[name="correct-opt"]:checked');
+      const correct = correctRadio ? correctRadio.value : 'A';
+
+      if (!prompt || !optA || !optB) {
+        alert('Please fill in at least the prompt and Options A & B.');
+        return;
+      }
+
+      if (editIndex) {
+        const q = questionBank.find(item => item.id === editIndex);
+        if (q) {
+          q.segment = seg;
+          q.skill = skill;
+          q.prompt = prompt;
+          q.options = { A: optA, B: optB, C: optC, D: optD };
+          q.correct = correct;
+          q.explanation = explanation;
+          q.status = status;
+        }
+        showToast(`Question ${editIndex} updated.`);
+      } else {
+        const newId = `Q-${Math.floor(Math.random() * 9000) + 1000}`;
+        questionBank.push({
+          id: newId,
+          segment: seg,
+          skill: skill,
+          prompt: prompt,
+          options: { A: optA, B: optB, C: optC, D: optD },
+          correct: correct,
+          explanation: explanation,
+          status: status
+        });
+        showToast(`Created question ${newId}.`);
+      }
+
+      closeModal('modal-question');
+      renderQuestionsTable();
+    }
+
+    function openImportExportModal() {
+      document.getElementById('modal-import-export').classList.add('show');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // Media Table & Upload
+    function renderMediaTable() {
+      const tbody = document.getElementById('media-table-body');
+      tbody.innerHTML = mediaAssets.map(item => `
+        <tr>
+          <td style="font-weight: 600; color: var(--sb-text-bright);">🎧 ${item.name}</td>
+          <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--sb-bg-darkest); border: 1px solid var(--sb-border);">${item.segment}</span></td>
+          <td style="font-family: var(--sb-mono); font-size: 12px; color: #38bdf8;">${item.format}</td>
+          <td style="font-size: 12px; color: var(--sb-text-muted);">${item.duration}</td>
+          <td style="font-size: 12px; color: var(--sb-text-muted);">${item.uploaded}</td>
+          <td style="text-align: right;">
+            <button onclick="playMediaPreview('${item.name}')" class="sb-btn sb-btn-secondary" style="padding: 4px 8px; font-size: 11px;">▶ Preview</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleMediaUpload(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        mediaAssets.unshift({
+          name: file.name,
+          segment: currentSegment,
+          format: file.type || 'Audio/Resource',
+          duration: `${sizeMb} MB`,
+          uploaded: new Date().toISOString().split('T')[0]
+        });
+        renderMediaTable();
+        showToast(`Uploaded ${file.name} successfully.`);
+      }
+    }
+
+    function playMediaPreview(name) {
+      showToast(`Streaming media buffer preview: ${name}`);
+    }
+
+    // Attempts Table
+    function renderAttemptsTable() {
+      const tbody = document.getElementById('attempts-table-body');
+      tbody.innerHTML = studentAttempts.map(item => `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--sb-green); color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;">${item.avatar}</div>
+              <span style="font-weight: 600; color: var(--sb-text-bright);">${item.student}</span>
+            </div>
+          </td>
+          <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--sb-bg-darkest); border: 1px solid var(--sb-border);">${item.segment}</span></td>
+          <td style="font-family: var(--sb-mono); font-size: 12px; color: var(--sb-text-muted);">${item.date}</td>
+          <td style="font-size: 12px; color: var(--sb-text-muted);">${item.duration}</td>
+          <td style="font-family: var(--sb-mono); font-weight: 700; color: var(--sb-green);">${item.raw}</td>
+          <td style="font-family: var(--sb-mono); font-size: 12px; color: #38bdf8;">${item.band}</td>
+          <td>
+            <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; ${item.alertType === 'rose' ? 'background: var(--sb-rose-bg); color: var(--sb-rose);' : item.alertType === 'gold' ? 'background: var(--sb-gold-bg); color: var(--sb-gold);' : 'background: var(--sb-green-bg); color: var(--sb-green);'} font-weight: 600;">
+              ${item.deficit}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            <button onclick="viewStudentDossier('${item.student}')" class="sb-btn sb-btn-primary" style="padding: 4px 8px; font-size: 11px;">📊 View Radar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function viewStudentDossier(studentName) {
+      switchTab('DIAGNOSTICS');
+      const select = document.getElementById('diagnostic-student-select');
+      if (studentName.includes('Zayd')) select.value = 'ZAYD';
+      else if (studentName.includes('Mariam')) select.value = 'MARIAM';
+      else if (studentName.includes('Omar')) select.value = 'OMAR';
+      renderStudentDiagnostics(select.value);
+    }
+
+    function exportGradebookCSV() {
+      let csv = 'Student,TestSegment,DateTime,Duration,RawScore,ScaledBand,Deficiency\n';
+      studentAttempts.forEach(a => {
+        csv += `"${a.student}","${a.segment}","${a.date}","${a.duration}","${a.raw}","${a.band}","${a.deficit}"\n`;
+      });
+      downloadFile(csv, 'buana_gradebook_export.csv', 'text/csv');
+      showToast('Gradebook CSV exported.');
+    }
+
+    // Diagnostics Radar Rendering
+    function renderStudentDiagnostics(studentKey) {
+      const data = studentDiagnosticsData[studentKey] || studentDiagnosticsData.ZAYD;
+      
+      // Update Radar Chart
+      const ctx = document.getElementById('skillRadarCanvas').getContext('2d');
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: `${studentKey} Competency Profile (%)`,
+            data: data.scores,
+            backgroundColor: 'rgba(62, 207, 142, 0.2)',
+            borderColor: '#3ecf8e',
+            pointBackgroundColor: '#3ecf8e',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: '#3ecf8e'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: { color: '#2e2e2e' },
+              grid: { color: '#242424' },
+              pointLabels: { color: '#ededed', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              ticks: { backdropColor: 'transparent', color: '#8b8b8b', min: 0, max: 100 }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#ededed' } }
+          }
+        }
+      });
+
+      // Render Skill Bars
+      const barsContainer = document.getElementById('skill-bars-container');
+      barsContainer.innerHTML = data.deficiencies.map(d => `
+        <div class="sb-skill-bar-row">
+          <div class="sb-skill-meta">
+            <span style="color: var(--sb-text-bright);">${d.skill}</span>
+            <span style="color: ${d.color};">${d.score}% • ${d.level}</span>
+          </div>
+          <div class="sb-skill-track">
+            <div class="sb-skill-fill" style="width: ${d.score}%; background: ${d.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('remedial-text').innerHTML = data.prescription;
+    }
+
+    // Import / Export Helpers
+    function exportQuestionsJSON() {
+      const json = JSON.stringify(questionBank, null, 2);
+      downloadFile(json, 'buana_test_bank.json', 'application/json');
+      showToast('Exported question bank JSON.');
+    }
+
+    function exportQuestionsCSV() {
+      let csv = 'ID,Segment,Competency,Prompt,OptionA,OptionB,OptionC,OptionD,CorrectKey,Status\n';
+      questionBank.forEach(q => {
+        csv += `"${q.id}","${q.segment}","${q.skill}","${q.prompt.replace(/"/g, '""')}","${(q.options.A||'').replace(/"/g, '""')}","${(q.options.B||'').replace(/"/g, '""')}","${(q.options.C||'').replace(/"/g, '""')}","${(q.options.D||'').replace(/"/g, '""')}","${q.correct}","${q.status}"\n`;
+      });
+      downloadFile(csv, 'buana_test_bank.csv', 'text/csv');
+      showToast('Exported question bank CSV.');
+    }
+
+    function handleFileImport(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const imported = JSON.parse(e.target.result);
+            if (Array.isArray(imported)) {
+              questionBank = imported.concat(questionBank);
+              renderQuestionsTable();
+              closeModal('modal-import-export');
+              showToast(`Imported ${imported.length} questions successfully!`);
+            } else {
+              alert('Invalid format. JSON file must contain an array of question objects.');
+            }
+          } catch(err) {
+            alert('Failed to parse JSON file: ' + err.message);
+          }
+        };
+        reader.readAsText(input.files[0]);
+      }
+    }
+
+    function downloadFile(content, fileName, contentType) {
+      const a = document.createElement('a');
+      const file = new Blob([content], { type: contentType });
+      a.href = URL.createObjectURL(file);
+      a.download = fileName;
+      a.click();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('sb-toast');
+      document.getElementById('sb-toast-msg').innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestionsTable();
+      renderMediaTable();
+      renderAttemptsTable();
+    });
+  </script>
+</body>
+</html>

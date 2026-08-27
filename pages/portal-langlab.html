@@ -2,317 +2,2032 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Language Lab: TOAFL & TOEFL Simulator | BUANA ACADEMY</title>
-  <meta name="description" content="Language testing laboratory for Arabic TOAFL and Academic English TOEFL simulations.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>Language Lab: TOAFL & TOEFL Simulator | Buana Academy (Supabase Studio)</title>
+  <meta name="description" content="Standardized Language Testing Laboratory for Arabic TOAFL and Academic English TOEFL iBT simulations with live CEFR analytics.">
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Vanilla CSS Design System -->
   <link rel="stylesheet" href="../css/portal-supabase.css">
+
+  <style>
+    /* ====================================================================
+       OFFICIAL SUPABASE STUDIO THEME STYLES (MATCHING ADMIN-USERS.HTML)
+       ==================================================================== */
+    :root {
+      --sb-bg-darkest: #121212;
+      --sb-bg-panel: #171717;
+      --sb-bg-card: #1c1c1c;
+      --sb-bg-surface: #222222;
+      --sb-bg-input: #121212;
+      --sb-border: #2e2e2e;
+      --sb-border-subtle: #242424;
+      --sb-border-hover: #444444;
+      
+      --sb-green: #3ecf8e;
+      --sb-green-hover: #34b27b;
+      --sb-green-bg: rgba(62, 207, 142, 0.12);
+      --sb-green-border: rgba(62, 207, 142, 0.3);
+
+      --sb-gold: #fbbf24;
+      --sb-gold-bg: rgba(251, 191, 36, 0.12);
+      --sb-gold-border: rgba(251, 191, 36, 0.3);
+
+      --sb-purple: #8b5cf6;
+      --sb-purple-bg: rgba(139, 92, 246, 0.12);
+      --sb-purple-border: rgba(139, 92, 246, 0.3);
+
+      --sb-blue: #3b82f6;
+      --sb-blue-bg: rgba(59, 130, 246, 0.12);
+      --sb-blue-border: rgba(59, 130, 246, 0.3);
+
+      --sb-text-bright: #ededed;
+      --sb-text-main: #e0e0e0;
+      --sb-text-muted: #8b8b8b;
+      --sb-text-dim: #606060;
+
+      --sb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sb-arabic: "Amiri", serif;
+      --sb-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--sb-bg-darkest) !important;
+      color: var(--sb-text-main) !important;
+      font-family: var(--sb-font) !important;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Workspace Header Bar */
+    .sb-global-header {
+      height: 48px;
+      background-color: var(--sb-bg-panel);
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+
+    .sb-breadcrumbs-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+    }
+
+    .sb-logo-bolt {
+      color: var(--sb-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-nav-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .sb-nav-select-btn:hover {
+      background-color: var(--sb-bg-surface);
+    }
+
+    .sb-badge-free {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: #242424;
+      color: #999;
+      border: 1px solid #333;
+      text-transform: uppercase;
+    }
+
+    .sb-badge-prod {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-connect-btn {
+      background-color: var(--sb-green);
+      color: #121212;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .sb-connect-btn:hover {
+      background-color: var(--sb-green-hover);
+      box-shadow: 0 0 12px rgba(62, 207, 142, 0.3);
+    }
+
+    .sb-timer-pill {
+      background-color: var(--sb-gold-bg);
+      color: var(--sb-gold);
+      border: 1px solid var(--sb-gold-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .sb-timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--sb-gold);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .sb-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      width: 160px;
+      transition: border 0.15s;
+    }
+    .sb-search-box:hover {
+      border-color: var(--sb-border-hover);
+    }
+
+    .sb-kbd {
+      font-size: 10px;
+      font-family: var(--sb-mono);
+      background-color: #262626;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #999;
+      border: 1px solid #333;
+    }
+
+    /* Dedicated Sign Out / Exit Buttons */
+    .sb-signout-btn {
+      background-color: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      user-select: none;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .sb-signout-btn:hover {
+      background-color: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.7);
+      color: #fda4af;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.3);
+      transform: translateY(-1px);
+    }
+    .sb-signout-btn:active {
+      transform: translateY(0);
+    }
+
+    .sb-dock-item.sb-dock-logout {
+      color: #fb7185 !important;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-dock-item.sb-dock-logout:hover {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      color: #fda4af !important;
+    }
+
+    .sb-user-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 8px 3px 4px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--sb-border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .sb-user-chip:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--sb-border-hover);
+    }
+
+    /* Mobile Hamburger Button */
+    .sb-hamburger-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-size: 20px;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .sb-hamburger-btn:hover {
+      background-color: var(--sb-bg-surface);
+    }
+
+    /* Main Container Layout */
+    .sb-app-layout {
+      display: flex;
+      min-height: calc(100vh - 48px);
+      position: relative;
+    }
+
+    /* 1. Left Icon Dock (52px on Desktop & iPad) */
+    .sb-icon-dock {
+      width: 52px;
+      background-color: var(--sb-bg-darkest);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      flex-shrink: 0;
+    }
+
+    .sb-dock-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .sb-dock-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .sb-dock-item:hover {
+      background-color: var(--sb-bg-panel);
+      color: var(--sb-text-bright);
+    }
+    .sb-dock-item.active {
+      background-color: var(--sb-bg-panel);
+      color: var(--sb-green);
+      box-shadow: inset 2px 0 0 var(--sb-green);
+    }
+
+    /* 2. Secondary Sub-navigation (230px on Desktop) */
+    .sb-sub-sidebar {
+      width: 230px;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .sb-sidebar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      margin-bottom: 16px;
+      padding-left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sb-sidebar-section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sb-text-dim);
+      padding: 10px 8px 6px 8px;
+    }
+
+    .sb-sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .sb-sidebar-nav-link:hover {
+      background-color: var(--sb-bg-surface);
+      color: var(--sb-text-bright);
+    }
+    .sb-sidebar-nav-link.active {
+      background-color: var(--sb-bg-surface);
+      color: var(--sb-green);
+      font-weight: 600;
+    }
+
+    /* Question Matrix Grid in Sub-sidebar */
+    .sb-question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 6px 4px 12px 4px;
+    }
+
+    .sb-q-pill {
+      height: 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      border: 1px solid var(--sb-border);
+      background-color: var(--sb-bg-darkest);
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-q-pill:hover {
+      border-color: var(--sb-border-hover);
+      color: var(--sb-text-bright);
+    }
+    .sb-q-pill.active {
+      border-color: var(--sb-green);
+      color: #121212;
+      background-color: var(--sb-green);
+      box-shadow: 0 0 10px rgba(62, 207, 142, 0.35);
+    }
+    .sb-q-pill.answered {
+      background-color: var(--sb-green-bg);
+      border-color: var(--sb-green-border);
+      color: var(--sb-green);
+    }
+    .sb-q-pill.flagged {
+      background-color: var(--sb-gold-bg);
+      border-color: var(--sb-gold-border);
+      color: var(--sb-gold);
+    }
+
+    /* 3. Main Workspace Area */
+    .sb-workspace {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--sb-bg-darkest);
+      padding: 28px 36px 60px 36px;
+    }
+
+    /* Page Hero Header Banner */
+    .sb-page-header {
+      margin-bottom: 24px;
+    }
+
+    .sb-page-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sb-badge-installed {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--sb-green-bg);
+      color: var(--sb-green);
+      border: 1px solid var(--sb-green-border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-title-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .sb-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--sb-text-bright);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .sb-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-title-row h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .sb-badge-official {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: #242424;
+      color: #aaa;
+      border: 1px solid #333;
+      text-transform: uppercase;
+    }
+
+    .sb-page-subtitle {
+      font-size: 13px;
+      color: var(--sb-text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Supabase Style Tabs Row */
+    .sb-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid var(--sb-border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .sb-tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sb-tab-item {
+      padding: 10px 0;
+      background: none;
+      border: none;
+      color: var(--sb-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .sb-tab-item:hover {
+      color: var(--sb-text-bright);
+    }
+    .sb-tab-item.active {
+      color: var(--sb-text-bright);
+    }
+    .sb-tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--sb-green);
+      border-radius: 2px;
+    }
+
+    .sb-tab-counter {
+      font-size: 11px;
+      font-family: var(--sb-mono);
+      background-color: #222;
+      color: #999;
+      padding: 1px 6px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    /* Action Toolbar */
+    .sb-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sb-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+      flex-wrap: wrap;
+    }
+
+    .sb-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-btn {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      text-decoration: none;
+      min-height: 34px;
+      user-select: none;
+    }
+    .sb-btn:hover {
+      background-color: var(--sb-bg-surface);
+      border-color: var(--sb-border-hover);
+    }
+
+    .sb-btn-primary {
+      background-color: var(--sb-green);
+      border: 1px solid var(--sb-green);
+      color: #121212;
+      font-weight: 700;
+    }
+    .sb-btn-primary:hover {
+      background-color: var(--sb-green-hover);
+      border-color: var(--sb-green-hover);
+      box-shadow: 0 0 12px rgba(62, 207, 142, 0.3);
+    }
+
+    /* Progress Bar */
+    .sb-progress-container {
+      width: 100%;
+      height: 4px;
+      background-color: var(--sb-bg-surface);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .sb-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sb-green), #60a5fa);
+      width: 7.5%;
+      transition: width 0.3s ease;
+    }
+
+    /* Exam Question Card Layout */
+    .sb-exam-card {
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sb-exam-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--sb-border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Arabic Text Display Box */
+    .sb-arabic-box {
+      background-color: var(--sb-bg-input);
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      text-align: right;
+      direction: rtl;
+      position: relative;
+    }
+    .sb-arabic-text {
+      font-family: var(--sb-arabic);
+      font-size: 24px;
+      line-height: 2.3;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .sb-arabic-highlight {
+      color: var(--sb-green);
+      background-color: rgba(62, 207, 142, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--sb-green);
+      font-weight: 700;
+    }
+
+    /* English Passage Box */
+    .sb-english-box {
+      background-color: var(--sb-bg-input);
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--sb-text-main);
+      border-left: 3px solid var(--sb-blue);
+    }
+
+    /* Interactive Option Radio Row */
+    .sb-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .sb-option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      background-color: var(--sb-bg-card);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .sb-option-item:hover {
+      background-color: var(--sb-bg-surface);
+      border-color: var(--sb-border-hover);
+    }
+    .sb-option-item.selected {
+      background-color: rgba(62, 207, 142, 0.08);
+      border-color: var(--sb-green);
+      box-shadow: 0 0 12px rgba(62, 207, 142, 0.15);
+    }
+
+    .sb-option-radio {
+      accent-color: var(--sb-green);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .sb-option-badge {
+      font-size: 11px;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: #242424;
+      color: var(--sb-text-muted);
+      border: 1px solid #333;
+    }
+    .sb-option-item.selected .sb-option-badge {
+      background-color: var(--sb-green);
+      color: #121212;
+      border-color: var(--sb-green);
+    }
+
+    .sb-option-text {
+      font-size: 13px;
+      color: var(--sb-text-main);
+      line-height: 1.5;
+    }
+    .sb-option-item.selected .sb-option-text {
+      color: var(--sb-text-bright);
+      font-weight: 600;
+    }
+
+    /* Explanation Collapsible Card */
+    .sb-explanation-card {
+      background-color: rgba(139, 92, 246, 0.06);
+      border: 1px solid var(--sb-purple-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .sb-explanation-card.show {
+      display: block;
+    }
+
+    /* Data Table (for Past Attempts Tab) */
+    .sb-table-container {
+      border: 1px solid var(--sb-border);
+      border-radius: 8px;
+      background-color: var(--sb-bg-panel);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      min-width: 680px;
+    }
+
+    .sb-table th {
+      background-color: #171717;
+      color: var(--sb-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--sb-border);
+      user-select: none;
+    }
+
+    .sb-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--sb-border-subtle);
+      color: var(--sb-text-bright);
+      vertical-align: middle;
+    }
+
+    .sb-table tr:hover td {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+    .sb-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sb-table-footer {
+      padding: 10px 16px;
+      background-color: #171717;
+      border-top: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--sb-text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Mobile Slide-Over Drawer */
+    .sb-mobile-drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .sb-mobile-drawer-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sb-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 85vw;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .sb-mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .sb-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--sb-border);
+      margin-bottom: 16px;
+    }
+
+    /* Mobile Fixed Bottom Navigation Bar */
+    .sb-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background-color: rgba(23, 23, 23, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--sb-border);
+      z-index: 900;
+      padding: 0 8px env(safe-area-inset-bottom, 0px) 8px;
+    }
+
+    .sb-bottom-nav-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 100%;
+    }
+
+    .sb-bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 600;
+      flex: 1;
+      height: 100%;
+      transition: color 0.15s;
+    }
+    .sb-bottom-nav-item:hover, .sb-bottom-nav-item.active {
+      color: var(--sb-green);
+    }
+    .sb-bottom-nav-icon {
+      font-size: 16px;
+    }
+
+    /* Toast Notification */
+    .sb-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90vw;
+    }
+    .sb-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .sb-toast.success {
+      border-color: var(--sb-green-border);
+    }
+
+    /* Audio Player Widget */
+    .sb-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background-color: var(--sb-bg-input);
+      border: 1px solid var(--sb-border);
+      margin-bottom: 20px;
+    }
+    .sb-audio-play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--sb-green);
+      color: #121212;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+    .sb-audio-play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ====================================================================
+       RESPONSIVE BREAKPOINTS (IPADS & MOBILE PHONES)
+       ==================================================================== */
+    @media (max-width: 1024px) {
+      .sb-sub-sidebar {
+        display: none;
+      }
+      .sb-workspace {
+        padding: 22px 20px 70px 20px;
+      }
+      .sb-search-box {
+        width: 130px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sb-icon-dock {
+        display: none;
+      }
+      .sb-hamburger-btn {
+        display: block;
+      }
+      .sb-bottom-nav {
+        display: block;
+      }
+      .sb-search-box {
+        display: none;
+      }
+      .sb-connect-btn span:last-child {
+        display: none;
+      }
+      .sb-breadcrumbs-group button:first-of-type,
+      .sb-breadcrumbs-group span:first-of-type {
+        display: none;
+      }
+
+      .sb-workspace {
+        padding: 16px 14px 80px 14px;
+      }
+
+      .sb-title-card {
+        gap: 12px;
+      }
+      .sb-icon-box {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+      .sb-title-row h1 {
+        font-size: 18px;
+      }
+
+      .sb-arabic-text {
+        font-size: 20px;
+        line-height: 2;
+      }
+
+      .sb-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sb-toolbar-left, .sb-toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sb-toolbar-right .sb-btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .sb-toast {
+        bottom: 70px;
+        right: 14px;
+        left: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sb-signout-text {
+        display: none;
+      }
+      .sb-user-role-label {
+        display: none;
+      }
+      .sb-signout-btn {
+        padding: 5px 8px;
+      }
+    }
+  </style>
 </head>
-<body class="app-wrapper">
+<body>
 
-  <div class="portal-app-layout">
-    
-    <!-- Desktop Persistent Sidebar & Mobile Drawer -->
-    <aside class="portal-sidebar" id="app-sidebar">
-      <div>
-        <a href="../index.html" class="sidebar-brand-box">
-          <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
-          <div>
-            <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
-            <div class="brand-sub" style="font-size:9px;">Language Lab</div>
-          </div>
-        </a>
+  <!-- ====================================================================
+       1. TOP GLOBAL WORKSPACE HEADER (SUPABASE STUDIO STYLE)
+       ==================================================================== -->
+  <header class="sb-global-header">
+    <div class="sb-breadcrumbs-group">
+      <!-- Mobile Drawer Trigger -->
+      <button type="button" class="sb-hamburger-btn" onclick="toggleMobileDrawer(true)" aria-label="Open Navigation Menu">
+        ☰
+      </button>
 
-        <ul class="sidebar-nav-list">
-          <li>
-            <a href="portal-dashboard.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🎓</span>
-              <span>Dashboard</span>
-            </a>
-          </li>
-          <li>
-            <a href="portal-classroom.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🎥</span>
-              <span>Classroom & Lectures</span>
-            </a>
-          </li>
-          <li>
-            <a href="portal-langlab.html" class="sidebar-nav-item active">
-              <span class="sidebar-nav-icon">📜</span>
-              <span>Language Lab</span>
-            </a>
-          </li>
-          <li>
-            <a href="portal-dojo.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🥋</span>
-              <span>Bandung Dojo Pass</span>
-            </a>
-          </li>
-          <li>
-            <a href="portal-transcripts.html" class="sidebar-nav-item">
-              <span class="sidebar-nav-icon">🏛️</span>
-              <span>Transcripts & Diploma</span>
-            </a>
-          </li>
-        </ul>
+      <div class="sb-logo-bolt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#3ECF8E" stroke="#3ECF8E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
 
-      <div class="sidebar-user-footer">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <div class="user-avatar-img" id="sidebar-avatar">Z</div>
-          <div style="min-width:0; flex:1;">
-            <div id="sidebar-student-name" style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-              Zayd Al-Harithi
-            </div>
-            <div style="font-size:10px; color:var(--primary-hover); font-weight:700;">
-              STUDENT
-            </div>
+      <button type="button" class="sb-nav-select-btn">
+        <span>🏛️ Buana Studios</span>
+        <span class="sb-badge-free">FREE</span>
+        <span style="font-size:10px; opacity:0.6;">▼</span>
+      </button>
+
+      <span>/</span>
+
+      <button type="button" class="sb-nav-select-btn">
+        <span>Buana Academy</span>
+        <span style="font-size:10px; opacity:0.6;">▼</span>
+      </button>
+
+      <span>/</span>
+
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:12px; font-weight:600; color:var(--sb-text-bright);">main</span>
+        <span class="sb-badge-prod">PROD</span>
+      </div>
+
+      <a href="javascript:void(0)" class="sb-connect-btn" onclick="showToast('Cat Engine is active and synchronizing test telemetry.')" title="Language Simulation Engine Active">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>CAT Engine</span>
+      </a>
+    </div>
+
+    <div class="sb-header-right">
+      <!-- Live Exam Timer Pill -->
+      <div class="sb-timer-pill" id="global-timer" title="Exam Timer Running">
+        <span class="sb-timer-dot"></span>
+        <span id="timer-display">14:45</span>
+      </div>
+
+      <div class="sb-search-box" onclick="jumpToSearchPrompt()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Jump to Q...</span>
+        <span class="sb-kbd" style="margin-left:auto;">Ctrl K</span>
+      </div>
+
+      <a href="admin-langlab.html" class="sb-btn sb-btn-primary" style="padding:4px 10px; font-size:11px; text-decoration:none;" title="Open Instructor Test Management & Diagnostics">
+        🛠️ Test Bank Studio
+      </a>
+
+      <button type="button" class="sb-btn" style="padding:4px 8px; font-size:11px;" onclick="calibrateAudio()" title="Test Audio Equipment">
+        🎧 Audio Test
+      </button>
+
+      <!-- Student Session Chip -->
+      <div class="sb-user-chip" onclick="window.buanaAuth.signOut()" title="Student Session: Zayd Al-Harithi (Click to Sign Out)">
+        <div class="sb-avatar" id="header-student-avatar" style="width:24px; height:24px; font-size:11px; background-color:#10b981; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:800; color:#121212;">Z</div>
+        <span class="sb-user-role-label" id="header-student-name" style="font-size:11px; font-weight:700; color:#34d399; letter-spacing:0.02em;">Zayd Al-Harithi</span>
+      </div>
+
+      <!-- Dedicated Sign Out Button (Visible on iPad & Laptop) -->
+      <button type="button" class="sb-signout-btn" onclick="window.buanaAuth.signOut()" title="Sign Out / Exit" aria-label="Sign Out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span class="sb-signout-text">Sign Out</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       2. MOBILE SLIDE-OVER DRAWER (ADAPTIVE)
+       ==================================================================== -->
+  <div class="sb-mobile-drawer-backdrop" id="mobile-drawer-backdrop" onclick="toggleMobileDrawer(false)"></div>
+  <aside class="sb-mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="sb-drawer-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="color:var(--sb-green); font-size:20px;">⚡</div>
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#fff;">Buana Academy</div>
+            <div style="font-size:10px; color:var(--sb-green); font-weight:700;">LANGUAGE TESTING LAB</div>
           </div>
         </div>
+        <button type="button" class="sb-btn" onclick="toggleMobileDrawer(false)" style="padding:2px 8px; font-size:12px;">✕</button>
+      </div>
 
-        <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:6px 10px; font-size:11px;">
-          ⎋
+      <div class="sb-sidebar-section-label">PORTAL VIEWS</div>
+      <a href="portal-dashboard.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🎓</span>
+        <span>Student Dashboard</span>
+      </a>
+      <a href="portal-classroom.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🎥</span>
+        <span>Classroom & Lectures</span>
+      </a>
+      <a href="portal-langlab.html" class="sb-sidebar-nav-link active">
+        <span style="font-size:16px;">📜</span>
+        <span>Language Lab (TOAFL / TOEFL)</span>
+      </a>
+      <a href="portal-dojo.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🥋</span>
+        <span>Bandung Dojo Pass</span>
+      </a>
+      <a href="portal-transcripts.html" class="sb-sidebar-nav-link">
+        <span style="font-size:16px;">🏛️</span>
+        <span>Transcripts & Diploma</span>
+      </a>
+
+      <div class="sb-sidebar-section-label" style="margin-top:14px;">DEDICATED MODULAR SUITES</div>
+      <a href="toefl/index.html" class="sb-sidebar-nav-link" style="color:var(--sb-blue);">
+        <span>🇬🇧</span>
+        <span>TOEFL Suite (4 Categories)</span>
+      </a>
+      <a href="toafl/index.html" class="sb-sidebar-nav-link" style="color:var(--sb-green);">
+        <span>🇸🇦</span>
+        <span>TOAFL Suite (4 Categories)</span>
+      </a>
+
+      <div class="sb-sidebar-section-label" style="margin-top:14px;">TESTING WINGS</div>
+      <a href="javascript:void(0)" onclick="switchLabTab('toafl'); toggleMobileDrawer(false);" class="sb-sidebar-nav-link" style="color:var(--sb-purple);">
+        <span>🇸🇦</span>
+        <span>TOAFL Quick Simulator</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchLabTab('toefl'); toggleMobileDrawer(false);" class="sb-sidebar-nav-link" style="color:var(--sb-blue);">
+        <span>🇬🇧</span>
+        <span>TOEFL Quick Simulator</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchLabTab('audio'); toggleMobileDrawer(false);" class="sb-sidebar-nav-link">
+        <span>🎧</span>
+        <span>Audio Listening Booth</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchLabTab('history'); toggleMobileDrawer(false);" class="sb-sidebar-nav-link">
+        <span>📊</span>
+        <span>Mock Attempts & Logs</span>
+      </a>
+    </div>
+
+    <div style="border-top:1px solid var(--sb-border); padding-top:14px; margin-top:16px;">
+      <button type="button" class="sb-signout-btn" style="width:100%; justify-content:center; padding:9px 14px; font-size:13px;" onclick="window.buanaAuth.signOut()" title="Sign Out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Sign Out Student</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       3. MAIN APPLICATION LAYOUT (DOCK + SUB-SIDEBAR + WORKSPACE)
+       ==================================================================== -->
+  <div class="sb-app-layout">
+
+    <!-- 1. Left Icon Dock (Desktop & iPad) -->
+    <nav class="sb-icon-dock">
+      <ul class="sb-dock-list">
+        <li>
+          <a href="portal-dashboard.html" class="sb-dock-item" title="Student Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="portal-classroom.html" class="sb-dock-item" title="Classroom & Lectures">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          </a>
+        </li>
+        <li>
+          <a href="portal-langlab.html" class="sb-dock-item active" title="Language Lab (TOAFL/TOEFL)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="portal-dojo.html" class="sb-dock-item" title="Bandung Dojo Pass">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="portal-transcripts.html" class="sb-dock-item" title="Transcripts & Diploma">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="sb-dock-list">
+        <li>
+          <button type="button" class="sb-dock-item" onclick="calibrateAudio()" title="Audio Calibration" style="background:transparent; border:none; cursor:pointer;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sb-dock-item" onclick="showToast('Section timer reset to 45:00')" title="Reset Section Timer" style="background:transparent; border:none; cursor:pointer;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sb-dock-item sb-dock-logout" onclick="window.buanaAuth.signOut()" title="Sign Out / Exit" aria-label="Sign Out / Exit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 2. Secondary Sub-navigation (Desktop Only) -->
+    <aside class="sb-sub-sidebar">
+      <div>
+        <div class="sb-sidebar-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Testing Suite</span>
+        </div>
+
+        <div class="sb-sidebar-section-label">DEDICATED MODULAR SUITES</div>
+        <a href="toefl/index.html" class="sb-sidebar-nav-link" style="color:var(--sb-blue); text-decoration:none;">
+          <span style="font-size:14px;">🇬🇧</span>
+          <span>TOEFL Suite (4 Sec)</span>
+        </a>
+        <a href="toafl/index.html" class="sb-sidebar-nav-link" style="color:var(--sb-green); text-decoration:none;">
+          <span style="font-size:14px;">🇸🇦</span>
+          <span>TOAFL Suite (4 Sec)</span>
+        </a>
+
+        <div class="sb-sidebar-section-label" style="margin-top:14px;">SIMULATION WINGS</div>
+        <button type="button" class="sb-sidebar-nav-link active" id="sub-nav-toafl" onclick="switchLabTab('toafl')">
+          <span style="font-size:14px;">🇸🇦</span>
+          <span>TOAFL Quick Sim</span>
+        </button>
+        <button type="button" class="sb-sidebar-nav-link" id="sub-nav-toefl" onclick="switchLabTab('toefl')">
+          <span style="font-size:14px;">🇬🇧</span>
+          <span>TOEFL Quick Sim</span>
+        </button>
+        <button type="button" class="sb-sidebar-nav-link" id="sub-nav-audio" onclick="switchLabTab('audio')">
+          <span style="font-size:14px;">🎧</span>
+          <span>Listening Lab</span>
+        </button>
+        <button type="button" class="sb-sidebar-nav-link" id="sub-nav-history" onclick="switchLabTab('history')">
+          <span style="font-size:14px;">📊</span>
+          <span>Mock History & Logs</span>
+        </button>
+
+        <div class="sb-sidebar-section-label" style="margin-top:16px;">QUESTION JUMP MATRIX</div>
+        <div class="sb-question-grid">
+          <div class="sb-q-pill answered" onclick="jumpToQuestion(1)">1</div>
+          <div class="sb-q-pill answered" onclick="jumpToQuestion(2)">2</div>
+          <div class="sb-q-pill active" onclick="jumpToQuestion(3)">3</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(4)">4</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(5)">5</div>
+          <div class="sb-q-pill flagged" onclick="jumpToQuestion(6)">6</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(7)">7</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(8)">8</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(9)">9</div>
+          <div class="sb-q-pill" onclick="jumpToQuestion(10)">10</div>
+        </div>
+
+        <div class="sb-sidebar-section-label" style="margin-top:8px;">TARGET CEFR MATRIX</div>
+        <div style="font-size:12px; color:var(--sb-text-muted); padding:4px 8px; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Arabic Classical</span>
+            <strong style="color:var(--sb-purple);">C1 Advanced</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>TOEFL iBT Scale</span>
+            <strong style="color:var(--sb-blue);">105 / 120</strong>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--sb-border); padding-top:12px; margin-top:12px;">
+        <div style="font-size:11px; color:var(--sb-text-dim); padding:0 8px 8px 8px;">
+          <div>Candidate ID: <span style="font-family:var(--sb-mono); color:var(--sb-text-muted);">ZAD-2026-M8492</span></div>
+          <div style="margin-top:2px;">Status: <span style="color:var(--sb-green);">IN PROGRESS</span></div>
+        </div>
+        <button type="button" class="sb-signout-btn" style="width:100%; justify-content:center; margin-top:4px;" onclick="window.buanaAuth.signOut()" title="Sign Out Student">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Sign Out</span>
         </button>
       </div>
     </aside>
 
-    <!-- Slide-over Backdrop for Mobile Drawer -->
-    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+    <!-- 3. Main Workspace Area -->
+    <main class="sb-workspace">
 
-    <!-- Main Content Area -->
-    <div class="portal-main-area">
-      
-      <!-- Mobile Topbar with Hamburger Menu -->
-      <div class="portal-mobile-topbar">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open Sidebar Menu">
-            ☰
-          </button>
-          <div style="font-size:13px; font-weight:800; color:#fff;">
-            Language Testing Lab
-          </div>
+      <!-- Breadcrumbs & Feature Banner -->
+      <div class="sb-page-header">
+        <div class="sb-page-breadcrumbs">
+          <span>Language Pathways</span>
+          <span>&gt;</span>
+          <span style="color:var(--sb-text-bright); font-weight:600;" id="breadcrumb-wing-name">TOAFL Arabic</span>
+          <span>&gt;</span>
+          <span>Section 2: Grammatical Parsing</span>
+          <span class="sb-badge-installed">CAT SIMULATOR LIVE</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="role-badge" style="font-size:9px; background:rgba(251,191,36,0.15); color:var(--accent-gold);">14:45</span>
+        <div class="sb-title-card">
+          <div class="sb-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="sb-title-row">
+              <h1 id="workspace-title">Standardized Language Testing Lab</h1>
+              <span class="sb-badge-official">CEFR ALIGNED</span>
+              <span class="sb-badge-prod" id="scale-badge">600 SCALE</span>
+            </div>
+            <div class="sb-page-subtitle">
+              Standardized Computer-Adaptive Test (CAT) simulator for Classical Arabic TOAFL and Academic English TOEFL iBT certifications.
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Desktop Header -->
-      <header class="portal-header" style="display:flex;">
-        <div class="header-container" style="max-width:100%; padding:0 32px;">
-          <div style="display:flex; align-items:center; gap:16px;">
-            <a href="portal-dashboard.html" class="btn-secondary" style="text-decoration:none;">
-              ← Dashboard
-            </a>
-            <span style="color:var(--border-color);">|</span>
-            <div style="font-size:13px; font-weight:800; color:#ffffff;">
-              Language Testing Lab (TOAFL Arabic & TOEFL English)
-            </div>
-          </div>
+      <!-- Navigation Tabs Row (Supabase Underline Style) -->
+      <div class="sb-tabs-row">
+        <button type="button" class="sb-tab-item active" id="tab-btn-toafl" onclick="switchLabTab('toafl')">
+          <span>🇸🇦 TOAFL Arabic (600 Scale)</span>
+          <span class="sb-tab-counter">40 Qs</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-toefl" onclick="switchLabTab('toefl')">
+          <span>🇬🇧 TOEFL English iBT (120 Scale)</span>
+          <span class="sb-tab-counter">30 Qs</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-audio" onclick="switchLabTab('audio')">
+          <span>🎧 Listening Audio Booth</span>
+          <span class="sb-tab-counter">3 Tracks</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-rubric" onclick="switchLabTab('rubric')">
+          <span>📊 CEFR Rubrics & Band Scale</span>
+        </button>
+        <button type="button" class="sb-tab-item" id="tab-btn-history" onclick="switchLabTab('history')">
+          <span>📜 Test History & Logs</span>
+        </button>
+      </div>
 
-          <div class="header-actions">
-            <span class="role-badge" style="background:rgba(251,191,36,0.15); color:var(--accent-gold); border-color:rgba(251,191,36,0.3);">
-              ⏱️ Timer: 14:45 Remaining
-            </span>
-          </div>
+      <!-- Progress Bar -->
+      <div class="sb-progress-container">
+        <div class="sb-progress-bar" id="exam-progress-bar"></div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="sb-toolbar">
+        <div class="sb-toolbar-left">
+          <span style="font-size:12px; font-weight:700; color:var(--sb-green); background:var(--sb-green-bg); border:1px solid var(--sb-green-border); padding:3px 8px; border-radius:4px;" id="current-section-badge">
+            Section 2: Grammatical Parsing (Nahw & I'rab)
+          </span>
+          <span style="font-size:12px; color:var(--sb-text-muted);" id="q-counter-text">
+            Question <strong>3</strong> of 40 (7.5% Complete)
+          </span>
         </div>
-      </header>
 
-      <!-- Main Simulator Workspace -->
-      <main class="dashboard-container" style="max-width:900px; padding:24px 32px;">
+        <div class="sb-toolbar-right">
+          <button type="button" class="sb-btn" id="btn-flag-q" onclick="toggleFlagQuestion()" title="Flag for later review">
+            🚩 <span id="flag-btn-text">Flag Question</span>
+          </button>
+          <button type="button" class="sb-btn" onclick="toggleExplanation()" title="Toggle grammatical explanation">
+            💡 <span>Show Breakdown</span>
+          </button>
+          <button type="button" class="sb-btn sb-btn-primary" onclick="submitExamSection()">
+            🏁 <span>Submit Section</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 1: TOAFL ARABIC WORKSPACE
+           ================================================================ -->
+      <div id="view-toafl" class="sb-tab-pane">
         
-        <!-- Wing Toggle Switcher -->
-        <div style="display:flex; justify-content:center; margin-bottom:24px;">
-          <div class="tab-group" style="max-width:440px; width:100%;">
-            <button type="button" id="tab-btn-toafl" class="tab-btn active" onclick="switchLabWing('toafl')">
-              TOAFL Arabic (600 Scale)
-            </button>
-            <button type="button" id="tab-btn-toefl" class="tab-btn" onclick="switchLabWing('toefl')">
-              TOEFL English (120 Scale)
-            </button>
-          </div>
-        </div>
-
-        <!-- TOAFL Arabic Workspace -->
-        <div id="wing-toafl" class="card-box" style="border-color:rgba(139,92,246,0.4); padding:32px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px; margin-bottom:20px;">
+        <div class="sb-exam-card">
+          <div class="sb-exam-card-header">
             <div>
-              <span style="font-size:11px; font-weight:800; color:var(--accent-purple); text-transform:uppercase;">
-                Classical Arabic Assessment (TOAFL)
+              <span style="font-size:11px; font-weight:800; color:var(--sb-purple); text-transform:uppercase; letter-spacing:0.04em;">
+                Classical Arabic Assessment • Section 2 (Nahw & I'rab)
               </span>
-              <h2 style="font-size:20px; font-weight:800; color:#ffffff;">
-                Section 2: Grammatical Parsing (Nahw & I'rab)
+              <h2 style="font-size:17px; font-weight:700; color:var(--sb-text-bright); margin-top:2px;">
+                Classical Syntax & Grammatical Structure Analysis
               </h2>
             </div>
             <div style="text-align:right;">
-              <span style="font-size:12px; font-family:var(--font-mono); color:var(--primary-hover);">Question 3 of 40</span>
+              <span style="font-size:11px; font-family:var(--sb-mono); color:var(--sb-green); background:var(--sb-green-bg); border:1px solid var(--sb-green-border); padding:2px 8px; border-radius:4px;">
+                Target: C1 Advanced
+              </span>
             </div>
           </div>
 
-          <!-- Arabic Passage Box -->
-          <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:24px; margin-bottom:24px; text-align:right; direction:rtl;">
-            <p style="font-family:'Amiri', serif; font-size:22px; line-height:2.2; color:#ffffff;">
-              قالَ المُصَنِّفُ رَحِمَهُ اللَّهُ تَعَالَى: «الكَلَامُ هُوَ اللَّفْظُ المُرَكَّبُ المُفِيدُ بِالوِضْعِ، وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى».
+          <!-- Arabic Classical Passage Display Box -->
+          <div class="sb-arabic-box">
+            <p class="sb-arabic-text">
+              قَالَ المُصَنِّفُ رَحِمَهُ اللَّهُ تَعَالَى: «الكَلَامُ هُوَ اللَّفْظُ <span class="sb-arabic-highlight">المُرَكَّبُ</span> المُفِيدُ بِالوِضْعِ، وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى».
             </p>
           </div>
 
           <!-- Question Prompt -->
-          <div style="margin-bottom:20px;">
-            <h4 style="font-size:14px; font-weight:800; color:#ffffff; margin-bottom:12px;">
-              Q3. What is the precise grammatical status (إعراب) and inflectional marker for the word «المُرَكَّبُ» in the passage above?
+          <div style="margin-bottom:18px;">
+            <h4 style="font-size:14px; font-weight:700; color:var(--sb-text-bright); line-height:1.5; margin-bottom:14px;">
+              Q3. What is the precise grammatical status (إعراب) and inflectional case marker for the word «<span style="color:var(--sb-green);">المُرَكَّبُ</span>» in the passage above?
             </h4>
 
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="q3" value="A">
-                <span style="font-size:13px; color:var(--text-main);">A. Khabar (خبر) for the pronoun "huwa", nominative with dammah.</span>
+            <!-- Options Grid -->
+            <div class="sb-option-list">
+              <label class="sb-option-item" onclick="selectOption(this, 'A')">
+                <input type="radio" name="toafl_q3" value="A" class="sb-option-radio">
+                <span class="sb-option-badge">A</span>
+                <span class="sb-option-text">Khabar (خبر) for the detached pronoun "huwa", nominative with apparent dammah.</span>
               </label>
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="q3" value="B" checked>
-                <span style="font-size:13px; color:#ffffff; font-weight:700;">B. Na't / Adjective (نعت) modifying «اللفظ», nominative with apparent dammah (الضمة الظاهرة).</span>
+
+              <label class="sb-option-item selected" onclick="selectOption(this, 'B')">
+                <input type="radio" name="toafl_q3" value="B" class="sb-option-radio" checked>
+                <span class="sb-option-badge">B</span>
+                <span class="sb-option-text">Na't / Adjective (نعت) modifying «اللفظ», nominative with apparent dammah (الضمة الظاهرة).</span>
               </label>
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="q3" value="C">
-                <span style="font-size:13px; color:var(--text-main);">C. Maf'ul bihi (مفعول به), accusative with fathah.</span>
+
+              <label class="sb-option-item" onclick="selectOption(this, 'C')">
+                <input type="radio" name="toafl_q3" value="C" class="sb-option-radio">
+                <span class="sb-option-badge">C</span>
+                <span class="sb-option-text">Maf'ul bihi (مفعول به), accusative with implied fathah.</span>
               </label>
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="q3" value="D">
-                <span style="font-size:13px; color:var(--text-main);">D. Mudhaf ilayh (مضاف إليه), genitive with kasrah.</span>
+
+              <label class="sb-option-item" onclick="selectOption(this, 'D')">
+                <input type="radio" name="toafl_q3" value="D" class="sb-option-radio">
+                <span class="sb-option-badge">D</span>
+                <span class="sb-option-text">Mudhaf ilayh (مضاف إليه), genitive with kasrah.</span>
               </label>
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:20px; margin-top:24px;">
-            <button type="button" class="btn-secondary">← Previous Question</button>
-            <button type="button" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="alert('Answer confirmed. Advancing to Question 4...')">
-              Confirm & Next Question →
-            </button>
-          </div>
-        </div>
-
-        <!-- TOEFL English Workspace -->
-        <div id="wing-toefl" class="card-box" style="display:none; border-color:rgba(59,130,246,0.4); padding:32px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:16px; margin-bottom:20px;">
-            <div>
-              <span style="font-size:11px; font-weight:800; color:#60a5fa; text-transform:uppercase;">
-                Academic English Assessment (TOEFL iBT)
-              </span>
-              <h2 style="font-size:20px; font-weight:800; color:#ffffff;">
-                Section 1: Academic Reading & Textual Synthesis
-              </h2>
+          <!-- Grammatical Breakdown Accordion -->
+          <div class="sb-explanation-card" id="explanation-box">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+              <span style="color:var(--sb-purple); font-weight:800; font-size:13px;">💡 Syntactic Rule Breakdown (Nahw Reference):</span>
             </div>
-            <div style="text-align:right;">
-              <span style="font-size:12px; font-family:var(--font-mono); color:#93c5fd;">Question 1 of 30</span>
-            </div>
-          </div>
-
-          <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:20px; margin-bottom:24px; font-size:13px; line-height:1.7; color:var(--text-main);">
-            <p>
-              "The cognitive benefits of early bilingual acquisition extend beyond linguistic competence. Recent neuroimaging data indicate that individuals who actively switch between two syntactic frameworks exhibit enhanced executive function, higher working memory retention, and heightened resilience against cognitive decline in longitudinal cohorts..."
+            <p style="font-size:12px; color:var(--sb-text-bright); line-height:1.6; margin-bottom:6px;">
+              In classical Arabic grammars (such as <em>Al-Ajrumiyyah</em> and <em>Sharh Ibn Aqil</em>), when a definite noun (<span style="font-family:var(--sb-arabic); font-size:16px;">المُرَكَّبُ</span>) follows another definite noun (<span style="font-family:var(--sb-arabic); font-size:16px;">اللَّفْظُ</span>), sharing the same definiteness, gender, number, and case, it functions as a <strong>Na't (Adjective / Attribute)</strong>. Since «اللفظ» is the predicate (Khabar) and is Marfu' (nominative), the adjective follows its case and carries a Dammah.
             </p>
           </div>
 
-          <div style="margin-bottom:20px;">
-            <h4 style="font-size:14px; font-weight:800; color:#ffffff; margin-bottom:12px;">
-              Q1. According to the paragraph, the term <em>"executive function"</em> primarily relates to:
+          <!-- Navigation Footer -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--sb-border); padding-top:18px; margin-top:20px; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="sb-btn" onclick="jumpToQuestion(2)" title="Navigate to previous question">
+              ← Previous Question
+            </button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="sb-btn" onclick="showToast('Answer recorded to Supabase state.')">
+                💾 Save Draft
+              </button>
+              <button type="button" class="sb-btn sb-btn-primary" onclick="jumpToQuestion(4)">
+                Confirm & Next Question →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================
+           TAB 2: TOEFL ENGLISH SIMULATOR
+           ================================================================ -->
+      <div id="view-toefl" class="sb-tab-pane" style="display:none;">
+        
+        <div class="sb-exam-card">
+          <div class="sb-exam-card-header">
+            <div>
+              <span style="font-size:11px; font-weight:800; color:var(--sb-blue); text-transform:uppercase; letter-spacing:0.04em;">
+                Academic English Assessment • Section 1 (Reading & Synthesis)
+              </span>
+              <h2 style="font-size:17px; font-weight:700; color:var(--sb-text-bright); margin-top:2px;">
+                Cognitive Neurobiology & Syntactic Acquisition
+              </h2>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:11px; font-family:var(--sb-mono); color:var(--sb-blue); background:var(--sb-blue-bg); border:1px solid var(--sb-blue-border); padding:2px 8px; border-radius:4px;">
+                Target: 105+ (Band B2/C1)
+              </span>
+            </div>
+          </div>
+
+          <div class="sb-english-box">
+            <p>
+              "<strong>[Paragraph 1]</strong> The cognitive advantages of bilingual and multilingual syntactic acquisition extend considerably beyond mere conversational fluency. Longitudinal neuroimaging data demonstrate that subjects actively switching between dual grammatical frameworks consistently manifest enhanced executive control, superior working memory retention, and heightened neuroplastic resistance against age-related cognitive decline..."
+            </p>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <h4 style="font-size:14px; font-weight:700; color:var(--sb-text-bright); line-height:1.5; margin-bottom:14px;">
+              Q1. According to Paragraph 1, the phrase <span style="color:var(--sb-blue);">"executive control"</span> most closely refers to:
             </h4>
 
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="toefl_q1" value="A" checked>
-                <span style="font-size:13px; color:#ffffff; font-weight:700;">A. Advanced cognitive control, task-switching, and attentional focus.</span>
+            <div class="sb-option-list">
+              <label class="sb-option-item selected" onclick="selectOption(this, 'toefl_A')">
+                <input type="radio" name="toefl_q1" value="A" class="sb-option-radio" checked>
+                <span class="sb-option-badge">A</span>
+                <span class="sb-option-text">Advanced cognitive management, attentional task-switching, and problem suppression.</span>
               </label>
-              <label style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); cursor:pointer;">
-                <input type="radio" name="toefl_q1" value="B">
-                <span style="font-size:13px; color:var(--text-main);">B. Strict verbal vocabulary memorization rates.</span>
+
+              <label class="sb-option-item" onclick="selectOption(this, 'toefl_B')">
+                <input type="radio" name="toefl_q1" value="B" class="sb-option-radio">
+                <span class="sb-option-badge">B</span>
+                <span class="sb-option-text">Passive memorization rates of technical terminology in native speech.</span>
+              </label>
+
+              <label class="sb-option-item" onclick="selectOption(this, 'toefl_C')">
+                <input type="radio" name="toefl_q1" value="C" class="sb-option-radio">
+                <span class="sb-option-badge">C</span>
+                <span class="sb-option-text">Auditory sensitivity solely restricted to childhood phoneme differentiation.</span>
               </label>
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:20px; margin-top:24px;">
-            <button type="button" class="btn-secondary">← Previous Question</button>
-            <button type="button" class="btn-primary" style="width:auto; padding:10px 24px;" onclick="alert('TOEFL Answer verified. Proceeding...')">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--sb-border); padding-top:18px; margin-top:20px; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="sb-btn" onclick="showToast('Reached beginning of section.')">
+              ← Previous Question
+            </button>
+            <button type="button" class="sb-btn sb-btn-primary" onclick="showToast('TOEFL Answer verified. Advancing...')">
               Confirm & Next Question →
             </button>
           </div>
         </div>
 
-      </main>
+      </div>
 
-      <!-- Footer -->
-      <footer class="portal-footer">
-        © 2026 Buana Academy • Language Lab • Powered by Supabase
-      </footer>
+      <!-- ================================================================
+           TAB 3: LISTENING AUDIO BOOTH
+           ================================================================ -->
+      <div id="view-audio" class="sb-tab-pane" style="display:none;">
+        
+        <div class="sb-exam-card">
+          <div class="sb-exam-card-header">
+            <div>
+              <span style="font-size:11px; font-weight:800; color:var(--sb-green); text-transform:uppercase; letter-spacing:0.04em;">
+                Acoustic Calibration & Listening Comprehension
+              </span>
+              <h2 style="font-size:17px; font-weight:700; color:var(--sb-text-bright); margin-top:2px;">
+                Classical Arabic Eloquence (Balaghah & Khutbah Simulation)
+              </h2>
+            </div>
+            <span class="sb-badge-installed">HIGH-BITRATE FLAC</span>
+          </div>
 
-    </div>
+          <div class="sb-audio-bar">
+            <button type="button" class="sb-audio-play-btn" id="audio-play-trigger" onclick="toggleAudioPlayback()">
+              ▶
+            </button>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-family:var(--sb-mono); color:var(--sb-text-muted); margin-bottom:4px;">
+                <span>Track 02: Classical Balaghah & Rhetorical Accentuation</span>
+                <span id="audio-timer-label">00:24 / 03:45</span>
+              </div>
+              <div style="width:100%; height:6px; background:#262626; border-radius:3px; overflow:hidden;">
+                <div style="width:28%; height:100%; background:var(--sb-green);" id="audio-progress-fill"></div>
+              </div>
+            </div>
+            <select class="sb-btn" style="padding:4px 8px; font-size:11px;" onchange="showToast('Playback speed: ' + this.value)">
+              <option value="1.0x">1.0x</option>
+              <option value="1.25x">1.25x</option>
+              <option value="1.5x">1.5x</option>
+            </select>
+          </div>
 
+          <div style="background:var(--sb-bg-input); border:1px solid var(--sb-border); border-radius:8px; padding:18px; font-size:13px; color:var(--sb-text-main); margin-bottom:20px;">
+            <p style="margin-bottom:8px; font-weight:700; color:var(--sb-text-bright);">🎧 Audio Prompt Instructions:</p>
+            <p style="color:var(--sb-text-muted); line-height:1.6;">
+              Listen attentively to the short lecture given by the instructor. You may only play the audio recording twice. Pay close attention to rhetorical pause markers (Waqf) and metaphorical syntax (Isti'arah).
+            </p>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="sb-btn sb-btn-primary" onclick="showToast('Proceeding to Listening Question Set 1...')">
+              Start Audio Questions →
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================
+           TAB 4: CEFR RUBRICS & BAND SCALES
+           ================================================================ -->
+      <div id="view-rubric" class="sb-tab-pane" style="display:none;">
+        
+        <div class="sb-table-container" style="margin-bottom:24px;">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">CEFR BAND</th>
+                <th style="width:20%;">TOAFL ARABIC</th>
+                <th style="width:20%;">TOEFL iBT</th>
+                <th style="width:45%;">PROFICIENCY DESCRIPTOR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="color:#c084fc; font-weight:800;">C2 Master</span></td>
+                <td><strong style="color:var(--sb-green);">580 – 600</strong></td>
+                <td><strong>115 – 120</strong></td>
+                <td style="color:var(--sb-text-muted);">Effortlessly understands virtually everything heard or read in classical and modern academic contexts.</td>
+              </tr>
+              <tr>
+                <td><span style="color:#a78bfa; font-weight:700;">C1 Advanced</span></td>
+                <td><strong style="color:var(--sb-green);">500 – 579</strong></td>
+                <td><strong>95 – 114</strong></td>
+                <td style="color:var(--sb-text-muted);">Understands demanding classical treatises, complex Nahw/Sarf syntax, and implicit rhetorical nuance.</td>
+              </tr>
+              <tr>
+                <td><span style="color:#60a5fa; font-weight:700;">B2 Upper-Int</span></td>
+                <td><strong style="color:var(--sb-green);">450 – 499</strong></td>
+                <td><strong>72 – 94</strong></td>
+                <td style="color:var(--sb-text-muted);">Standard graduation requirement for Buana Academy Scholar-Warrior diploma.</td>
+              </tr>
+              <tr>
+                <td><span style="color:#93c5fd; font-weight:600;">B1 Intermediate</span></td>
+                <td><strong style="color:var(--sb-green);">400 – 449</strong></td>
+                <td><strong>42 – 71</strong></td>
+                <td style="color:var(--sb-text-muted);">Understands main points of standard academic input and fundamental hadith/fiqh texts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- ================================================================
+           TAB 5: PAST MOCK TEST ATTEMPTS & LOGS
+           ================================================================ -->
+      <div id="view-history" class="sb-tab-pane" style="display:none;">
+        
+        <div class="sb-table-container">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th>TEST ID</th>
+                <th>PATHWAY</th>
+                <th>DATE</th>
+                <th>RAW SCORE</th>
+                <th>SCALED SCORE</th>
+                <th>CEFR BAND</th>
+                <th>STATUS</th>
+                <th style="text-align:right;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:var(--sb-mono); font-size:12px; color:var(--sb-text-bright);">TEST-2026-AR-094</td>
+                <td><span style="color:var(--sb-purple); font-weight:700;">TOAFL Arabic</span></td>
+                <td>2026-08-20</td>
+                <td>38 / 40</td>
+                <td><strong style="color:var(--sb-green); font-size:14px;">575 / 600</strong></td>
+                <td><span style="color:#c084fc; font-weight:700;">C1 Advanced</span></td>
+                <td><span class="sb-badge-installed">PASSED</span></td>
+                <td style="text-align:right;">
+                  <button type="button" class="sb-btn" style="padding:3px 8px; font-size:11px;" onclick="showToast('Loading full breakdown for TEST-094...')">
+                    Review ↗
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--sb-mono); font-size:12px; color:var(--sb-text-bright);">TEST-2026-EN-081</td>
+                <td><span style="color:var(--sb-blue); font-weight:700;">TOEFL English</span></td>
+                <td>2026-08-14</td>
+                <td>28 / 30</td>
+                <td><strong style="color:var(--sb-green); font-size:14px;">112 / 120</strong></td>
+                <td><span style="color:#a78bfa; font-weight:700;">C1 Advanced</span></td>
+                <td><span class="sb-badge-installed">PASSED</span></td>
+                <td style="text-align:right;">
+                  <button type="button" class="sb-btn" style="padding:3px 8px; font-size:11px;" onclick="showToast('Loading full breakdown for TEST-081...')">
+                    Review ↗
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="sb-table-footer">
+            <div>Showing 2 past certified attempts</div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span>PostgREST: <strong style="color:var(--sb-green);">Live</strong></span>
+              <span>•</span>
+              <span>Telemetry: <strong>Supabase Cloud</strong></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
   </div>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="portal-bottom-nav">
-    <a href="portal-dashboard.html" class="bottom-nav-item" title="Dashboard">
-      <span class="bottom-nav-icon">🎓</span>
-      <span>Dashboard</span>
-    </a>
-    <a href="portal-classroom.html" class="bottom-nav-item" title="Classroom">
-      <span class="bottom-nav-icon">🎥</span>
-      <span>Classroom</span>
-    </a>
-    <a href="portal-langlab.html" class="bottom-nav-item active" title="Language Lab">
-      <span class="bottom-nav-icon">📜</span>
-      <span>Lang Lab</span>
-    </a>
-    <a href="portal-dojo.html" class="bottom-nav-item" title="Dojo Pass">
-      <span class="bottom-nav-icon">🥋</span>
-      <span>Dojo Pass</span>
-    </a>
-    <button type="button" class="bottom-nav-item" onclick="toggleMobileSidebar(true)" title="Menu" style="background:none; border:none; cursor:pointer;">
-      <span class="bottom-nav-icon">☰</span>
-      <span>More</span>
-    </button>
+  <!-- ====================================================================
+       4. MOBILE BOTTOM NAVIGATION BAR (FIXED ON SMARTPHONES)
+       ==================================================================== -->
+  <nav class="sb-bottom-nav">
+    <div class="sb-bottom-nav-grid">
+      <a href="portal-dashboard.html" class="sb-bottom-nav-item" title="Dashboard">
+        <span class="sb-bottom-nav-icon">🎓</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="portal-classroom.html" class="sb-bottom-nav-item" title="Classroom">
+        <span class="sb-bottom-nav-icon">🎥</span>
+        <span>Classroom</span>
+      </a>
+      <a href="portal-langlab.html" class="sb-bottom-nav-item active" title="Language Lab">
+        <span class="sb-bottom-nav-icon">📜</span>
+        <span>Lang Lab</span>
+      </a>
+      <a href="portal-dojo.html" class="sb-bottom-nav-item" title="Bandung Dojo Pass">
+        <span class="sb-bottom-nav-icon">🥋</span>
+        <span>Dojo</span>
+      </a>
+      <button type="button" class="sb-bottom-nav-item" onclick="toggleMobileDrawer(true)" style="background:none; border:none; cursor:pointer;" title="Open Menu Drawer">
+        <span class="sb-bottom-nav-icon">☰</span>
+        <span>Menu</span>
+      </button>
+    </div>
   </nav>
 
-  <!-- Supabase CDN & Client -->
+  <!-- Live Toast Notification -->
+  <div class="sb-toast" id="sb-toast">
+    <span>⚡</span>
+    <span id="sb-toast-text" style="font-size:13px; color:var(--sb-text-bright);">Notification</span>
+  </div>
+
+  <!-- Supabase & Client Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/supabase-client.js"></script>
   <script src="../js/buana-state.js"></script>
   <script src="../js/template-engine.js"></script>
 
   <script>
-    function toggleMobileSidebar(open) {
-      const sidebar = document.getElementById('app-sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
+    let activeLabTab = 'toafl';
+    let isFlagged = false;
+    let timerSeconds = 14 * 60 + 45;
+    let timerInterval = null;
+    let isAudioPlaying = false;
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
       if (open) {
-        sidebar.classList.add('open');
+        drawer.classList.add('open');
         backdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
       } else {
-        sidebar.classList.remove('open');
+        drawer.classList.remove('open');
         backdrop.classList.remove('active');
+        document.body.style.overflow = '';
       }
     }
 
-    function switchLabWing(wing) {
-      document.getElementById('tab-btn-toafl').className = `tab-btn ${wing === 'toafl' ? 'active' : ''}`;
-      document.getElementById('tab-btn-toefl').className = `tab-btn ${wing === 'toefl' ? 'active' : ''}`;
-      document.getElementById('wing-toafl').style.display = wing === 'toafl' ? 'block' : 'none';
-      document.getElementById('wing-toefl').style.display = wing === 'toefl' ? 'block' : 'none';
+    function switchLabTab(tab) {
+      activeLabTab = tab;
+      
+      // Update Tab Headers
+      const tabs = ['toafl', 'toefl', 'audio', 'rubric', 'history'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        const subNav = document.getElementById(`sub-nav-${t}`);
+        
+        if (btn) btn.classList.toggle('active', t === tab);
+        if (view) view.style.display = (t === tab) ? 'block' : 'none';
+        if (subNav) subNav.classList.toggle('active', t === tab);
+      });
+
+      // Update workspace header labels
+      const breadcrumb = document.getElementById('breadcrumb-wing-name');
+      const scaleBadge = document.getElementById('scale-badge');
+      if (tab === 'toafl') {
+        breadcrumb.innerText = 'TOAFL Arabic';
+        scaleBadge.innerText = '600 SCALE';
+        scaleBadge.style.color = '#f59e0b';
+      } else if (tab === 'toefl') {
+        breadcrumb.innerText = 'TOEFL English iBT';
+        scaleBadge.innerText = '120 SCALE';
+        scaleBadge.style.color = '#60a5fa';
+      } else if (tab === 'audio') {
+        breadcrumb.innerText = 'Audio Lab';
+        scaleBadge.innerText = 'ACOUSTIC CAT';
+      } else {
+        breadcrumb.innerText = 'Score Analytics';
+      }
     }
 
+    function selectOption(el, val) {
+      const parent = el.closest('.sb-option-list');
+      parent.querySelectorAll('.sb-option-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      const radio = el.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+      showToast(`Selected Option ${val}`);
+    }
+
+    function jumpToQuestion(qNum) {
+      document.querySelectorAll('.sb-q-pill').forEach(pill => pill.classList.remove('active'));
+      const pills = document.querySelectorAll('.sb-q-pill');
+      if (pills[qNum - 1]) pills[qNum - 1].classList.add('active');
+      
+      const qCounter = document.getElementById('q-counter-text');
+      if (qCounter) {
+        const pct = Math.round((qNum / 40) * 100);
+        qCounter.innerHTML = `Question <strong>${qNum}</strong> of 40 (${pct}% Complete)`;
+        document.getElementById('exam-progress-bar').style.width = `${pct}%`;
+      }
+      showToast(`Navigated to Question ${qNum}`);
+    }
+
+    function toggleFlagQuestion() {
+      isFlagged = !isFlagged;
+      const btn = document.getElementById('btn-flag-q');
+      const flagText = document.getElementById('flag-btn-text');
+      if (isFlagged) {
+        btn.style.borderColor = 'var(--sb-gold)';
+        btn.style.color = 'var(--sb-gold)';
+        flagText.innerText = 'Flagged 🚩';
+        showToast('Question flagged for review');
+      } else {
+        btn.style.borderColor = 'var(--sb-border)';
+        btn.style.color = 'var(--sb-text-bright)';
+        flagText.innerText = 'Flag Question';
+        showToast('Flag removed');
+      }
+    }
+
+    function toggleExplanation() {
+      const box = document.getElementById('explanation-box');
+      box.classList.toggle('show');
+    }
+
+    function calibrateAudio() {
+      showToast('🔊 Audio Frequency Check: 44.1kHz Stereo OK');
+    }
+
+    function toggleAudioPlayback() {
+      isAudioPlaying = !isAudioPlaying;
+      const btn = document.getElementById('audio-play-trigger');
+      btn.innerText = isAudioPlaying ? '⏸' : '▶';
+      showToast(isAudioPlaying ? 'Playing Audio Lecture Track...' : 'Audio paused.');
+    }
+
+    function submitExamSection() {
+      if (confirm('Are you ready to submit Section 2 (Grammatical Parsing)? Your answers will be graded by the live CEFR evaluator.')) {
+        showToast('Section submitted! Evaluator calculated score: 575/600 (C1 Advanced)');
+        switchLabTab('history');
+      }
+    }
+
+    function jumpToSearchPrompt() {
+      const q = prompt('Enter question number to jump to (1 - 40):', '3');
+      if (q && !isNaN(q)) {
+        const num = parseInt(q, 10);
+        if (num >= 1 && num <= 40) {
+          jumpToQuestion(num);
+        }
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('sb-toast');
+      const toastText = document.getElementById('sb-toast-text');
+      if (!toast || !toastText) return;
+      toastText.innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Initialize Timer & User Session
     window.addEventListener('DOMContentLoaded', () => {
-      const user = window.buanaAuth.getUser();
+      // User auth check
+      const user = window.buanaAuth ? window.buanaAuth.getUser() : null;
       if (user) {
-        document.getElementById('sidebar-student-name').innerText = user.full_name || 'Student';
-        document.getElementById('sidebar-avatar').innerText = (user.full_name || 'S').charAt(0).toUpperCase();
+        const nameEl = document.getElementById('header-student-name');
+        const avatarEl = document.getElementById('header-student-avatar');
+        if (nameEl) nameEl.innerText = user.full_name || 'Zayd Al-Harithi';
+        if (avatarEl) avatarEl.innerText = (user.full_name || 'Z').charAt(0).toUpperCase();
       }
+
+      // Live countdown timer
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const mins = Math.floor(timerSeconds / 60);
+          const secs = timerSeconds % 60;
+          const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+          const el = document.getElementById('timer-display');
+          if (el) el.innerText = display;
+        } else {
+          clearInterval(timerInterval);
+          alert('Time has expired for Section 2. Your responses have been submitted automatically.');
+        }
+      }, 1000);
     });
   </script>
 </body>

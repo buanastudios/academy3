@@ -15,6 +15,14 @@
   
   <!-- Vanilla CSS Design System -->
   <link rel="stylesheet" href="../css/portal-supabase.css">
+
+  <!-- Inline Instant Theme Applier -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('buana_color_theme') || 'topkode';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
 </head>
 <body class="app-wrapper">
 
@@ -23,11 +31,11 @@
     <!-- Desktop Persistent Sidebar & Mobile Drawer -->
     <aside class="portal-sidebar" id="app-sidebar">
       <div>
-        <a href="../index.html" class="sidebar-brand-box">
+        <a href="../index.html" class="sidebar-brand-box" title="Buana Academy by Buana Studios Home">
           <div class="brand-logo" style="width:36px; height:36px; font-size:18px;">📖</div>
           <div>
             <div class="brand-title" style="font-size:15px;">BUANA <span>ACADEMY</span></div>
-            <div class="brand-sub" style="font-size:9px;">Student Portal</div>
+            <div class="brand-sub" style="font-size:9px;">by BUANA STUDIOS</div>
           </div>
         </a>
 
@@ -105,6 +113,9 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <div class="role-badge" style="font-size:9px; padding:2px 8px;">STUDENT</div>
           <div class="user-avatar-img" id="mobile-avatar" style="width:28px; height:28px; font-size:11px;">Z</div>
+          <button type="button" class="btn-secondary" onclick="window.buanaAuth.signOut()" title="Sign Out" style="padding:4px 8px; font-size:11px; display:inline-flex; align-items:center; gap:4px;">
+            ⎋
+          </button>
         </div>
       </div>
 

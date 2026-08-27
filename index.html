@@ -1,1459 +1,2342 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="topkode">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BUANA ACADEMY | Enterprise School Portal</title>
+  <title>BUANA ACADEMY | TOAFL Arabic, TOEFL English & Combat Arts • by BUANA STUDIOS</title>
   <meta name="description"
-    content="Production-ready School Management Portal with Multi-Role Authentication, Email Activation Code Process, Password Recovery, Google & GitHub SSO, Safe Video Lessons, and Google Drive Submissions powered by Supabase.">
+    content="BUANA ACADEMY by BUANA STUDIOS — A premier hybrid academy uniting TOAFL classical Arabic fluency, TOEFL academic English, authentic Sharia, software engineering, and disciplined martial arts (BJJ & Aikido).">
 
   <!-- Favicon -->
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
 
-  <!-- Supabase JS Client v2 from Official CDN -->
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Portal Stylesheet (Pure Vanilla CSS + System Fonts + CSS Variables) -->
-  <link rel="stylesheet" href="./css/portal-supabase.css">
+  <!-- Inline Instant Theme Applier (prevents flicker) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('buana_color_theme') || 'topkode';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+            arabic: ['"Tajawal"', '"Amiri"', 'serif'],
+            quran: ['"Amiri"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ====================================================================
+       DYNAMIC 4-THEME SYSTEM (Sunlit TopKode, Midnight, Emerald, Sapphire)
+       ==================================================================== */
+
+    /* 1. ☀️ TOPKODE SUNLIT (Bright, Optimistic, Sunny Ivory & Tangerine) - DEFAULT */
+    :root,
+    [data-theme="topkode"],
+    [data-theme="sunlit"] {
+      --theme-bg-app: #faf8f5;
+      --theme-bg-nav: rgba(255, 255, 255, 0.94);
+      --theme-bg-section-alt: #fff5eb;
+      --theme-bg-card: #ffffff;
+      --theme-border-card: rgba(251, 146, 60, 0.25);
+      --theme-border-card-hover: #f97316;
+      --theme-shadow-card: 0 10px 30px -5px rgba(249, 115, 22, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+      --theme-shadow-card-hover: 0 20px 40px -8px rgba(249, 115, 22, 0.18);
+
+      --theme-text-heading: #0f172a;
+      --theme-text-main: #334155;
+      --theme-text-muted: #64748b;
+      --theme-text-dim: #94a3b8;
+
+      --theme-primary: #f97316;
+      --theme-primary-hover: #ea580c;
+      --theme-accent: #f59e0b;
+
+      --theme-gradient-text: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #d97706 100%);
+      --theme-btn-primary: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #d97706 100%);
+      --theme-btn-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.35);
+      --theme-btn-secondary: #ffffff;
+
+      --theme-badge-bg: #ffedd5;
+      --theme-badge-text: #c2410c;
+      --theme-badge-border: #fed7aa;
+
+      --theme-hero-glow: radial-gradient(ellipse at 50% -10%, rgba(254, 215, 170, 0.65) 0%, rgba(255, 237, 213, 0.3) 45%, rgba(250, 248, 245, 0) 80%);
+      --theme-banner-bg: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #d97706 100%);
+      --theme-banner-text: #ffffff;
+
+      --theme-hadith-bg: #fffbeb;
+      --theme-hadith-border: #fef3c7;
+      --theme-hadith-text: #92400e;
+    }
+
+    /* 2. 🌙 TOPKODE MIDNIGHT (Warm Obsidian Dark & Sunset Amber Glow) */
+    [data-theme="topkode-dark"],
+    [data-theme="dark"] {
+      --theme-bg-app: #0c0a09;
+      --theme-bg-nav: rgba(23, 20, 18, 0.94);
+      --theme-bg-section-alt: #171412;
+      --theme-bg-card: rgba(34, 29, 25, 0.92);
+      --theme-border-card: rgba(255, 255, 255, 0.1);
+      --theme-border-card-hover: #f97316;
+      --theme-shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+      --theme-shadow-card-hover: 0 20px 40px -8px rgba(249, 115, 22, 0.25);
+
+      --theme-text-heading: #ffffff;
+      --theme-text-main: #e2e8f0;
+      --theme-text-muted: #94a3b8;
+      --theme-text-dim: #64748b;
+
+      --theme-primary: #f97316;
+      --theme-primary-hover: #ea580c;
+      --theme-accent: #f59e0b;
+
+      --theme-gradient-text: linear-gradient(135deg, #ffedd5 0%, #fb923c 50%, #f97316 100%);
+      --theme-btn-primary: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+      --theme-btn-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+      --theme-btn-secondary: #221d19;
+
+      --theme-badge-bg: rgba(249, 115, 22, 0.2);
+      --theme-badge-text: #fdba74;
+      --theme-badge-border: rgba(249, 115, 22, 0.35);
+
+      --theme-hero-glow: radial-gradient(ellipse at 50% -10%, rgba(249, 115, 22, 0.3) 0%, rgba(120, 53, 15, 0.15) 50%, rgba(12, 10, 9, 0) 80%);
+      --theme-banner-bg: #1c1917;
+      --theme-banner-text: #fdba74;
+
+      --theme-hadith-bg: rgba(245, 158, 11, 0.12);
+      --theme-hadith-border: rgba(245, 158, 11, 0.3);
+      --theme-hadith-text: #fef08a;
+    }
+
+    /* 3. 🌲 EMERALD CLASSIC (Sharia Emerald & Radiant Gold) */
+    [data-theme="emerald"] {
+      --theme-bg-app: #f6faf7;
+      --theme-bg-nav: rgba(255, 255, 255, 0.94);
+      --theme-bg-section-alt: #ecfdf5;
+      --theme-bg-card: #ffffff;
+      --theme-border-card: rgba(16, 185, 129, 0.25);
+      --theme-border-card-hover: #10b981;
+      --theme-shadow-card: 0 10px 30px -5px rgba(16, 185, 129, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+      --theme-shadow-card-hover: 0 20px 40px -8px rgba(16, 185, 129, 0.18);
+
+      --theme-text-heading: #064e3b;
+      --theme-text-main: #1f2937;
+      --theme-text-muted: #4b5563;
+      --theme-text-dim: #9ca3af;
+
+      --theme-primary: #059669;
+      --theme-primary-hover: #047857;
+      --theme-accent: #d97706;
+
+      --theme-gradient-text: linear-gradient(135deg, #047857 0%, #059669 50%, #0d9488 100%);
+      --theme-btn-primary: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+      --theme-btn-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.35);
+      --theme-btn-secondary: #ffffff;
+
+      --theme-badge-bg: #d1fae5;
+      --theme-badge-text: #065f46;
+      --theme-badge-border: #a7f3d0;
+
+      --theme-hero-glow: radial-gradient(ellipse at 50% -10%, rgba(167, 243, 208, 0.65) 0%, rgba(209, 250, 229, 0.3) 45%, rgba(246, 250, 247, 0) 80%);
+      --theme-banner-bg: linear-gradient(135deg, #059669 0%, #047857 50%, #064e3b 100%);
+      --theme-banner-text: #ffffff;
+
+      --theme-hadith-bg: #fefce8;
+      --theme-hadith-border: #fef08a;
+      --theme-hadith-text: #854d0e;
+    }
+
+    /* 4. 🌌 ROYAL SAPPHIRE (Modern High-Tech Cobalt & Azure) */
+    [data-theme="sapphire"] {
+      --theme-bg-app: #f8fafc;
+      --theme-bg-nav: rgba(255, 255, 255, 0.94);
+      --theme-bg-section-alt: #eff6ff;
+      --theme-bg-card: #ffffff;
+      --theme-border-card: rgba(59, 130, 246, 0.25);
+      --theme-border-card-hover: #3b82f6;
+      --theme-shadow-card: 0 10px 30px -5px rgba(37, 99, 235, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+      --theme-shadow-card-hover: 0 20px 40px -8px rgba(37, 99, 235, 0.18);
+
+      --theme-text-heading: #0f172a;
+      --theme-text-main: #334155;
+      --theme-text-muted: #64748b;
+      --theme-text-dim: #94a3b8;
+
+      --theme-primary: #2563eb;
+      --theme-primary-hover: #1d4ed8;
+      --theme-accent: #0284c7;
+
+      --theme-gradient-text: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%);
+      --theme-btn-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+      --theme-btn-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+      --theme-btn-secondary: #ffffff;
+
+      --theme-badge-bg: #dbeafe;
+      --theme-badge-text: #1e40af;
+      --theme-badge-border: #bfdbfe;
+
+      --theme-hero-glow: radial-gradient(ellipse at 50% -10%, rgba(191, 219, 254, 0.65) 0%, rgba(219, 234, 254, 0.3) 45%, rgba(248, 250, 252, 0) 80%);
+      --theme-banner-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e3a8a 100%);
+      --theme-banner-text: #ffffff;
+
+      --theme-hadith-bg: #eff6ff;
+      --theme-hadith-border: #dbeafe;
+      --theme-hadith-text: #1e40af;
+    }
+
+    /* Generic Themed Component Classes */
+    body {
+      background-color: var(--theme-bg-app);
+      color: var(--theme-text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-card {
+      background-color: var(--theme-bg-card);
+      border: 1px solid var(--theme-border-card);
+      box-shadow: var(--theme-shadow-card);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .theme-card:hover {
+      border-color: var(--theme-border-card-hover);
+      box-shadow: var(--theme-shadow-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .theme-btn-primary {
+      background: var(--theme-btn-primary);
+      box-shadow: var(--theme-btn-shadow);
+      color: #ffffff !important;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+    }
+
+    .theme-btn-secondary {
+      background-color: var(--theme-btn-secondary);
+      color: var(--theme-text-heading);
+      border: 1px solid var(--theme-border-card);
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn-secondary:hover {
+      border-color: var(--theme-primary);
+      color: var(--theme-primary);
+    }
+
+    .theme-gradient-text {
+      background: var(--theme-gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme-badge {
+      background-color: var(--theme-badge-bg);
+      color: var(--theme-badge-text);
+      border: 1px solid var(--theme-badge-border);
+    }
+
+    /* Floating Theme Switcher Badge */
+    .theme-floating-pill {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 0 15px var(--theme-border-card);
+    }
+  </style>
 </head>
 
-<body>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
 
-  <div class="app-wrapper">
-
-    <!-- ====================================================================
-         1. UNIFIED PORTAL HEADER & NAVIGATION
-         ==================================================================== -->
-    <header class="portal-header">
-      <div class="header-container">
-
-        <!-- Brand Identity -->
-        <a href="index.html" class="brand-link">
-          <div class="brand-logo">
-            <span>📖</span>
-          </div>
-          <div>
-            <div class="brand-title"><span>ACADEMY</span></div>
-            <div class="brand-sub">by BUANA STUDIOS</div>
-          </div>
-        </a>
-
-        <!-- Top Right Actions -->
-        <div class="header-actions">
-
-          <!-- Supabase Config Status Indicator & Setup Trigger -->
-          <button type="button" onclick="openSupabaseModal()" class="btn-secondary"
-            style="display:inline-flex; align-items:center; gap:6px; font-size:11px;">
-            <span id="supabase-status-dot"
-              style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
-            <span id="supabase-status-text">Supabase Config</span>
-            <span style="opacity:0.6;">⚙️</span>
-          </button>
-
-          <!-- Authenticated User Control -->
-          <div id="nav-auth-controls" style="display:none; align-items:center; gap:10px;">
-            <span id="nav-role-badge" class="role-badge">Student</span>
-
-            <button type="button" onclick="openProfileModal()" class="user-avatar-btn">
-              <div id="nav-avatar-icon" class="user-avatar-img">U</div>
-              <span id="nav-user-name"
-                style="max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">User</span>
-            </button>
-
-            <button type="button" onclick="handleSignOut()" class="btn-secondary"
-              style="padding:6px 12px; font-size:11px;" title="Sign Out">
-              Sign Out ⎋
-            </button>
-          </div>
-
-          <!-- Public Website Link & Dedicated MPA Pages -->
-          <div id="nav-public-link" style="display:flex; align-items:center; gap:8px;">
-            <a href="pages/login.html" class="btn-secondary"
-              style="text-decoration:none; color:var(--primary-hover); font-weight:700;">MPA Pages ↗</a>
-            <a href="landing-buana.html" class="btn-secondary" style="text-decoration:none;">Public Site →</a>
-          </div>
-
-        </div>
-
+  <!-- ====================================================================
+       0. FLOATING LOGOUT / ALERT BANNER NOTIFICATION
+       ==================================================================== -->
+  <div id="logout-success-banner"
+    class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] max-w-lg w-[92%] bg-white/95 border border-emerald-500/60 text-slate-800 px-5 py-3.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
+    <div class="flex items-center gap-3">
+      <div
+        class="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center font-black text-sm shrink-0">
+        ✓
       </div>
-    </header>
-
-    <!-- ====================================================================
-         2. AUTHENTICATION & ACCESS MANAGEMENT (MULTI-VIEW CARD)
-         ==================================================================== -->
-    <section id="auth-view" class="auth-hero-section">
-      <div class="auth-card">
-
-        <!-- VIEW 1: SIGN IN & SIGN UP -->
-        <div id="auth-box-main">
-
-          <div class="auth-header">
-            <h1 id="auth-card-title">School Portal Access</h1>
-            <p id="auth-card-sub">Sign in with your email address or single sign-on.</p>
-          </div>
-
-          <!-- Alert Notification Box -->
-          <div id="auth-alert" class="alert-banner" style="display:none;"></div>
-
-          <!-- Sign In vs Sign Up Segmented Control -->
-          <div class="tab-group" id="auth-tab-group">
-            <button type="button" id="tab-btn-signin" class="tab-btn active" onclick="switchAuthView('signin')">Sign
-              In</button>
-            <button type="button" id="tab-btn-signup" class="tab-btn" onclick="switchAuthView('signup')">Sign Up
-              (Enroll)</button>
-          </div>
-
-          <!-- Role Selector Grid (Shown for Sign Up) -->
-          <div class="form-group" id="role-selector-container" style="display:none;">
-            <label class="form-label">Select Your Account Role</label>
-            <div class="role-grid">
-              <div class="role-select-card active" id="role-card-student" onclick="selectAuthRole('student')">
-                <span class="role-select-icon">🎓</span>
-                <span class="role-select-label">Student</span>
-              </div>
-              <div class="role-select-card" id="role-card-instructor" onclick="selectAuthRole('instructor')">
-                <span class="role-select-icon">👨‍🏫</span>
-                <span class="role-select-label">Faculty</span>
-              </div>
-              <div class="role-select-card" id="role-card-admin" onclick="selectAuthRole('admin')">
-                <span class="role-select-icon">🛡️</span>
-                <span class="role-select-label">Admin</span>
-              </div>
-              <div class="role-select-card" id="role-card-parent" onclick="selectAuthRole('parent')">
-                <span class="role-select-icon">👪</span>
-                <span class="role-select-label">Parent</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Primary Sign In / Sign Up Form -->
-          <form id="auth-form" onsubmit="handleAuthSubmit(event)">
-
-            <!-- Full Name (Sign Up Only) -->
-            <div class="form-group" id="group-signup-name" style="display:none;">
-              <label class="form-label" for="auth-fullname">Full Legal Name *</label>
-              <input type="text" id="auth-fullname" class="form-input" placeholder="e.g. Zayd Al-Harithi">
-            </div>
-
-            <!-- Phone / WhatsApp (Sign Up Only) -->
-            <div class="form-group" id="group-signup-phone" style="display:none;">
-              <label class="form-label" for="auth-phone">Phone / WhatsApp Contact</label>
-              <input type="tel" id="auth-phone" class="form-input" placeholder="+62 812-3456-7890">
-            </div>
-
-            <!-- Cohort Track Selection (Sign Up Only) -->
-            <div class="form-group" id="group-signup-cohort" style="display:none;">
-              <label class="form-label" for="auth-cohort">Enrolled Cohort Track *</label>
-              <select id="auth-cohort" class="form-select">
-                <option value="cohort-ara-2026">Classical Arabic & TOAFL Mastery (Batch 4)</option>
-                <option value="cohort-eng-2026">Academic English & TOEFL Accelerator (Batch 2)</option>
-                <option value="cohort-war-2026">Scholar-Warrior Hybrid Fellowship</option>
-              </select>
-            </div>
-
-            <!-- Email Address Input -->
-            <div class="form-group">
-              <label class="form-label" for="auth-email">Email Address *</label>
-              <input type="email" id="auth-email" class="form-input" required placeholder="scholar@buana.studio"
-                autocomplete="email">
-            </div>
-
-            <!-- Password Input -->
-            <div class="form-group">
-              <div class="form-label">
-                <label for="auth-password">Password *</label>
-                <button type="button" onclick="switchAuthView('forgot-password')" class="auth-link"
-                  style="background:none; border:none; padding:0; font-size:11px;">
-                  Forgot Password?
-                </button>
-              </div>
-              <input type="password" id="auth-password" class="form-input" required placeholder="••••••••••••"
-                oninput="checkPasswordStrength(this.value)" autocomplete="current-password">
-
-              <!-- Live Password Strength Meter -->
-              <div class="password-meter-container" id="password-strength-box" style="display:none;">
-                <div class="password-meter-bar">
-                  <div class="password-meter-fill" id="strength-bar-fill"></div>
-                </div>
-                <span class="password-meter-text" id="strength-bar-text">At least 8 characters required</span>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" id="auth-submit-btn" class="btn-primary">
-              Sign In to Dashboard 🚀
-            </button>
-          </form>
-
-          <!-- Recovery Links -->
-          <div class="auth-helper-links">
-            <span style="color:var(--text-dim);">Need account help?</span>
-            <button type="button" onclick="switchAuthView('forgot-username')" class="auth-link muted"
-              style="background:none; border:none; padding:0;">
-              Lookup Registered Email →
-            </button>
-          </div>
-
-          <!-- Social SSO Providers: Google & GitHub -->
-          <div class="auth-divider">
-            <span>Or Single Sign-On</span>
-          </div>
-
-          <div class="sso-grid">
-            <!-- Google SSO -->
-            <button type="button" class="sso-btn" onclick="handleOAuthLogin('google')" id="btn-sso-google">
-              <svg class="sso-icon" viewBox="0 0 24 24">
-                <path fill="#EA4335"
-                  d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.3 8.8 5 12 5z" />
-                <path fill="#4285F4"
-                  d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" />
-                <path fill="#FBBC05"
-                  d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.3 0-.8.1-1.6.4-2.3L1.6 7.2C.6 9.2 0 11.5 0 14s.6 4.8 1.6 6.8l3.7-2.9z" />
-                <path fill="#34A853"
-                  d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.8-2.3-6.7-5.3L1.6 16c1.9 3.8 5.8 6.4 10.4 6.4z" />
-              </svg>
-              <span>Google Account</span>
-            </button>
-
-            <!-- GitHub SSO -->
-            <button type="button" class="sso-btn" onclick="handleOAuthLogin('github')" id="btn-sso-github">
-              <svg class="sso-icon" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              <span>GitHub Account</span>
-            </button>
-          </div>
-
-        </div>
-
-        <!-- VIEW 2: EMAIL ACTIVATION (ENTER CODE FROM EMAIL LINK) -->
-        <div id="auth-box-activate" style="display:none;">
-          <div class="auth-header">
-            <div style="font-size:36px; margin-bottom:8px;">✉️</div>
-            <h1>Activate Your Account</h1>
-            <p id="activate-subtext">We sent a verification code to your email. Click the link in the email or enter the
-              code below to complete activation.</p>
-          </div>
-
-          <div id="activate-alert" class="alert-banner" style="display:none;"></div>
-
-          <form onsubmit="handleActivateAccountSubmit(event)">
-            <div class="form-group">
-              <label class="form-label" for="activate-email">Registered Email Address</label>
-              <input type="email" id="activate-email" class="form-input" required placeholder="scholar@buana.studio">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="activate-code">6-Digit Activation Code *</label>
-              <input type="text" id="activate-code" class="form-input" required maxlength="12" placeholder="123456"
-                style="font-size:22px; text-align:center; letter-spacing:0.2em; font-weight:800; font-family:var(--font-mono);">
-              <span style="font-size:11px; color:var(--text-dim); margin-top:4px; display:block;">Check your email inbox
-                and spam folder for the confirmation code.</span>
-            </div>
-
-            <button type="submit" id="btn-activate-submit" class="btn-primary">
-              Verify Code & Activate Account 🚀
-            </button>
-          </form>
-
-          <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:16px;">
-            <button type="button" onclick="handleResendActivationCode()" id="btn-resend-code" class="auth-link"
-              style="background:none; border:none; padding:0; font-size:12px;">
-              Didn't receive the code? Resend Email
-            </button>
-
-            <button type="button" onclick="switchAuthView('signin')" class="auth-link muted"
-              style="background:none; border:none; padding:0; font-size:11px;">
-              ← Return to Sign In
-            </button>
-          </div>
-        </div>
-
-        <!-- VIEW 3: FORGOT PASSWORD (REQUEST RESET LINK) -->
-        <div id="auth-box-forgot" style="display:none;">
-          <div class="auth-header">
-            <h1>Reset Your Password</h1>
-            <p>Enter your registered email address to receive an official recovery link.</p>
-          </div>
-
-          <div id="forgot-alert" class="alert-banner" style="display:none;"></div>
-
-          <form onsubmit="handleForgotPasswordSubmit(event)">
-            <div class="form-group">
-              <label class="form-label" for="forgot-email">Registered Email Address</label>
-              <input type="email" id="forgot-email" class="form-input" required placeholder="scholar@buana.studio">
-            </div>
-
-            <button type="submit" id="btn-forgot-submit" class="btn-primary">
-              Send Password Recovery Link ✉️
-            </button>
-          </form>
-
-          <div class="auth-helper-links" style="justify-content:center; margin-top:20px;">
-            <button type="button" onclick="switchAuthView('signin')" class="auth-link"
-              style="background:none; border:none; padding:0;">
-              ← Return to Sign In
-            </button>
-          </div>
-        </div>
-
-        <!-- VIEW 4: RESET PASSWORD (SET NEW PASSWORD UPON RECOVERY ARRIVAL) -->
-        <div id="auth-box-reset" style="display:none;">
-          <div class="auth-header">
-            <h1>Set New Password</h1>
-            <p>Your recovery token has been verified. Please enter your new password below.</p>
-          </div>
-
-          <div id="reset-alert" class="alert-banner" style="display:none;"></div>
-
-          <form onsubmit="handleResetPasswordSubmit(event)">
-            <div class="form-group">
-              <label class="form-label" for="reset-new-password">New Password (Min. 8 characters) *</label>
-              <input type="password" id="reset-new-password" class="form-input" required placeholder="••••••••••••"
-                oninput="checkPasswordStrength(this.value)">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="reset-confirm-password">Confirm New Password *</label>
-              <input type="password" id="reset-confirm-password" class="form-input" required placeholder="••••••••••••">
-            </div>
-
-            <button type="submit" id="btn-reset-submit" class="btn-primary">
-              Update Password & Enter Portal 🚀
-            </button>
-          </form>
-
-          <div class="auth-helper-links" style="justify-content:center; margin-top:20px;">
-            <button type="button" onclick="switchAuthView('signin')" class="auth-link"
-              style="background:none; border:none; padding:0;">
-              Cancel and Return to Sign In
-            </button>
-          </div>
-        </div>
-
-        <!-- VIEW 5: FORGOT USERNAME / EMAIL LOOKUP -->
-        <div id="auth-box-lookup" style="display:none;">
-          <div class="auth-header">
-            <h1>Account Lookup</h1>
-            <p>Search for your registered email address using your Phone number or Full Name.</p>
-          </div>
-
-          <div id="lookup-alert" class="alert-banner" style="display:none;"></div>
-
-          <form onsubmit="handleAccountLookupSubmit(event)">
-            <div class="form-group">
-              <label class="form-label" for="lookup-phone">Registered Phone / WhatsApp Number</label>
-              <input type="tel" id="lookup-phone" class="form-input" placeholder="+62 812-3456-7890">
-            </div>
-
-            <div style="text-align:center; font-size:11px; color:var(--text-dim); margin:10px 0; font-weight:700;">— OR
-              BY FULL NAME —</div>
-
-            <div class="form-group">
-              <label class="form-label" for="lookup-name">Full Legal Name</label>
-              <input type="text" id="lookup-name" class="form-input" placeholder="e.g. Zayd Al-Harithi">
-            </div>
-
-            <button type="submit" id="btn-lookup-submit" class="btn-primary">
-              Search Account Database 🔍
-            </button>
-          </form>
-
-          <!-- Lookup Results Mount -->
-          <div id="lookup-results-mount" style="margin-top:16px;"></div>
-
-          <div class="auth-helper-links" style="justify-content:center; margin-top:20px;">
-            <button type="button" onclick="switchAuthView('signin')" class="auth-link"
-              style="background:none; border:none; padding:0;">
-              ← Return to Sign In
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. MAIN DASHBOARD VIEW (AUTHENTICATED)
-         ==================================================================== -->
-    <main id="dashboard-view" class="dashboard-container" style="display:none;">
-
-      <!-- Top Overview Bar -->
-      <div class="dash-topbar">
-        <div class="dash-heading">
-          <h2 id="dash-greeting">Welcome back!</h2>
-          <p id="dash-subtext">Active Cohort: Classical Arabic & TOAFL Mastery</p>
-        </div>
-
-        <!-- Dashboard Navigation Sub-tabs -->
-        <div class="dash-nav-tabs">
-          <button type="button" class="dash-nav-btn active" id="tab-dash-overview"
-            onclick="switchDashboardTab('overview')">📊 Overview</button>
-          <button type="button" class="dash-nav-btn" id="tab-dash-lessons" onclick="switchDashboardTab('lessons')">🎥
-            Lesson Modules</button>
-          <button type="button" class="dash-nav-btn" id="tab-dash-assignments"
-            onclick="switchDashboardTab('assignments')">📝 Assignments & Submissions</button>
-          <button type="button" class="dash-nav-btn" id="tab-dash-cohorts" onclick="switchDashboardTab('cohorts')">👥
-            Cohorts & SIS</button>
-          <button type="button" class="dash-nav-btn" id="tab-dash-activity" onclick="switchDashboardTab('activity')">📜
-            Activity Logs</button>
-        </div>
-      </div>
-
-      <!-- Quick Metrics Summary Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-title">Cohort Progress</span>
-            <span class="stat-icon">📈</span>
-          </div>
-          <div class="stat-value" id="stat-1-val">100%</div>
-          <div class="stat-sub">Active Curriculum Status</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-title">Submissions</span>
-            <span class="stat-icon">📥</span>
-          </div>
-          <div class="stat-value" id="stat-2-val">0 Filed</div>
-          <div class="stat-sub">Google Drive Links</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-title">Cohort Track</span>
-            <span class="stat-icon">📜</span>
-          </div>
-          <div class="stat-value" id="stat-3-val" style="font-size:18px;">Arabic & Tech</div>
-          <div class="stat-sub">Standard Cohort</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-title">Access Role</span>
-            <span class="stat-icon">🔐</span>
-          </div>
-          <div class="stat-value" id="stat-4-val" style="font-size:20px; color:#34d399; text-transform:capitalize;">
-            Student</div>
-          <div class="stat-sub">Supabase Authenticated</div>
-        </div>
-      </div>
-
-      <!-- TAB PANE 1: OVERVIEW -->
-      <div id="pane-overview">
-        <div class="content-grid-2-1">
-
-          <!-- Left Main Card: Active Curriculum Spotlight -->
-          <div class="card-box">
-            <div class="card-box-header">
-              <div class="card-box-title">
-                <span>🎯</span> Active Coursework
-              </div>
-              <button onclick="switchDashboardTab('lessons')" class="btn-secondary"
-                style="padding:6px 12px; font-size:11px;">
-                Open Full Classroom →
-              </button>
-            </div>
-
-            <div id="overview-lesson-preview"
-              style="background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:20px; display:flex; flex-direction:column; gap:14px;">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <div>
-                  <span class="role-badge">Lesson Active</span>
-                  <h3 id="overview-lesson-title"
-                    style="font-size:16px; font-weight:800; color:#ffffff; margin-top:8px;">01. Fundamentals of Arabic
-                    Speech (Kalam)</h3>
-                  <p id="overview-lesson-desc" style="font-size:12px; color:var(--text-muted); margin-top:4px;">Detailed
-                    breakdown of Ism, Fi'il, and Harf according to Matan Al-Ajrumiyyah.</p>
-                </div>
-                <span id="overview-lesson-duration" style="font-size:12px; font-weight:700; color:var(--accent-gold);">⏱
-                  42 mins</span>
-              </div>
-              <div style="display:flex; gap:10px;">
-                <button type="button" onclick="switchDashboardTab('lessons')" class="btn-primary"
-                  style="width:auto; padding:10px 20px; font-size:12px;">
-                  ▶ Open Lecture Player
-                </button>
-                <button type="button" onclick="switchDashboardTab('assignments')" class="btn-secondary">
-                  Submit Google Drive Assignment 📎
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Card: Quick Actions -->
-          <div>
-            <div class="card-box">
-              <div class="card-box-header">
-                <div class="card-box-title">
-                  <span>⚡</span> Actions & Settings
-                </div>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <button type="button" onclick="switchDashboardTab('assignments')" class="btn-secondary"
-                  style="text-align:left; display:flex; align-items:center; gap:8px;">
-                  <span>📥</span> Paste Google Drive Submission
-                </button>
-                <button type="button" onclick="openProfileModal()" class="btn-secondary"
-                  style="text-align:left; display:flex; align-items:center; gap:8px;">
-                  <span>⚙️</span> Manage Profile & Password
-                </button>
-                <button type="button" onclick="openSupabaseModal()" class="btn-secondary"
-                  style="text-align:left; display:flex; align-items:center; gap:8px;">
-                  <span>🗄️</span> Supabase SQL Schema Migration
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- TAB PANE 2: LESSON MODULES (SAFE VIDEO PLAYER & PLAYLIST) -->
-      <div id="pane-lessons" style="display:none;">
-        <div class="content-grid-2-1">
-
-          <!-- Left: Safe Video Player -->
-          <div>
-            <div class="lesson-player-wrapper">
-              <div class="video-aspect-container" id="video-frame-mount">
-                <!-- Injected safely via generateVideoEmbedHTML -->
-              </div>
-              <div class="lesson-meta-bar">
-                <div>
-                  <div class="lesson-meta-title" id="active-lesson-title">Lecture Video</div>
-                  <div class="lesson-meta-details" id="active-lesson-details">Loading lesson metadata...</div>
-                </div>
-                <div>
-                  <button type="button" onclick="triggerAssignmentForCurrentLesson()" class="btn-primary"
-                    style="width:auto; padding:8px 16px; font-size:12px;">
-                    Submit Assignment 📎
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Syllabus Notes Card -->
-            <div class="card-box">
-              <div class="card-box-header">
-                <div class="card-box-title">
-                  <span>📝</span> Lesson Syllabus & Key Principles
-                </div>
-              </div>
-              <p id="active-lesson-syllabus" style="font-size:13px; color:var(--text-main); line-height:1.6;">
-                Review lecture notes and complete assignment.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Curriculum Playlist -->
-          <div>
-            <div class="card-box">
-              <div class="card-box-header">
-                <div class="card-box-title">
-                  <span>📚</span> Cohort Curriculum
-                </div>
-              </div>
-              <div id="lesson-playlist-container">
-                <!-- Dynamically rendered from lessons table -->
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- TAB PANE 3: ASSIGNMENT SUBMISSIONS (GOOGLE DRIVE LINK) -->
-      <div id="pane-assignments" style="display:none;">
-        <div class="content-grid-2-1">
-
-          <!-- Left: Interactive Submission Form -->
-          <div class="submission-card">
-            <div class="card-box-header">
-              <div class="card-box-title">
-                <span>📎</span> Submit Assignment via Google Drive
-              </div>
-            </div>
-
-            <div class="drive-link-badge">
-              <span>🔒</span> Paste your shared Google Drive or Google Docs URL
-            </div>
-
-            <form id="submission-form" onsubmit="handleAssignmentSubmit(event)" style="margin-top:12px;">
-              <div class="form-group">
-                <label class="form-label" for="sub-lesson-id">Target Lesson Module *</label>
-                <select id="sub-lesson-id" class="form-select" required>
-                  <option value="lsn-01">01. Fundamentals of Arabic Speech (Kalam)</option>
-                  <option value="lsn-02">02. The Signs of Noun Inflection (I'rab & Raf')</option>
-                  <option value="lsn-03">03. Nasb & Jarr Inflection Markers</option>
-                  <option value="lsn-04">04. Advanced Academic Synthesis & TOEFL Structure</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="sub-drive-url">Google Drive Shared Link *</label>
-                <input type="url" id="sub-drive-url" class="form-input" required
-                  placeholder="https://drive.google.com/file/d/...">
-                <span style="font-size:11px; color:var(--text-dim); margin-top:4px; display:block;">Ensure link access
-                  permissions are set to "Anyone with the link can view".</span>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="sub-notes">Student Notes & Reflection</label>
-                <textarea id="sub-notes" class="form-textarea"
-                  placeholder="Explain your derivation notes, questions, or comments..."></textarea>
-              </div>
-
-              <button type="submit" id="btn-submit-assignment" class="btn-primary">
-                Execute .insert() to Submissions Table 🚀
-              </button>
-            </form>
-          </div>
-
-          <!-- Right: Submission History -->
-          <div>
-            <div class="card-box">
-              <div class="card-box-header">
-                <div class="card-box-title">
-                  <span>📋</span> Submission Records
-                </div>
-                <button type="button" onclick="loadSubmissionsTable()" class="btn-secondary"
-                  style="padding:4px 8px; font-size:10px;">
-                  Refresh 🔄
-                </button>
-              </div>
-
-              <div class="table-responsive">
-                <table class="custom-table">
-                  <thead>
-                    <tr>
-                      <th>Lesson</th>
-                      <th>Link / Status</th>
-                      <th>Grade / Feedback</th>
-                    </tr>
-                  </thead>
-                  <tbody id="submissions-tbody">
-                    <!-- Dynamically rendered -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- TAB PANE 4: COHORTS & SIS MANAGEMENT -->
-      <div id="pane-cohorts" style="display:none;">
-        <div class="card-box">
-          <div class="card-box-header">
-            <div>
-              <div class="card-box-title">
-                <span>👥</span> Cohorts Directory
-              </div>
-              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Academic tracks and cohort rosters
-                fetched from Supabase.</p>
-            </div>
-          </div>
-
-          <!-- Cohorts Cards Grid -->
-          <div id="cohorts-cards-grid"
-            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:24px;">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB PANE 5: ACTIVITY LOGS -->
-      <div id="pane-activity" style="display:none;">
-        <div class="card-box">
-          <div class="card-box-header">
-            <div class="card-box-title">
-              <span>📜</span> Security & Activity Audit Trail
-            </div>
-            <button type="button" onclick="loadActivityLogs()" class="btn-secondary"
-              style="padding:4px 8px; font-size:11px;">
-              Refresh Logs 🔄
-            </button>
-          </div>
-
-          <div class="table-responsive">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>Timestamp</th>
-                  <th>User / Email</th>
-                  <th>Action</th>
-                  <th>Details</th>
-                </tr>
-              </thead>
-              <tbody id="activity-logs-tbody">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- ====================================================================
-         4. MODAL DIALOGS
-         ==================================================================== -->
-
-    <!-- Modal A: Supabase Configuration & SQL Schema Migration -->
-    <div id="modal-supabase" class="modal-backdrop">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <h3>🗄️ Supabase Backend Settings</h3>
-          <button class="modal-close-btn" onclick="closeModal('modal-supabase')">✕</button>
-        </div>
-
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
-          Configure your live Supabase Project URL and Anon API Key. All queries run strictly over <strong
-            style="color:var(--primary-hover);">async/await</strong> REST endpoints with 0 live WebSocket overhead.
-        </p>
-
-        <form onsubmit="handleSaveSupabaseConfig(event)">
-          <div class="form-group">
-            <label class="form-label">Supabase Project URL *</label>
-            <input type="url" id="cfg-supabase-url" class="form-input" required
-              placeholder="https://your-project.supabase.co">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Supabase Anon Public API Key *</label>
-            <input type="text" id="cfg-supabase-anon" class="form-input" required
-              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
-          </div>
-
-          <button type="submit" class="btn-primary" style="margin-bottom:16px;">
-            Save Supabase Credentials
-          </button>
-        </form>
-
-        <div class="card-box-title" style="font-size:13px; margin-top:20px; margin-bottom:8px;">
-          <span>📋</span> SQL Migration Code (Paste into Supabase SQL Editor)
-        </div>
-        <div class="code-block" id="sql-preview-block">-- Run supabase_schema.sql to create profiles, cohorts, lessons,
-          submissions, activity_logs tables and RLS policies!</div>
-        <button type="button" onclick="copySqlSchema()" class="btn-secondary" style="width:100%; margin-top:8px;">
-          Copy Schema SQL to Clipboard 📋
-        </button>
-      </div>
-    </div>
-
-    <!-- Modal B: User Profile & Password Management -->
-    <div id="modal-profile" class="modal-backdrop">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <h3>👤 User Profile & Security</h3>
-          <button class="modal-close-btn" onclick="closeModal('modal-profile')">✕</button>
-        </div>
-
-        <form onsubmit="handleSaveProfile(event)">
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input type="text" id="prof-fullname" class="form-input" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Email Address (Read-Only)</label>
-            <input type="email" id="prof-email" class="form-input" disabled style="opacity:0.6;">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Phone / WhatsApp Contact</label>
-            <input type="tel" id="prof-phone" class="form-input" placeholder="+62 812-3456-7890">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Bio / Notes</label>
-            <textarea id="prof-bio" class="form-textarea" rows="2"></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="margin-bottom:16px;">
-            Update Profile Information
-          </button>
-        </form>
-
-        <div style="border-top:1px solid var(--border-color); padding-top:16px;">
-          <h4 style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:8px;">Security & Password
-          </h4>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Need to update your password? Trigger
-            a secure reset link to your email.</p>
-          <button type="button" onclick="triggerPasswordResetFromProfile()" class="btn-secondary" style="width:100%;">
-            Send Password Reset Link to My Email ✉️
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Institutional Footer -->
-    <footer class="portal-footer">
       <div>
-        © 2026 Buana Academy &bull; Powered by PT Buana Studios &bull; Pure HTML, Vanilla CSS & Vanilla JS connected
-        directly to Supabase
+        <div class="text-xs font-extrabold text-slate-900">Signed Out Successfully</div>
+        <div class="text-[11px] text-slate-600">You have been logged out. Thank you for visiting Buana Academy!</div>
       </div>
-    </footer>
-
+    </div>
+    <button onclick="dismissLogoutBanner()"
+      class="text-slate-400 hover:text-slate-700 p-1 text-lg font-bold">&times;</button>
   </div>
 
-  <!-- Load Supabase Auth Service Adapter Script -->
+  <!-- ====================================================================
+       1. TOP ANNOUNCEMENT & UTILITY BAR (WITH PROMINENT THEME TOGGLES)
+       ==================================================================== -->
+  <div style="background: var(--theme-banner-bg); color: var(--theme-banner-text);"
+    class="text-xs py-2 px-4 shadow-sm transition-colors duration-300">
+    <div
+      class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+
+      <div class="flex items-center gap-2 flex-wrap justify-center font-medium">
+        <span
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white/20 text-white border border-white/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+          2026 Academic Cohorts
+        </span>
+        <span class="font-bold tracking-tight">
+          Priority Application Window Open • Online TOAFL Arabic, TOEFL English & Bandung Dojo Pass
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 flex-wrap justify-center font-medium">
+
+        <!-- Interactive Theme Palette Selector Dropdown -->
+        <div
+          class="flex items-center gap-1.5 bg-black/20 hover:bg-black/30 px-2.5 py-1 rounded-xl border border-white/25 text-[11px] transition-all">
+          <span class="text-xs">🎨</span>
+          <span class="font-bold hidden sm:inline opacity-90">Palette:</span>
+          <select id="theme-palette-select" onchange="switchColorTheme(this.value)"
+            class="bg-transparent text-white font-extrabold focus:outline-none cursor-pointer text-[11px] pr-1">
+            <option value="topkode" class="bg-white text-orange-600 font-bold">☀️ Sunlit (TopKode)</option>
+            <option value="topkode-dark" class="bg-stone-900 text-orange-400 font-bold">🌙 Midnight (Warm Dark)</option>
+            <option value="emerald" class="bg-emerald-950 text-emerald-400 font-bold">🌲 Emerald (Sharia)</option>
+            <option value="sapphire" class="bg-blue-950 text-blue-400 font-bold">🌌 Sapphire (Cobalt)</option>
+          </select>
+        </div>
+
+        <span class="opacity-40">|</span>
+
+        <!-- Supabase Status Trigger -->
+        <button type="button" onclick="openSupabaseModal()"
+          class="hover:opacity-100 opacity-90 transition-opacity flex items-center gap-1 text-[11px] bg-black/20 px-2 py-1 rounded-lg border border-white/25"
+          title="Supabase Database Settings">
+          <span id="supabase-status-dot" class="w-2 h-2 rounded-full bg-white inline-block"></span>
+          <span id="supabase-status-label" class="font-bold">Supabase Active</span>
+          <span class="opacity-80">⚙️</span>
+        </button>
+
+        <span class="opacity-40">|</span>
+        <a href="lms.html" class="hover:underline flex items-center gap-1 text-[11px] font-bold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          LMS Demo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       2. MODERN NAVBAR (WITH THEME SWITCHER BUTTON IN NAVBAR)
+       ==================================================================== -->
+  <header style="background: var(--theme-bg-nav); border-color: var(--theme-border-card);"
+    class="sticky top-0 z-50 backdrop-blur-md border-b shadow-xs transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Brand Logo / Holding Endorsement Lockup (Acts as Home) -->
+      <a href="index.html" class="flex items-center gap-3 group select-none"
+        aria-label="Buana Academy by Buana Studios Home">
+        <div
+          class="w-11 h-11 rounded-xl theme-btn-primary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="flex flex-col justify-center -space-y-0.5">
+          <div class="flex items-center tracking-tight">
+            <span style="color: var(--theme-text-heading);"
+              class="font-extrabold tracking-tight text-lg font-sans">BUANA</span>
+            <span class="font-extrabold tracking-tight text-lg font-sans ml-1.5 theme-gradient-text">ACADEMY</span>
+          </div>
+          <div class="flex items-center gap-1 text-[10px] font-semibold tracking-wider">
+            <span class="text-slate-400 font-normal lowercase">by</span>
+            <span
+              class="font-bold text-amber-500 group-hover:text-amber-600 tracking-widest uppercase transition-colors">BUANA
+              STUDIOS</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-bold" style="color: var(--theme-text-main);">
+
+        <a href="#continuum" class="hover:opacity-75 transition-opacity">Continuum</a>
+        <a href="#dojo-bandung" class="hover:opacity-75 transition-opacity">Dojo</a>
+        <a href="#faculty" class="hover:opacity-75 transition-opacity">Faculty</a>
+        <a href="#curriculum" class="hover:opacity-75 transition-opacity">Curriculum</a>
+        <a href="#pricing" class="hover:opacity-75 transition-opacity">Tuition</a>
+        <a href="#faq" class="hover:opacity-75 transition-opacity">FAQ</a>
+      </nav>
+
+      <!-- Header Actions: Theme Switcher + Auth Buttons -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+
+        <!-- 4-Theme Quick Toggle Bar in Navbar (Desktop) -->
+        <div class="hidden md:flex items-center gap-1 p-1 rounded-xl theme-card text-xs">
+          <button type="button" onclick="switchColorTheme('topkode')" id="theme-btn-topkode"
+            class="px-2 py-1 rounded-lg font-bold text-[11px] transition-all" title="TopKode Sunlit (Bright)">
+            ☀️
+          </button>
+          <button type="button" onclick="switchColorTheme('topkode-dark')" id="theme-btn-topkode-dark"
+            class="px-2 py-1 rounded-lg font-bold text-[11px] transition-all" title="TopKode Midnight (Warm Dark)">
+            🌙
+          </button>
+          <button type="button" onclick="switchColorTheme('emerald')" id="theme-btn-emerald"
+            class="px-2 py-1 rounded-lg font-bold text-[11px] transition-all" title="Emerald Classic (Sharia)">
+            🌲
+          </button>
+          <button type="button" onclick="switchColorTheme('sapphire')" id="theme-btn-sapphire"
+            class="px-2 py-1 rounded-lg font-bold text-[11px] transition-all" title="Royal Sapphire (Cobalt)">
+            🌌
+          </button>
+        </div>
+
+        <!-- LOGGED-IN CONTROLS -->
+        <div id="nav-logged-in-box" class="hidden items-center gap-2 sm:gap-3">
+          <span id="nav-role-pill" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full theme-badge">
+            Student
+          </span>
+
+          <a id="nav-portal-btn" href="pages/portal-dashboard.html"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-secondary shadow-xs">
+            <div id="nav-avatar-icon"
+              class="w-5 h-5 rounded-full theme-btn-primary flex items-center justify-center text-[10px] font-black text-white">
+              Z</div>
+            <span id="nav-user-fullname" class="max-w-[120px] truncate">Portal Access</span>
+            <span>→</span>
+          </a>
+
+          <button type="button" onclick="handleNavbarSignOut()"
+            class="p-2 rounded-xl theme-btn-secondary text-slate-500 hover:text-rose-600 transition-colors"
+            title="Sign Out">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- LOGGED-OUT CONTROLS -->
+        <div id="nav-logged-out-box" class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="openFastAuthModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold theme-btn-secondary">
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Sign In</span>
+          </button>
+
+          <a href="#active-cohorts"
+            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-black theme-btn-primary border border-white/20">
+            <span>Enroll Now</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-nav-toggle" class="lg:hidden p-2 rounded-xl theme-btn-secondary"
+          aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t theme-card px-6 py-5 space-y-4 shadow-xl">
+      <!-- Mobile Theme Selector -->
+      <div class="pb-3 border-b border-slate-200/40">
+        <label class="block text-[11px] font-bold text-slate-500 mb-2">Select Theme Palette:</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="switchColorTheme('topkode')"
+            class="py-2 px-3 rounded-xl border text-xs font-bold text-left bg-orange-50 text-orange-700 border-orange-200">
+            ☀️ Sunlit (Bright)
+          </button>
+          <button onclick="switchColorTheme('topkode-dark')"
+            class="py-2 px-3 rounded-xl border text-xs font-bold text-left bg-stone-900 text-orange-400 border-stone-700">
+            🌙 Midnight (Dark)
+          </button>
+          <button onclick="switchColorTheme('emerald')"
+            class="py-2 px-3 rounded-xl border text-xs font-bold text-left bg-emerald-900 text-emerald-300 border-emerald-700">
+            🌲 Emerald (Sharia)
+          </button>
+          <button onclick="switchColorTheme('sapphire')"
+            class="py-2 px-3 rounded-xl border text-xs font-bold text-left bg-blue-900 text-blue-300 border-blue-700">
+            🌌 Sapphire (Cobalt)
+          </button>
+        </div>
+      </div>
+
+      <a href="#active-cohorts" class="block font-bold hover:opacity-80">Active Tracks</a>
+      <a href="#continuum" class="block font-bold hover:opacity-80">The Academic Continuum</a>
+      <a href="#dojo-bandung" class="block font-bold hover:opacity-80">Buana Combat Arts (Dojo)</a>
+      <a href="#faculty" class="block font-bold hover:opacity-80">Faculty & Scholars</a>
+      <a href="#curriculum" class="block font-bold hover:opacity-80">Curriculum Roadmap</a>
+      <a href="#pricing" class="block font-bold hover:opacity-80">Pricing & Tuition</a>
+      <a href="#faq" class="block font-bold hover:opacity-80">FAQ</a>
+
+      <div class="pt-4 border-t border-slate-200/40">
+        <a href="pages/login.html"
+          class="w-full py-2.5 rounded-xl text-center font-bold text-xs theme-btn-secondary block">
+          Open Dedicated Login Portal ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       3. HERO SECTION (DYNAMICALLY THEMED)
+       ==================================================================== -->
+  <section id="hero" style="background: var(--theme-hero-glow);"
+    class="relative pt-12 pb-24 overflow-hidden transition-all duration-300">
+
+    <!-- Authenticated User Spotlight Banner -->
+    <div id="hero-auth-welcome" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+      <div class="theme-card rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl theme-badge flex items-center justify-center font-black text-base">
+            🎓
+          </div>
+          <div>
+            <div class="text-xs font-extrabold flex items-center gap-2" style="color: var(--theme-text-heading);">
+              <span>Active Session:</span>
+              <span id="hero-user-name" class="theme-gradient-text font-black">Zayd Al-Harithi</span>
+              <span id="hero-user-role-badge"
+                class="px-2 py-0.2 rounded-full theme-badge text-[10px] uppercase font-black">STUDENT</span>
+            </div>
+            <div class="text-[11px] opacity-75">Your personalized learning cockpit, assignments, and test rooms are
+              active.</div>
+          </div>
+        </div>
+        <a id="hero-portal-link" href="pages/portal-dashboard.html"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-black theme-btn-primary">
+          Launch Dashboard →
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+
+          <!-- Pillar Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full theme-badge text-xs font-extrabold tracking-wide uppercase shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+            INTEGRATED INTELLECT, SACRED WISDOM & MARTIAL DISCIPLINE
+          </div>
+
+          <!-- Main Title -->
+          <h1 style="color: var(--theme-text-heading);"
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Rooted in Classical Wisdom.<br>
+            <span class="theme-gradient-text">Engineered for Modern Mastery.</span>
+          </h1>
+
+          <!-- Arabic Principle Quote (Callout) -->
+          <div
+            style="background: var(--theme-hadith-bg); border: 1px solid var(--theme-hadith-border); color: var(--theme-hadith-text);"
+            class="rounded-2xl py-3.5 px-6 inline-block shadow-xs transition-colors">
+            <div class="font-quran text-lg sm:text-2xl font-bold tracking-wide">
+              « الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ »
+            </div>
+            <div class="text-[11px] font-bold mt-1 uppercase tracking-wider opacity-90">
+              — The Strong Believer is Better and More Beloved to Allah
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium"
+            style="color: var(--theme-text-main);">
+            A premier hybrid academy uniting classical Arabic fluency (<strong>TOAFL</strong>), academic English for
+            international scholarship & tech (<strong>TOEFL</strong>), authentic Sharia, software engineering, and
+            disciplined martial arts (<strong>BJJ & Aikido</strong>).
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#active-cohorts"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-sm font-black theme-btn-primary border border-white/20">
+              Explore Active Tracks
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <button type="button" onclick="openFastAuthModal()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-bold theme-btn-secondary shadow-xs">
+              <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              Student Portal Access
+            </button>
+          </div>
+
+          <!-- Value Pill Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200/40 text-xs font-bold">
+            <div class="flex items-center gap-2 theme-card px-3 py-2 rounded-xl">
+              <span class="text-purple-500 font-black">ض</span>
+              <span>TOAFL Arabic</span>
+            </div>
+            <div class="flex items-center gap-2 theme-card px-3 py-2 rounded-xl">
+              <span class="text-blue-500 font-black">EN</span>
+              <span>TOEFL English</span>
+            </div>
+            <div class="flex items-center gap-2 theme-card px-3 py-2 rounded-xl">
+              <span>🥋</span>
+              <span>Bandung Dojo</span>
+            </div>
+            <div class="flex items-center gap-2 theme-card px-3 py-2 rounded-xl">
+              <span>📜</span>
+              <span>Verified Diploma</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Visual Hub -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md theme-card rounded-3xl p-6 shadow-2xl">
+
+            <!-- Header of card -->
+            <div class="flex items-center justify-between border-b border-slate-200/30 pb-4 mb-5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+                <span class="text-xs font-black uppercase tracking-wider"
+                  style="color: var(--theme-text-heading);">Active Academy Portal</span>
+              </div>
+              <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full theme-badge">
+                Hybrid Cohort 2026
+              </span>
+            </div>
+
+            <!-- 3-Pillar Interactive Visual Showcase -->
+            <div class="space-y-3">
+
+              <!-- Track 1: TOAFL Arabic -->
+              <a href="pages/toafl/index.html"
+                class="block p-3.5 rounded-2xl theme-card hover:scale-[1.02] transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-7 h-7 rounded-xl bg-purple-600 text-white font-extrabold text-xs flex items-center justify-center font-arabic">ض</span>
+                    <span class="text-xs font-bold group-hover:text-purple-600 transition-colors"
+                      style="color: var(--theme-text-heading);">TOAFL Arabic Intensive</span>
+                  </div>
+                  <span class="text-[10px] font-black text-purple-600 bg-purple-500/15 px-2 py-0.5 rounded-full">Online
+                    • 600 Scale ↗</span>
+                </div>
+                <p class="text-[11px] opacity-75 line-clamp-1">
+                  Morphology (Shorof), Nahwu syntax & Kitab Gundul reading halaqah.
+                </p>
+              </a>
+
+              <!-- Track 2: TOEFL Academic English -->
+              <a href="pages/toefl/index.html"
+                class="block p-3.5 rounded-2xl theme-card hover:scale-[1.02] transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-7 h-7 rounded-xl bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center">EN</span>
+                    <span class="text-xs font-bold group-hover:text-blue-600 transition-colors"
+                      style="color: var(--theme-text-heading);">TOEFL Academic English</span>
+                  </div>
+                  <span class="text-[10px] font-black text-blue-600 bg-blue-500/15 px-2 py-0.5 rounded-full">Online •
+                    120 Scale ↗</span>
+                </div>
+                <p class="text-[11px] opacity-75 line-clamp-1">
+                  Islamic studies terminology, scholarly syntax & academic discourse.
+                </p>
+              </a>
+
+              <!-- Track 3: Combat Arts Dojo -->
+              <a href="#dojo-bandung"
+                class="block p-3.5 rounded-2xl theme-card hover:scale-[1.02] transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-7 h-7 rounded-xl bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center">🥋</span>
+                    <span class="text-xs font-bold group-hover:text-amber-600 transition-colors"
+                      style="color: var(--theme-text-heading);">Buana Combat Arts Club</span>
+                  </div>
+                  <span class="text-[10px] font-black text-amber-600 bg-amber-500/15 px-2 py-0.5 rounded-full">Offline •
+                    Bandung</span>
+                </div>
+                <p class="text-[11px] opacity-75 line-clamp-1">
+                  Brazilian Jiu-Jitsu (BJJ) ground defense + Aikido ukemi break-falls.
+                </p>
+              </a>
+
+              <!-- Hybrid Pass Badge -->
+              <div class="p-3.5 rounded-2xl theme-btn-primary flex items-center justify-between shadow-md">
+                <div>
+                  <div class="text-[11px] font-black text-white">The Al-Qawiyy Hybrid Pass</div>
+                  <div class="text-[9px] text-white/80">Arabic & English Online + Bandung Dojo Access</div>
+                </div>
+                <span class="text-xs font-black bg-white text-slate-900 px-2.5 py-1 rounded-xl shadow-xs">Rp
+                  550k/mo</span>
+              </div>
+
+            </div>
+
+            <!-- Card Bottom Live Stats -->
+            <div
+              class="mt-4 pt-3.5 border-t border-slate-200/30 flex items-center justify-between text-xs font-bold opacity-90">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>120+ Active Scholars</span>
+              </div>
+              <a href="lms.html" class="theme-gradient-text flex items-center gap-1 font-black">
+                Enter LMS Demo →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4. ACTIVE ENROLLMENT TRACKS (THE 3 CORE LIVE OFFERINGS)
+       ==================================================================== -->
+  <section id="active-cohorts" style="background: var(--theme-bg-section-alt); border-color: var(--theme-border-card);"
+    class="py-20 border-y relative transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Active Live Cohorts
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Three Focused Tracks. Zero Compromise.
+        </h2>
+        <p class="text-sm sm:text-base font-medium opacity-80" style="color: var(--theme-text-main);">
+          Choose specialized online language immersion (Arabic or Academic English) or step onto the physical tatami
+          mats at our Bandung Dojo.
+        </p>
+      </div>
+
+      <!-- 3-Card Responsive Grid -->
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- CARD 1: TOAFL Arabic Intensive (Online) -->
+        <div class="theme-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-500/15 text-purple-700 border border-purple-300/40 uppercase tracking-wide">
+                ONLINE • GLOBAL
+              </span>
+              <span class="text-xs font-bold opacity-60">1-Year</span>
+            </div>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-300 text-purple-700 flex items-center justify-center font-arabic text-2xl font-bold shadow-xs">
+                ض
+              </div>
+              <div>
+                <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">TOAFL Arabic Intensive</h3>
+                <span class="text-[11px] font-bold text-purple-600">Nahwu, Shorof & Kitab Gundul</span>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed mb-5 font-medium opacity-80">
+              Master classical grammar mechanics to read traditional unvocalized texts, grasp Quranic linguistic
+              nuances, and earn a verified 600-point TOAFL benchmark.
+            </p>
+
+            <ul class="space-y-2.5 mb-6 text-xs font-medium opacity-90">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-purple-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Core:</strong> Ajrumiyyah syntax & Bina al-Af'al morphology.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-purple-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Live Halaqah:</strong> 2x weekly Zoom coaching.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-purple-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Testing Lab:</strong> Interactive TOAFL test room.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="pt-5 border-t border-slate-200/30 flex items-baseline justify-between mb-4">
+              <div>
+                <span style="color: var(--theme-text-heading);" class="text-2xl font-black">Rp 350.000</span>
+                <span class="text-[11px] opacity-60 font-bold"> / mo ($25)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="pages/toafl/index.html"
+                class="py-2.5 rounded-xl font-bold text-xs theme-btn-secondary text-center">
+                Launch Hub ↗
+              </a>
+              <button onclick="openEnrollModal('TOAFL Arabic Intensive', 'Rp 350.000/mo')"
+                class="py-2.5 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-700 shadow-md transition-all text-center">
+                Enroll
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: TOEFL Academic English (Online) -->
+        <div class="theme-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-blue-500/15 text-blue-700 border border-blue-300/40 uppercase tracking-wide">
+                ONLINE • GLOBAL
+              </span>
+              <span class="text-xs font-bold opacity-60">1-Year</span>
+            </div>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-300 text-blue-700 flex items-center justify-center font-extrabold text-lg shadow-xs">
+                EN
+              </div>
+              <div>
+                <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">TOEFL Academic English</h3>
+                <span class="text-[11px] font-bold text-blue-600">Islamic Studies & Tech Discourse</span>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed mb-5 font-medium opacity-80">
+              Equip yourself with standardized academic English to articulate theological concepts, translate Sharia
+              literature, write research papers, and communicate internationally.
+            </p>
+
+            <ul class="space-y-2.5 mb-6 text-xs font-medium opacity-90">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Theological Lexicon:</strong> Scholarly terminology & nuance.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Live Workshop:</strong> Academic writing & synthesis.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Testing Lab:</strong> Reading, Listening, Speaking & Writing.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="pt-5 border-t border-slate-200/30 flex items-baseline justify-between mb-4">
+              <div>
+                <span style="color: var(--theme-text-heading);" class="text-2xl font-black">Rp 350.000</span>
+                <span class="text-[11px] opacity-60 font-bold"> / mo ($25)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="pages/toefl/index.html"
+                class="py-2.5 rounded-xl font-bold text-xs theme-btn-secondary text-center">
+                Launch Hub ↗
+              </a>
+              <button onclick="openEnrollModal('TOEFL Academic English Intensive', 'Rp 350.000/mo')"
+                class="py-2.5 rounded-xl font-black text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-all text-center">
+                Enroll
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Buana Combat Arts Club (Offline Dojo) -->
+        <div class="theme-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/15 text-amber-800 border border-amber-300/40 uppercase tracking-wide">
+                OFFLINE • BANDUNG
+              </span>
+              <span class="text-xs font-bold opacity-60">Dojo Mat</span>
+            </div>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center text-2xl shadow-xs">
+                🥋
+              </div>
+              <div>
+                <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">Buana Combat Arts</h3>
+                <span class="text-[11px] font-bold text-amber-600">BJJ Grappling & Aikido Ukemi</span>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed mb-5 font-medium opacity-80">
+              Physical vitality and martial composure. Train in leverage-based ground control (BJJ) and safe break-falls
+              (Aikido) in an ego-free brotherhood.
+            </p>
+
+            <ul class="space-y-2.5 mb-6 text-xs font-medium opacity-90">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>BJJ Ground Control:</strong> Positional dominance & escapes.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Aikido Ukemi:</strong> Force redirection & joint safety.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><strong>Conditioning:</strong> Functional strength & sunnah ethics.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="pt-5 border-t border-slate-200/30 flex items-baseline justify-between mb-4">
+              <div>
+                <span style="color: var(--theme-text-heading);" class="text-2xl font-black">Rp 250.000</span>
+                <span class="text-[11px] opacity-60 font-bold"> / month</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="#dojo-bandung" class="py-2.5 rounded-xl font-bold text-xs theme-btn-secondary text-center">
+                Dojo Info ↗
+              </a>
+              <button onclick="openEnrollModal('Buana Combat Arts (Dojo Bandung)', 'Rp 250.000/mo')"
+                class="py-2.5 rounded-xl font-black text-xs text-white bg-amber-600 hover:bg-amber-700 shadow-md transition-all text-center">
+                Dojo Pass
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Featured Banner: Al-Qawiyy Hybrid Pass -->
+      <div class="mt-12 theme-card rounded-3xl p-8 shadow-xl relative overflow-hidden border-2">
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-badge text-xs font-black uppercase">
+              ★ The Al-Qawiyy Trifecta Hybrid Pass
+            </div>
+            <h3 style="color: var(--theme-text-heading);" class="text-2xl sm:text-3xl font-extrabold">
+              Online TOAFL Arabic + TOEFL English + Bandung Dojo
+            </h3>
+            <p class="text-sm max-w-2xl font-medium opacity-80">
+              Gain complete bilingual scholarly literacy in classical Arabic and academic English while training on the
+              mats every weekend at the Bandung Dojo.
+            </p>
+          </div>
+          <div class="md:col-span-4 text-center md:text-right space-y-3">
+            <div>
+              <span class="text-xs opacity-50 line-through font-bold">Rp 950.000</span>
+              <div class="text-3xl sm:text-4xl font-black theme-gradient-text">Rp 750.000<span
+                  class="text-xs opacity-75 font-bold">/mo</span></div>
+            </div>
+            <button onclick="openEnrollModal('The Al-Qawiyy Trifecta Hybrid Pass', 'Rp 750.000/mo')"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-black text-sm theme-btn-primary border border-white/20">
+              Claim Trifecta Pass
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       5. THE ACADEMIC CONTINUUM (PAUD TO HIGHER ED ROADMAP)
+       ==================================================================== -->
+  <section id="continuum" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Educational Trajectory
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          The Buana Academic Continuum
+        </h2>
+        <p class="text-sm sm:text-base font-medium opacity-80">
+          From early childhood foundation to higher institute mastery: Integrating sacred knowledge, bilingual
+          proficiency (TOAFL & TOEFL), software craft, and martial discipline.
+        </p>
+      </div>
+
+      <!-- 4-Stage Progressive Continuum Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Stage 1: Buana Junior -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl theme-badge font-black text-sm flex items-center justify-center mb-4">
+              01
+            </div>
+            <span class="text-xs font-extrabold text-orange-600 uppercase tracking-wider">PAUD & SD Level</span>
+            <h4 style="color: var(--theme-text-heading);" class="text-lg font-extrabold mt-1 mb-3">Buana Junior</h4>
+            <p class="text-xs leading-relaxed mb-4 font-medium opacity-75">
+              Cultivating foundational Islamic Adab, Quranic phonetics (Tahsin & Hifz), algorithmic thinking puzzles,
+              and early motor coordination.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/30 text-[11px] font-bold opacity-80">
+            <span class="font-extrabold theme-gradient-text">• Core:</span> Adab, Tahsin, STEM Basics
+          </div>
+        </div>
+
+        <!-- Stage 2: Buana Secondary -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 font-black text-sm flex items-center justify-center mb-4 border border-blue-300/40">
+              02
+            </div>
+            <span class="text-xs font-extrabold text-blue-600 uppercase tracking-wider">SMP & SMA Level</span>
+            <h4 style="color: var(--theme-text-heading);" class="text-lg font-extrabold mt-1 mb-3">Buana Secondary</h4>
+            <p class="text-xs leading-relaxed mb-4 font-medium opacity-75">
+              Rigorous classical Arabic grammar (Nahwu/Shorof), academic English writing, basic software engineering,
+              and disciplined martial arts.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/30 text-[11px] font-bold opacity-80">
+            <span class="font-extrabold text-blue-600">• Core:</span> Kitab Gundul, TOEFL Prep, BJJ
+          </div>
+        </div>
+
+        <!-- Stage 3: Institute & Cohorts -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 font-black text-sm flex items-center justify-center mb-4 border border-purple-300/40">
+              03
+            </div>
+            <span class="text-xs font-extrabold text-purple-600 uppercase tracking-wider">Diploma & Professional</span>
+            <h4 style="color: var(--theme-text-heading);" class="text-lg font-extrabold mt-1 mb-3">Buana Institute</h4>
+            <p class="text-xs leading-relaxed mb-4 font-medium opacity-75">
+              Specialized 4-semester tracks in classical Sharia jurisprudence, advanced TOAFL mastery (600 Scale),
+              modern cloud engineering, and combat coaching.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/30 text-[11px] font-bold opacity-80">
+            <span class="font-extrabold text-purple-600">• Core:</span> Fiqh, TOAFL 600, AI Engineering
+          </div>
+        </div>
+
+        <!-- Stage 4: Fellowship & Research -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 font-black text-sm flex items-center justify-center mb-4 border border-amber-300/40">
+              04
+            </div>
+            <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">Scholarly Fellowship</span>
+            <h4 style="color: var(--theme-text-heading);" class="text-lg font-extrabold mt-1 mb-3">Scholar-Warrior Guild
+            </h4>
+            <p class="text-xs leading-relaxed mb-4 font-medium opacity-75">
+              High-impact research translations, open-source technology incubations, authentic manuscript preservation,
+              and international leadership.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/30 text-[11px] font-bold opacity-80">
+            <span class="font-extrabold text-amber-600">• Core:</span> Research, Translations, Mentorship
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       6. BANDUNG DOJO EXPERIENCE
+       ==================================================================== -->
+  <section id="dojo-bandung" style="background: var(--theme-bg-section-alt); border-color: var(--theme-border-card);"
+    class="py-24 border-t relative transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+            Bandung Offline Dojo
+          </span>
+          <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            The Tatami Mat: Brotherhood, Leverage & Martial Composure
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed font-medium opacity-80">
+            Intellectual rigor must be anchored by physical vitality. The Buana Combat Arts Club trains in Bandung with
+            a pure focus on self-defense, leverage-based control (Brazilian Jiu-Jitsu), and fluid redirection (Aikido).
+          </p>
+
+          <div class="space-y-3 text-xs font-medium">
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl theme-card">
+              <span class="text-xl">🥋</span>
+              <div>
+                <strong style="color: var(--theme-text-heading);">Brazilian Jiu-Jitsu (BJJ Ground Mastery):</strong>
+                <p class="opacity-75 mt-0.5">Learn guard retention, positional dominance, sweeps, and safe submission
+                  defense without brute strength.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl theme-card">
+              <span class="text-xl">⚡</span>
+              <div>
+                <strong style="color: var(--theme-text-heading);">Aikido Ukemi & Joint Redirection:</strong>
+                <p class="opacity-75 mt-0.5">Master dynamic break-falls, rolling ukemi, off-balancing, and joint locks
+                  with zero ego.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl theme-card">
+              <span class="text-xl">🤝</span>
+              <div>
+                <strong style="color: var(--theme-text-heading);">The Scholar-Warrior Code:</strong>
+                <p class="opacity-75 mt-0.5">No reckless aggression. Respect for the mat, coaches, and training partners
+                  under Islamic etiquette.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="openEnrollModal('Buana Combat Arts Dojo Pass', 'Rp 250.000/mo')"
+              class="px-8 py-3.5 rounded-xl font-black text-xs text-white bg-amber-600 hover:bg-amber-700 shadow-md transition-all">
+              Claim Bandung Dojo Pass 🥋
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="theme-card rounded-3xl p-8 shadow-xl space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200/30 pb-4">
+              <h3 style="color: var(--theme-text-heading);" class="text-base font-black flex items-center gap-2">
+                <span>📍</span> Bandung Tatami Mat Schedule
+              </h3>
+              <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full theme-badge">
+                Open for 2026
+              </span>
+            </div>
+
+            <div class="space-y-4 text-xs">
+              <div class="p-4 rounded-2xl theme-card">
+                <div class="flex items-center justify-between font-bold mb-1" style="color: var(--theme-text-heading);">
+                  <span>Saturday Morning • 08:00 - 10:00 WIB</span>
+                  <span class="theme-gradient-text font-extrabold">BJJ Fundamentals</span>
+                </div>
+                <p class="opacity-75 text-[11px] font-medium">Guard passes, closed guard mechanics, side control
+                  escapes, and positional rolling drills.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl theme-card">
+                <div class="flex items-center justify-between font-bold mb-1" style="color: var(--theme-text-heading);">
+                  <span>Sunday Afternoon • 16:00 - 18:00 WIB</span>
+                  <span class="text-blue-600 font-extrabold">Aikido & Ukemi</span>
+                </div>
+                <p class="opacity-75 text-[11px] font-medium">Break-fall safety on hard floors, wrist locks (Kote
+                  Gaeshi), balance breaking, and conditioning.</p>
+              </div>
+            </div>
+
+            <div
+              style="background: var(--theme-hadith-bg); border: 1px solid var(--theme-hadith-border); color: var(--theme-hadith-text);"
+              class="p-4 rounded-2xl text-[11px] font-medium">
+              <strong>Location:</strong> Buana Arts & Dojo Complex, Jl. Buana Sharia No. 12, Bandung, West Java. Clean
+              shower facilities & prayer hall available.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       7. FACULTY & SCHOLARS
+       ==================================================================== -->
+  <section id="faculty" class="py-24 border-t border-slate-200/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Scholarly Faculty
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Mentored by Authentic Scholars & Practicing Masters
+        </h2>
+        <p class="text-sm sm:text-base font-medium opacity-80">
+          Our teachers hold traditional classical sanad certifications alongside real-world academic & engineering
+          leadership.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Faculty 1 -->
+        <div class="theme-card rounded-3xl p-6 text-center space-y-3 shadow-sm">
+          <div
+            class="w-20 h-20 rounded-2xl bg-purple-500/15 border-2 border-purple-300 text-purple-700 mx-auto flex items-center justify-center font-arabic text-3xl font-bold shadow-xs">
+            ف
+          </div>
+          <div>
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-extrabold">Ust. Farhan Iskandar, Lc.
+            </h4>
+            <div class="text-[11px] text-purple-600 font-bold">Dean of Arabic & Sharia</div>
+          </div>
+          <p class="text-xs leading-relaxed font-medium opacity-75">
+            Al-Azhar University Graduate. 12+ years teaching Matan Ajrumiyyah, Shorof, and Usul Fiqh to international
+            scholars.
+          </p>
+        </div>
+
+        <!-- Faculty 2 -->
+        <div class="theme-card rounded-3xl p-6 text-center space-y-3 shadow-sm">
+          <div
+            class="w-20 h-20 rounded-2xl bg-blue-500/15 border-2 border-blue-300 text-blue-700 mx-auto flex items-center justify-center font-black text-xl shadow-xs">
+            TB
+          </div>
+          <div>
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-extrabold">Dr. Tariq Al-Banna</h4>
+            <div class="text-[11px] text-blue-600 font-bold">Director of Academic English</div>
+          </div>
+          <p class="text-xs leading-relaxed font-medium opacity-75">
+            Ph.D. in Applied Linguistics. Expert in TOEFL iBT synthesis essays, research rhetoric, and theological
+            translation.
+          </p>
+        </div>
+
+        <!-- Faculty 3 -->
+        <div class="theme-card rounded-3xl p-6 text-center space-y-3 shadow-sm">
+          <div
+            class="w-20 h-20 rounded-2xl bg-amber-500/15 border-2 border-amber-300 text-amber-700 mx-auto flex items-center justify-center text-3xl shadow-xs">
+            🥋
+          </div>
+          <div>
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-extrabold">Sensei Sakti / Kenjiro</h4>
+            <div class="text-[11px] text-amber-600 font-bold">Head of Combat Arts Dojo</div>
+          </div>
+          <p class="text-xs leading-relaxed font-medium opacity-75">
+            Black Belt BJJ Practitioner & Aikido Yundansha. Dedicated to cultivating disciplined physical resilience and
+            mutual respect.
+          </p>
+        </div>
+
+        <!-- Faculty 4 -->
+        <div class="theme-card rounded-3xl p-6 text-center space-y-3 shadow-sm">
+          <div
+            class="w-20 h-20 rounded-2xl bg-orange-500/15 border-2 border-orange-300 text-orange-700 mx-auto flex items-center justify-center font-arabic text-3xl font-bold shadow-xs">
+            ع
+          </div>
+          <div>
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-extrabold">Ustdz. Aisha Al-Fassi</h4>
+            <div class="text-[11px] text-orange-600 font-bold">Classical Rhetoric & Balaghah</div>
+          </div>
+          <p class="text-xs leading-relaxed font-medium opacity-75">
+            Master in Arabic Literature. Specialist in Quranic eloquence, figurative semantics, and classical poetry
+            analysis.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       8. CURRICULUM ROADMAP (INTERACTIVE SEMESTERS)
+       ==================================================================== -->
+  <section id="curriculum" style="background: var(--theme-bg-section-alt); border-color: var(--theme-border-card);"
+    class="py-24 border-t transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Structured Syllabi
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Four Semesters. Complete Mastery.
+        </h2>
+        <p class="text-sm sm:text-base font-medium opacity-80">
+          A systematic journey from fundamental phonetics and grammar syntax to advanced scholarly analysis and martial
+          mastery.
+        </p>
+      </div>
+
+      <!-- Semester Tabs Navigation -->
+      <div class="flex justify-center gap-2 mb-10 flex-wrap">
+        <button onclick="switchSemesterTab(1)" id="sem-btn-1"
+          class="px-5 py-2.5 rounded-xl font-black text-xs theme-btn-primary border border-white/20 shadow-md transition-all">
+          Semester 1: Foundations
+        </button>
+        <button onclick="switchSemesterTab(2)" id="sem-btn-2"
+          class="px-5 py-2.5 rounded-xl font-black text-xs theme-btn-secondary transition-all">
+          Semester 2: Syntax & Synthesis
+        </button>
+        <button onclick="switchSemesterTab(3)" id="sem-btn-3"
+          class="px-5 py-2.5 rounded-xl font-black text-xs theme-btn-secondary transition-all">
+          Semester 3: Texts & Translation
+        </button>
+        <button onclick="switchSemesterTab(4)" id="sem-btn-4"
+          class="px-5 py-2.5 rounded-xl font-black text-xs theme-btn-secondary transition-all">
+          Semester 4: Capstone & Diploma
+        </button>
+      </div>
+
+      <!-- Semester Tab Panes -->
+      <div id="sem-pane-container" class="max-w-4xl mx-auto">
+
+        <!-- PANE 1 -->
+        <div id="sem-pane-1" class="theme-card rounded-3xl p-8 shadow-xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-200/30 pb-4">
+            <div>
+              <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">Semester 1: Fundamental
+                Linguistics & Conditioning</h3>
+              <p class="text-xs opacity-75 mt-1 font-medium">Core grammatical mechanics and martial movement basics.</p>
+            </div>
+            <span class="text-xs font-black px-3 py-1 rounded-full theme-badge">Months 1-3</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-purple-600 font-bold">TOAFL Arabic 101:</strong>
+              <p class="opacity-75 font-medium">Ism, Fi'il, Harf classification, Matan Al-Ajrumiyyah fundamentals &
+                singular/plural markers.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-blue-600 font-bold">TOEFL English 101:</strong>
+              <p class="opacity-75 font-medium">Academic paragraph syntax, transitional signposts, and theological
+                lexicon enrichment.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-amber-600 font-bold">Bandung Combat Arts 101:</strong>
+              <p class="opacity-75 font-medium">Safe break-falls (Mae/Ushiro Ukemi), guard retention drills, and
+                postural balance.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="theme-gradient-text font-bold">Islamic Ethics & Adab:</strong>
+              <p class="opacity-75 font-medium">Student adab, sincerity (Ikhlas), and prophetic physical conditioning
+                ideals.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2 -->
+        <div id="sem-pane-2" class="hidden theme-card rounded-3xl p-8 shadow-xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-200/30 pb-4">
+            <div>
+              <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">Semester 2: Intermediate
+                Syntax & Dynamic Leverage</h3>
+              <p class="text-xs opacity-75 mt-1 font-medium">Expanding vocabulary and applied grappling control.</p>
+            </div>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-blue-500/15 text-blue-600">Months 4-6</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-purple-600 font-bold">TOAFL Arabic 201:</strong>
+              <p class="opacity-75 font-medium">I'rab inflection systems, Mansubat structures, and basic Kitab reading
+                halaqah.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-blue-600 font-bold">TOEFL English 201:</strong>
+              <p class="opacity-75 font-medium">Integrated reading-listening synthesis essays and academic lecture
+                note-taking.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-amber-600 font-bold">Bandung Combat Arts 201:</strong>
+              <p class="opacity-75 font-medium">Side-control escapes, kimura/guillotine defense, and Aikido wrist locks
+                (Kote Gaeshi).</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="theme-gradient-text font-bold">Classical Hadith Texts:</strong>
+              <p class="opacity-75 font-medium">Analysis of 40 Hadith An-Nawawi in original Arabic with English
+                synthesis.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3 -->
+        <div id="sem-pane-3" class="hidden theme-card rounded-3xl p-8 shadow-xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-200/30 pb-4">
+            <div>
+              <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">Semester 3: Advanced Texts,
+                Discourse & Fluid Ukemi</h3>
+              <p class="text-xs opacity-75 mt-1 font-medium">Direct manuscript reading and flowing sparring.</p>
+            </div>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-purple-500/15 text-purple-600">Months 7-9</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-purple-600 font-bold">TOAFL Arabic 301:</strong>
+              <p class="opacity-75 font-medium">Mutammimah grammar, unvocalized Sharia texts reading, and Balaghah
+                rhetoric.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-blue-600 font-bold">TOEFL English 301:</strong>
+              <p class="opacity-75 font-medium">Academic debate simulation, scholarly translation, and timed 120-scale
+                mock testing.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-amber-600 font-bold">Bandung Combat Arts 301:</strong>
+              <p class="opacity-75 font-medium">Back-take mastery, open-mat continuous positional rolling, and dynamic
+                flow throws.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="theme-gradient-text font-bold">Software Craft / Tech:</strong>
+              <p class="opacity-75 font-medium">Building Islamic digital tools with TypeScript, Supabase, and modern web
+                frameworks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 4 -->
+        <div id="sem-pane-4" class="hidden theme-card rounded-3xl p-8 shadow-xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-200/30 pb-4">
+            <div>
+              <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold">Semester 4: Capstone Thesis,
+                Evaluation & Verified Diploma</h3>
+              <p class="text-xs opacity-75 mt-1 font-medium">Final evaluations, standardized testing, and diploma
+                verification.</p>
+            </div>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-amber-500/15 text-amber-600">Months 10-12</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-purple-600 font-bold">TOAFL 600-Scale Examination:</strong>
+              <p class="opacity-75 font-medium">Official comprehensive standardized Arabic examination and transcript
+                generation.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-blue-600 font-bold">TOEFL 120-Scale Capstone:</strong>
+              <p class="opacity-75 font-medium">Full 4-section academic English benchmark evaluation and thesis
+                presentation.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="text-amber-600 font-bold">Combat Arts Grading Mat:</strong>
+              <p class="opacity-75 font-medium">Iron-man rolling gauntlet, technical escape grading, and dojo
+                certificate.</p>
+            </div>
+            <div class="p-4 rounded-2xl theme-card space-y-1">
+              <strong class="theme-gradient-text font-bold">Buana Studios Diploma:</strong>
+              <p class="opacity-75 font-medium">Issued authenticated digital and physical graduation credentials.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       9. TRANSPARENT TUITION & PRICING
+       ==================================================================== -->
+  <section id="pricing" class="py-24 border-t border-slate-200/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Transparent Tuition
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Accessible Excellence. Zero Hidden Fees.
+        </h2>
+        <p class="text-sm sm:text-base font-medium opacity-80">
+          Choose a single focused track or combine languages and combat arts with our discounted multi-track passes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+
+        <!-- Plan 1: Auditing -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold opacity-60 uppercase tracking-wider">Self-Paced</span>
+            <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold mt-1 mb-2">Auditing Pass</h3>
+            <p class="text-xs opacity-75 mb-4 font-medium">Access recorded lecture modules, study notes, and
+              self-assessment quizzes.</p>
+
+            <div class="mb-5">
+              <span style="color: var(--theme-text-heading);" class="text-3xl font-black">Free</span>
+              <span class="text-[11px] opacity-60 font-bold"> / online access</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs mb-6 border-t border-slate-200/30 pt-4 font-medium opacity-90">
+              <li class="flex items-center gap-1.5 font-bold text-emerald-600">✓ Video Lecture Library</li>
+              <li class="flex items-center gap-1.5 font-bold text-emerald-600">✓ PDF Syllabus Notes</li>
+              <li class="flex items-center gap-1.5 opacity-40">✗ Live Zoom Halaqah</li>
+              <li class="flex items-center gap-1.5 opacity-40">✗ Bandung Dojo Access</li>
+            </ul>
+          </div>
+
+          <a href="lms.html" class="w-full py-2.5 rounded-xl font-bold text-xs theme-btn-secondary text-center">
+            Try LMS Demo
+          </a>
+        </div>
+
+        <!-- Plan 2: Single Live Track -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-black text-purple-600 uppercase tracking-wider">Live Language</span>
+            <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold mt-1 mb-2">Single Cohort</h3>
+            <p class="text-xs opacity-75 mb-4 font-medium">Either <strong>TOAFL Arabic</strong> or <strong>TOEFL
+                English</strong> live track with weekly halaqah.</p>
+
+            <div class="mb-5">
+              <span class="text-3xl font-black text-purple-600">Rp 350.000</span>
+              <span class="text-[11px] opacity-60 font-bold"> / mo</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs mb-6 border-t border-slate-200/30 pt-4 font-medium opacity-90">
+              <li class="flex items-center gap-1.5 font-bold text-purple-600">✓ 2x / Week Live Zoom Halaqah</li>
+              <li class="flex items-center gap-1.5 font-bold text-purple-600">✓ Homework & Reading Drills</li>
+              <li class="flex items-center gap-1.5 font-bold text-purple-600">✓ Standardized Score Diploma</li>
+            </ul>
+          </div>
+
+          <button onclick="openEnrollModal('Single Cohort Live Track', 'Rp 350.000/mo')"
+            class="w-full py-2.5 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-700 shadow-md transition-all">
+            Join Single Track
+          </button>
+        </div>
+
+        <!-- Plan 3: Polyglot Pass -->
+        <div
+          class="theme-card rounded-3xl p-6 relative flex flex-col justify-between border-2 hover:-translate-y-1 transition-all">
+          <div
+            class="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full theme-btn-primary text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
+            Most Popular
+          </div>
+
+          <div>
+            <span class="text-xs font-black theme-gradient-text uppercase tracking-wider">Arabic + English</span>
+            <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold mt-1 mb-2">Polyglot Pass</h3>
+            <p class="text-xs opacity-75 mb-4 font-medium">Both <strong>Online TOAFL Arabic</strong> + <strong>Online
+                TOEFL English</strong> live cohorts.</p>
+
+            <div class="mb-5">
+              <span class="text-3xl font-black theme-gradient-text">Rp 550.000</span>
+              <span class="text-[11px] opacity-60 font-bold"> / mo</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs mb-6 border-t border-slate-200/30 pt-4 font-medium opacity-90">
+              <li class="flex items-center gap-1.5 font-bold text-emerald-600">✓ Full TOAFL Arabic Intensive</li>
+              <li class="flex items-center gap-1.5 font-bold text-emerald-600">✓ Full TOEFL Academic English</li>
+              <li class="flex items-center gap-1.5 font-bold text-emerald-600">✓ Dual Standardized Certificates</li>
+            </ul>
+          </div>
+
+          <button onclick="openEnrollModal('Dual-Lingual Polyglot Pass', 'Rp 550.000/mo')"
+            class="w-full py-2.5 rounded-xl font-black text-xs theme-btn-primary border border-white/20">
+            Join Polyglot Pass
+          </button>
+        </div>
+
+        <!-- Plan 4: Trifecta Hybrid Pass -->
+        <div class="theme-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-black text-amber-600 uppercase tracking-wider">Languages + Dojo</span>
+            <h3 style="color: var(--theme-text-heading);" class="text-xl font-extrabold mt-1 mb-2">Trifecta Hybrid</h3>
+            <p class="text-xs opacity-75 mb-4 font-medium">Online TOAFL Arabic + TOEFL English + Offline Bandung Combat
+              Arts Dojo pass.</p>
+
+            <div class="mb-5">
+              <span class="text-3xl font-black text-amber-600">Rp 750.000</span>
+              <span class="text-[11px] opacity-60 font-bold"> / mo</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs mb-6 border-t border-slate-200/30 pt-4 font-medium opacity-90">
+              <li class="flex items-center gap-1.5 font-bold text-amber-600">✓ Both Online Language Tracks</li>
+              <li class="flex items-center gap-1.5 font-bold text-amber-600">✓ <strong>Bandung Dojo Sparring</strong>
+              </li>
+              <li class="flex items-center gap-1.5 font-bold text-amber-600">✓ BJJ & Aikido Certification</li>
+            </ul>
+          </div>
+
+          <button onclick="openEnrollModal('The Al-Qawiyy Trifecta Hybrid Pass', 'Rp 750.000/mo')"
+            class="w-full py-2.5 rounded-xl font-black text-xs text-white bg-amber-600 hover:bg-amber-700 transition-all shadow-xs">
+            Claim Trifecta Pass
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       10. FAQ SECTION
+       ==================================================================== -->
+  <section id="faq" style="background: var(--theme-bg-section-alt); border-color: var(--theme-border-card);"
+    class="py-24 border-t transition-colors duration-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-14 space-y-3">
+        <span class="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+          Frequently Asked Questions
+        </span>
+        <h2 style="color: var(--theme-text-heading);" class="text-3xl font-extrabold tracking-tight">Got Questions? We
+          Have Answers.</h2>
+      </div>
+
+      <div class="space-y-4" id="faq-accordion">
+
+        <div class="theme-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between">
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-bold">How do the online TOAFL & TOEFL
+              tracks work?</h4>
+            <span class="faq-icon font-extrabold text-xl theme-gradient-text">+</span>
+          </div>
+          <p
+            class="faq-answer hidden text-xs sm:text-sm leading-relaxed mt-3 pt-3 border-t border-slate-200/30 font-medium opacity-80">
+            Both the TOAFL Arabic Intensive and TOEFL Academic English tracks are 100% online via live evening Zoom
+            halaqah and our proprietary LMS. Every subject chapter has automated root drills, syntax exercises, and
+            vocabulary checks.
+          </p>
+        </div>
+
+        <div class="theme-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between">
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-bold">How does the offline Bandung
+              Combat Arts Dojo operate?</h4>
+            <span class="faq-icon font-extrabold text-xl theme-gradient-text">+</span>
+          </div>
+          <p
+            class="faq-answer hidden text-xs sm:text-sm leading-relaxed mt-3 pt-3 border-t border-slate-200/30 font-medium opacity-80">
+            The dojo operates at the Buana Arts Complex in Bandung every Saturday morning (08:00 - 10:00 WIB) and Sunday
+            afternoon (16:00 - 18:00 WIB). All sessions focus on safety, technical leverage (BJJ), break-fall ukemi
+            (Aikido), and physical conditioning.
+          </p>
+        </div>
+
+        <div class="theme-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between">
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-bold">Will my TOAFL and TOEFL scores
+              appear on my graduation diploma?</h4>
+            <span class="faq-icon font-extrabold text-xl theme-gradient-text">+</span>
+          </div>
+          <p
+            class="faq-answer hidden text-xs sm:text-sm leading-relaxed mt-3 pt-3 border-t border-slate-200/30 font-medium opacity-80">
+            Yes! Your authenticated diploma issued by Buana Studios features verified score endorsements for both your
+            600-scale TOAFL Arabic Mastery and 120-scale TOEFL Academic English proficiency.
+          </p>
+        </div>
+
+        <div class="theme-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between">
+            <h4 style="color: var(--theme-text-heading);" class="text-base font-bold">Can I switch between online and
+              hybrid tracks?</h4>
+            <span class="faq-icon font-extrabold text-xl theme-gradient-text">+</span>
+          </div>
+          <p
+            class="faq-answer hidden text-xs sm:text-sm leading-relaxed mt-3 pt-3 border-t border-slate-200/30 font-medium opacity-80">
+            Yes, students can upgrade or adjust their track enrollment at the beginning of each semester directly from
+            their Student Portal cockpit.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       11. INSTITUTIONAL FOOTER (GROUNDED & ELEGANT)
+       ==================================================================== -->
+  <footer class="bg-stone-900 border-t border-stone-800 pt-16 pb-12 text-stone-400 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+
+        <!-- Left: Brand & Mission -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="flex items-center gap-3 group w-fit select-none"
+            aria-label="Buana Academy by Buana Studios Home">
+            <div
+              class="w-10 h-10 rounded-xl theme-btn-primary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div class="flex flex-col justify-center -space-y-0.5">
+              <div class="flex items-center tracking-tight">
+                <span class="font-extrabold text-white text-base font-sans tracking-tight">BUANA</span>
+                <span class="font-extrabold text-orange-400 text-base font-sans tracking-tight ml-1">ACADEMY</span>
+              </div>
+              <div class="flex items-center gap-1 text-[9px] font-semibold tracking-wider">
+                <span class="text-stone-400 font-normal lowercase">by</span>
+                <span
+                  class="font-bold text-amber-400 group-hover:text-amber-300 tracking-widest uppercase transition-colors">BUANA
+                  STUDIOS</span>
+              </div>
+            </div>
+          </a>
+          <p class="text-stone-400 text-xs leading-relaxed max-w-sm">
+            A pioneering hybrid educational institution bridging traditional Islamic scholarship, cutting-edge software
+            craft, and disciplined martial arts under the prophetic ideal of the strong believer (<em>Al-Mu'min
+              Al-Qawiyy</em>).
+          </p>
+        </div>
+
+        <!-- Middle: Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Academic Faculties</h4>
+          <ul class="space-y-2">
+            <li><a href="pages/toafl/index.html" class="hover:text-orange-400 transition-colors">TOAFL Arabic Intensive
+                Hub</a></li>
+            <li><a href="pages/toefl/index.html" class="hover:text-orange-400 transition-colors">TOEFL Academic English
+                Hub</a></li>
+            <li><a href="#dojo-bandung" class="hover:text-orange-400 transition-colors">Buana Combat Arts (Bandung
+                Dojo)</a></li>
+            <li><a href="#continuum" class="hover:text-orange-400 transition-colors">Continuum Roadmap</a></li>
+            <li><a href="lms.html" class="hover:text-orange-400 transition-colors">Interactive Student LMS</a></li>
+          </ul>
+        </div>
+
+        <!-- Right: Campus & Contact -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Campus & Administration</h4>
+          <p class="text-stone-400 leading-relaxed">
+            <strong>Bandung Campus:</strong><br />Bunga Mas Street No.6, Bandung City, West Java, Indonesia.<br>
+            <strong>Global Hub:</strong><br /><a href="http://buana.studio"
+              class="text-orange-400 underline">academy.buana.studio</a>
+          </p>
+          <div class="pt-2 text-[11px] text-stone-400">
+            Admissions Hotline: <span class="text-stone-200 font-semibold"><a
+                href="http://wa.me/+6285117758517">+6285117758517</a></a></span><br>
+            Email: <span class="text-stone-200 font-semibold">admissions@buana.studio</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+        <div>
+          © 2026 Academy. An education project by <a href="http://buana.studio">Buana Studios</a>. All rights reserved.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="pages/login.html" class="text-orange-400 font-bold hover:underline">Student Portal Login</a>
+          <button type="button" onclick="openFastAuthModal()" class="hover:text-stone-200">1-Click Fast Presets</button>
+          <button type="button" onclick="openSupabaseModal()" class="hover:text-stone-200">Supabase Config</button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       12. FLOATING QUICK THEME SWITCHER (ALWAYS ACCESSIBLE)
+       ==================================================================== -->
+  <div
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-1.5 p-1.5 rounded-full theme-card theme-floating-pill border-2 backdrop-blur-md">
+    <button type="button" onclick="switchColorTheme('topkode')" id="float-theme-topkode"
+      class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm transition-all"
+      title="☀️ Sunlit Theme (TopKode)">
+      ☀️
+    </button>
+    <button type="button" onclick="switchColorTheme('topkode-dark')" id="float-theme-topkode-dark"
+      class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm transition-all"
+      title="🌙 Midnight Theme (Warm Dark)">
+      🌙
+    </button>
+    <button type="button" onclick="switchColorTheme('emerald')" id="float-theme-emerald"
+      class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm transition-all"
+      title="🌲 Emerald Theme (Sharia)">
+      🌲
+    </button>
+    <button type="button" onclick="switchColorTheme('sapphire')" id="float-theme-sapphire"
+      class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm transition-all"
+      title="🌌 Sapphire Theme (Cobalt)">
+      🌌
+    </button>
+  </div>
+
+  <!-- ====================================================================
+       13. INTERACTIVE MODALS & DRAWERS
+       ==================================================================== -->
+
+  <!-- A. FAST AUTH & DEMO PORTAL ACCESS MODAL -->
+  <div id="fast-auth-modal"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div
+      class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+
+      <div class="flex items-center justify-between border-b border-slate-200/30 pb-3">
+        <div>
+          <h3 style="color: var(--theme-text-heading);" class="text-lg font-extrabold flex items-center gap-2">
+            <span>🔐</span> Portal Access
+          </h3>
+          <p class="text-xs opacity-75">Sign in to your student, faculty, or admin cockpit.</p>
+        </div>
+        <button onclick="closeFastAuthModal()"
+          class="opacity-60 hover:opacity-100 font-bold text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Quick Role Preset Selection (1-Click Instant Login) -->
+      <div>
+        <label class="block text-[11px] font-black uppercase tracking-wider mb-2"
+          style="color: var(--theme-text-heading);">1-Click Fast Demo Login</label>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <button type="button" onclick="fastLoginAs('student')"
+            class="p-3 rounded-2xl theme-card hover:scale-105 text-xs transition-all shadow-xs">
+            <span class="text-xl block mb-1">🎓</span>
+            <strong class="block text-[11px] theme-gradient-text">Student</strong>
+            <span class="text-[9px] opacity-60 font-bold">Brother Zayd</span>
+          </button>
+          <button type="button" onclick="fastLoginAs('instructor')"
+            class="p-3 rounded-2xl theme-card hover:scale-105 text-xs transition-all shadow-xs">
+            <span class="text-xl block mb-1">👨‍🏫</span>
+            <strong class="block text-[11px] text-purple-600">Faculty</strong>
+            <span class="text-[9px] opacity-60 font-bold">Ust. Farhan</span>
+          </button>
+          <button type="button" onclick="fastLoginAs('admin')"
+            class="p-3 rounded-2xl theme-card hover:scale-105 text-xs transition-all shadow-xs">
+            <span class="text-xl block mb-1">🛡️</span>
+            <strong class="block text-[11px] text-blue-600">Admin</strong>
+            <span class="text-[9px] opacity-60 font-bold">Dr. Tariq</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 my-2">
+        <div class="h-px bg-slate-200/40 flex-1"></div>
+        <span class="text-[10px] uppercase font-bold opacity-50">or sign in with email</span>
+        <div class="h-px bg-slate-200/40 flex-1"></div>
+      </div>
+
+      <!-- Live Email/Password Form -->
+      <form onsubmit="handleFastAuthSubmit(event)" class="space-y-3 text-xs">
+        <div id="fast-auth-alert" class="hidden p-2.5 rounded-lg text-xs font-semibold"></div>
+
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Registered Email</label>
+          <input type="email" id="fast-auth-email" required placeholder="scholar@buana.studio"
+            class="w-full theme-card rounded-xl px-3.5 py-2.5 placeholder-slate-400 focus:outline-none focus:border-orange-500">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block font-bold" style="color: var(--theme-text-heading);">Password</label>
+            <a href="pages/login.html?mode=forgot"
+              class="text-[11px] theme-gradient-text font-bold hover:underline">Forgot?</a>
+          </div>
+          <input type="password" id="fast-auth-pass" required placeholder="••••••••••••"
+            class="w-full theme-card rounded-xl px-3.5 py-2.5 placeholder-slate-400 focus:outline-none focus:border-orange-500">
+        </div>
+
+        <button type="submit" id="fast-auth-submit-btn"
+          class="w-full py-3.5 rounded-xl font-black text-sm theme-btn-primary border border-white/20 mt-1">
+          Sign In to Portal 🚀
+        </button>
+      </form>
+
+      <div
+        class="pt-2 text-center border-t border-slate-200/30 text-[11px] flex items-center justify-between font-bold">
+        <a href="pages/login.html" class="theme-gradient-text hover:underline">Full Authentication Page ↗</a>
+        <a href="pages/login.html?mode=signup" class="hover:underline">Create Account →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B. QUICK ENROLLMENT MODAL -->
+  <div id="enroll-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div
+      class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+
+      <div class="flex items-center justify-between border-b border-slate-200/30 pb-3">
+        <div>
+          <h3 style="color: var(--theme-text-heading);" class="text-lg font-extrabold" id="modal-track-title">Cohort
+            Enrollment</h3>
+          <span class="text-xs font-bold theme-gradient-text" id="modal-track-price">Tuition: Rp 350.000/mo</span>
+        </div>
+        <button onclick="closeEnrollModal()"
+          class="opacity-60 hover:opacity-100 font-bold text-2xl leading-none">&times;</button>
+      </div>
+
+      <form onsubmit="handleEnrollSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Full Name *</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Zayd Al-Harithi"
+            class="w-full theme-card rounded-xl px-3.5 py-2.5 placeholder-slate-400 focus:outline-none focus:border-orange-500">
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Email Address *</label>
+          <input type="email" id="reg-email" required placeholder="scholar@buana.studio"
+            class="w-full theme-card rounded-xl px-3.5 py-2.5 placeholder-slate-400 focus:outline-none focus:border-orange-500">
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">WhatsApp / Phone Number</label>
+          <input type="tel" id="reg-phone" required placeholder="+62 812 3456 7890"
+            class="w-full theme-card rounded-xl px-3.5 py-2.5 placeholder-slate-400 focus:outline-none focus:border-orange-500">
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Program Track Selection</label>
+          <select id="reg-mode" class="w-full theme-card rounded-xl px-3.5 py-2.5 focus:outline-none font-bold">
+            <option value="toafl">TOAFL Classical Arabic Intensive (Online Global)</option>
+            <option value="toefl">TOEFL Academic English Accelerator (Online Global)</option>
+            <option value="dojo">Buana Combat Arts (Bandung Offline Dojo)</option>
+            <option value="polyglot">Polyglot Pass (Arabic + English Online)</option>
+            <option value="trifecta">The Al-Qawiyy Trifecta Pass (Arabic + English + Dojo)</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl font-black text-sm theme-btn-primary border border-white/20 mt-2">
+          Submit Application & Enter Portal 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- C. SUPABASE CONFIGURATION MODAL -->
+  <div id="supabase-modal"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div
+      class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 animate-in fade-in zoom-in duration-200">
+      <div class="flex items-center justify-between border-b border-slate-200/30 pb-3">
+        <h3 style="color: var(--theme-text-heading);" class="text-base font-extrabold flex items-center gap-2">
+          <span>⚙️</span> Supabase Database Config
+        </h3>
+        <button onclick="closeSupabaseModal()"
+          class="opacity-60 hover:opacity-100 font-bold text-2xl leading-none">&times;</button>
+      </div>
+
+      <form onsubmit="handleSaveSupabaseConfig(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Supabase Project URL</label>
+          <input type="text" id="cfg-supabase-url" required
+            class="w-full theme-card rounded-xl px-3.5 py-2 font-mono text-[11px] focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color: var(--theme-text-heading);">Supabase Anon Key</label>
+          <input type="password" id="cfg-supabase-anon" required
+            class="w-full theme-card rounded-xl px-3.5 py-2 font-mono text-[11px] focus:outline-none">
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl font-bold text-xs theme-btn-primary border border-white/20 shadow-xs">
+          Save Configuration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       14. CLIENT SCRIPTS & CONTROLLER
+       ==================================================================== -->
   <script src="./js/supabase-client.js"></script>
 
-  <!-- Application Controller Logic -->
   <script>
-    let currentAuthView = 'signin'; // 'signin' | 'signup' | 'activate' | 'forgot-password' | 'reset-password' | 'forgot-username'
-    let selectedRole = 'student';
-    let activeLessonId = 'lsn-01';
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      checkSupabaseConnectionStatus();
-
-      // 1. Process OAuth Callback if returning from Google / GitHub SSO
-      const hash = window.location.hash || '';
-      const search = window.location.search || '';
-      if (hash.includes('access_token') || search.includes('code=')) {
-        showNotification('auth-alert', 'Processing Google / GitHub authentication & syncing profile...', 'info');
-        try {
-          const oauthRes = await window.buanaAuth.handleOAuthCallback();
-          if (oauthRes && oauthRes.user) {
-            showNotification('auth-alert', `Welcome, ${oauthRes.user.full_name}! Signed in via SSO.`, 'success');
-            showDashboard(oauthRes.user);
-            return;
-          }
-        } catch (e) {
-          console.warn('OAuth callback handling notice in index.html:', e);
-        }
-      }
-
-      // 2. Check if user entered via Recovery or Activation state from URL
-      if (window.buanaAuth.isRecoveryMode) {
-        switchAuthView('reset-password');
-      } else if (window.buanaAuth.isActivationMode) {
-        switchAuthView('activate');
-        if (window.buanaAuth.pendingActivationEmail) {
-          document.getElementById('activate-email').value = window.buanaAuth.pendingActivationEmail;
-        }
-        if (window.buanaAuth.pendingActivationCode) {
-          document.getElementById('activate-code').value = window.buanaAuth.pendingActivationCode;
-        }
-      } else {
-        const savedUser = window.buanaAuth.getSavedUser();
-        if (savedUser) {
-          showDashboard(savedUser);
-        } else {
-          switchAuthView('signin');
-        }
-      }
+    // 1. Initial Page Load & Auth State Detection
+    document.addEventListener('DOMContentLoaded', () => {
+      initColorTheme();
+      checkLogoutNotification();
+      syncAuthUserState();
+      updateSupabaseConfigIndicator();
     });
 
-    function checkSupabaseConnectionStatus() {
-      const cfg = window.buanaAuth.getConfig();
-      const dot = document.getElementById('supabase-status-dot');
-      const txt = document.getElementById('supabase-status-text');
-      if (cfg && cfg.url && !cfg.url.includes('placeholder')) {
-        dot.style.background = '#10b981';
-        txt.innerText = 'Supabase Active';
-      } else {
-        dot.style.background = '#fbbf24';
-        txt.innerText = 'Supabase Setup';
-      }
+    // 1.1 Color Theme Switching Controller
+    function initColorTheme() {
+      const savedTheme = localStorage.getItem('buana_color_theme') || 'topkode';
+      applyColorTheme(savedTheme);
     }
 
-    // Switch between Auth Views
-    function switchAuthView(viewName) {
-      currentAuthView = viewName;
-      hideAllAuthBoxes();
-
-      const alertBox = document.getElementById('auth-alert');
-      if (alertBox) alertBox.style.display = 'none';
-
-      if (viewName === 'signin') {
-        document.getElementById('auth-box-main').style.display = 'block';
-        document.getElementById('auth-tab-group').style.display = 'grid';
-        document.getElementById('tab-btn-signin').classList.add('active');
-        document.getElementById('tab-btn-signup').classList.remove('active');
-        document.getElementById('role-selector-container').style.display = 'none';
-        document.getElementById('group-signup-name').style.display = 'none';
-        document.getElementById('group-signup-phone').style.display = 'none';
-        document.getElementById('group-signup-cohort').style.display = 'none';
-        document.getElementById('password-strength-box').style.display = 'none';
-        document.getElementById('auth-submit-btn').innerText = 'Sign In to Dashboard 🚀';
-        document.getElementById('auth-card-title').innerText = 'School Portal Access';
-        document.getElementById('auth-card-sub').innerText = 'Sign in with your email address or single sign-on.';
-      } else if (viewName === 'signup') {
-        document.getElementById('auth-box-main').style.display = 'block';
-        document.getElementById('auth-tab-group').style.display = 'grid';
-        document.getElementById('tab-btn-signup').classList.add('active');
-        document.getElementById('tab-btn-signin').classList.remove('active');
-        document.getElementById('role-selector-container').style.display = 'block';
-        document.getElementById('group-signup-name').style.display = 'block';
-        document.getElementById('group-signup-phone').style.display = 'block';
-        document.getElementById('group-signup-cohort').style.display = 'block';
-        document.getElementById('password-strength-box').style.display = 'block';
-        document.getElementById('auth-submit-btn').innerText = 'Complete Registration & Send Code ✉️';
-        document.getElementById('auth-card-title').innerText = 'Apply for Academy Enrollment';
-        document.getElementById('auth-card-sub').innerText = 'Create your account. An activation code will be sent to your email.';
-      } else if (viewName === 'activate') {
-        document.getElementById('auth-box-activate').style.display = 'block';
-      } else if (viewName === 'forgot-password') {
-        document.getElementById('auth-box-forgot').style.display = 'block';
-      } else if (viewName === 'reset-password') {
-        document.getElementById('auth-box-reset').style.display = 'block';
-      } else if (viewName === 'forgot-username') {
-        document.getElementById('auth-box-lookup').style.display = 'block';
-      }
+    function switchColorTheme(theme) {
+      localStorage.setItem('buana_color_theme', theme);
+      applyColorTheme(theme);
     }
 
-    function hideAllAuthBoxes() {
-      document.getElementById('auth-box-main').style.display = 'none';
-      document.getElementById('auth-box-activate').style.display = 'none';
-      document.getElementById('auth-box-forgot').style.display = 'none';
-      document.getElementById('auth-box-reset').style.display = 'none';
-      document.getElementById('auth-box-lookup').style.display = 'none';
-    }
+    function applyColorTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
 
-    function selectAuthRole(role) {
-      selectedRole = role;
-      document.querySelectorAll('.role-select-card').forEach(c => c.classList.remove('active'));
-      const activeCard = document.getElementById(`role-card-${role}`);
-      if (activeCard) activeCard.classList.add('active');
-    }
+      // Synchronize dropdowns
+      const select = document.getElementById('theme-palette-select');
+      if (select) select.value = theme;
 
-    // Live Password Strength Meter
-    function checkPasswordStrength(password) {
-      const fill = document.getElementById('strength-bar-fill');
-      const txt = document.getElementById('strength-bar-text');
-      if (!fill || !txt) return;
+      // Synchronize Desktop Navbar Buttons
+      ['topkode', 'topkode-dark', 'emerald', 'sapphire'].forEach(t => {
+        const btn = document.getElementById(`theme-btn-${t}`);
+        const floatBtn = document.getElementById(`float-theme-${t}`);
 
-      if (!password) {
-        fill.className = 'password-meter-fill';
-        txt.innerText = 'At least 8 characters required';
-        return;
-      }
-
-      let score = 0;
-      if (password.length >= 8) score++;
-      if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
-      if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) score++;
-
-      if (score === 1) {
-        fill.className = 'password-meter-fill weak';
-        txt.innerText = 'Weak: Add numbers and mixed case';
-      } else if (score === 2) {
-        fill.className = 'password-meter-fill medium';
-        txt.innerText = 'Medium: Good strength';
-      } else if (score >= 3) {
-        fill.className = 'password-meter-fill strong';
-        txt.innerText = 'Strong: Secure password';
-      }
-    }
-
-    // Handle Sign In / Sign Up Submit
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-      const btn = document.getElementById('auth-submit-btn');
-
-      try {
-        btn.classList.add('btn-loading');
-        btn.disabled = true;
-
-        if (currentAuthView === 'signup') {
-          const fullName = document.getElementById('auth-fullname').value.trim();
-          const phone = document.getElementById('auth-phone').value.trim();
-          const cohortId = document.getElementById('auth-cohort').value;
-
-          const res = await window.buanaAuth.signUpWithEmail(email, password, {
-            fullName, role: selectedRole, cohortId, phone
-          });
-
-          if (res.requiresActivation) {
-            // Transition directly to the Email Activation Code view
-            document.getElementById('activate-email').value = email;
-            document.getElementById('activate-subtext').innerText = `We have sent a verification code to ${email}. Enter the code below or click the activation link in your email.`;
-            switchAuthView('activate');
-            showNotification('activate-alert', res.message, 'info');
+        if (btn) {
+          if (t === theme) {
+            btn.className = 'px-2.5 py-1 rounded-lg font-black text-[11px] theme-btn-primary text-white shadow-xs';
           } else {
-            showNotification('auth-alert', 'Registration completed successfully!', 'success');
-            setTimeout(() => showDashboard(res.user), 600);
-          }
-        } else {
-          // Sign In
-          const res = await window.buanaAuth.signInWithEmail(email, password);
-          if (res.success) {
-            showNotification('auth-alert', `Welcome back, ${res.user.full_name}!`, 'success');
-            setTimeout(() => showDashboard(res.user), 600);
+            btn.className = 'px-2 py-1 rounded-lg font-bold text-[11px] opacity-70 hover:opacity-100 hover:bg-black/10 transition-all';
           }
         }
-      } catch (err) {
-        if (err.requiresActivation) {
-          document.getElementById('activate-email').value = err.email || email;
-          switchAuthView('activate');
-          showNotification('activate-alert', err.message, 'error');
-        } else {
-          showNotification('auth-alert', err.message, 'error');
-        }
-      } finally {
-        btn.classList.remove('btn-loading');
-        btn.disabled = false;
-      }
-    }
 
-    // 1. EMAIL ACTIVATION CODE SUBMIT (OTP VERIFICATION)
-    async function handleActivateAccountSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('activate-email').value.trim();
-      const code = document.getElementById('activate-code').value.trim();
-      const btn = document.getElementById('btn-activate-submit');
-
-      try {
-        btn.classList.add('btn-loading');
-        btn.disabled = true;
-
-        const res = await window.buanaAuth.verifyEmailActivationCode(email, code);
-        showNotification('activate-alert', `✓ ${res.message} Redirecting to dashboard...`, 'success');
-        setTimeout(() => showDashboard(res.user), 900);
-      } catch (err) {
-        showNotification('activate-alert', err.message, 'error');
-      } finally {
-        btn.classList.remove('btn-loading');
-        btn.disabled = false;
-      }
-    }
-
-    // Resend Activation Code
-    async function handleResendActivationCode() {
-      const email = document.getElementById('activate-email').value.trim();
-      if (!email) return alert('Please enter your email address first.');
-      const btn = document.getElementById('btn-resend-code');
-
-      try {
-        btn.innerText = 'Dispatching code...';
-        btn.disabled = true;
-        const res = await window.buanaAuth.resendActivationCode(email);
-        showNotification('activate-alert', res.message, 'success');
-      } catch (err) {
-        showNotification('activate-alert', err.message, 'error');
-      } finally {
-        btn.innerText = "Didn't receive the code? Resend Email";
-        btn.disabled = false;
-      }
-    }
-
-    // Handle OAuth Login (Google & GitHub)
-    async function handleOAuthLogin(provider) {
-      try {
-        showNotification('auth-alert', `Initiating ${provider.toUpperCase()} Single Sign-On...`, 'info');
-        const cohort = document.getElementById('signup-cohort')?.value || 'cohort-ara-2026';
-        await window.buanaAuth.signInWithOAuth(provider, { role: selectedRole, cohortId: cohort });
-      } catch (err) {
-        if (err.isProviderNotEnabled) {
-          const sim = confirm(`${err.message}\n\nWould you like to simulate an instant ${provider.toUpperCase()} Single Sign-On session for testing?`);
-          if (sim) {
-            const res = window.buanaAuth.simulateOAuthLogin(provider, selectedRole);
-            showNotification('auth-alert', `Authenticated as ${res.user.full_name} via ${provider.toUpperCase()} SSO!`, 'success');
-            showDashboard(res.user);
+        if (floatBtn) {
+          if (t === theme) {
+            floatBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center font-black text-sm theme-btn-primary text-white shadow-md scale-110 ring-2 ring-white/50';
+          } else {
+            floatBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm opacity-60 hover:opacity-100 hover:scale-105 transition-all';
           }
-        } else {
-          showNotification('auth-alert', err.message, 'error');
         }
-      }
+      });
     }
 
-    // 2. FORGOT PASSWORD SUBMIT
-    async function handleForgotPasswordSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('forgot-email').value.trim();
-      const btn = document.getElementById('btn-forgot-submit');
+    // 2. Detect & Display Successful Logout Banner
+    function checkLogoutNotification() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('logout') === 'success' || params.get('logout') === '1') {
+        const banner = document.getElementById('logout-success-banner');
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
 
-      try {
-        btn.classList.add('btn-loading');
-        btn.disabled = true;
+          // Auto dismiss after 6 seconds
+          setTimeout(() => {
+            dismissLogoutBanner();
+          }, 6000);
+        }
 
-        const res = await window.buanaAuth.sendPasswordResetEmail(email);
-        showNotification('forgot-alert', res.message, 'success');
-      } catch (err) {
-        showNotification('forgot-alert', err.message, 'error');
-      } finally {
-        btn.classList.remove('btn-loading');
-        btn.disabled = false;
-      }
-    }
-
-    // 3. RESET PASSWORD (NEW PASSWORD) SUBMIT
-    async function handleResetPasswordSubmit(e) {
-      e.preventDefault();
-      const newPass = document.getElementById('reset-new-password').value;
-      const confirmPass = document.getElementById('reset-confirm-password').value;
-      const btn = document.getElementById('btn-reset-submit');
-
-      if (newPass !== confirmPass) {
-        return showNotification('reset-alert', 'Passwords do not match. Please re-enter identical passwords.', 'error');
-      }
-
-      try {
-        btn.classList.add('btn-loading');
-        btn.disabled = true;
-
-        const res = await window.buanaAuth.updatePassword(newPass);
-        showNotification('reset-alert', res.message, 'success');
-        setTimeout(() => switchAuthView('signin'), 1500);
-      } catch (err) {
-        showNotification('reset-alert', err.message, 'error');
-      } finally {
-        btn.classList.remove('btn-loading');
-        btn.disabled = false;
-      }
-    }
-
-    // 4. FORGOT USERNAME / EMAIL LOOKUP SUBMIT
-    async function handleAccountLookupSubmit(e) {
-      e.preventDefault();
-      const phone = document.getElementById('lookup-phone').value.trim();
-      const name = document.getElementById('lookup-name').value.trim();
-      const btn = document.getElementById('btn-lookup-submit');
-      const resultsMount = document.getElementById('lookup-results-mount');
-      resultsMount.innerHTML = '';
-
-      try {
-        btn.classList.add('btn-loading');
-        btn.disabled = true;
-
-        const res = await window.buanaAuth.lookupAccountIdentifier({ phone, fullName: name });
-        showNotification('lookup-alert', `Found ${res.accounts.length} matching account record(s).`, 'success');
-
-        res.accounts.forEach(acc => {
-          const item = document.createElement('div');
-          item.className = 'lookup-result-item';
-          item.innerHTML = `
-            <div>
-              <div style="font-weight:800; color:var(--text-main); font-size:13px;">${acc.full_name}</div>
-              <div class="lookup-email-tag">${acc.masked_email}</div>
-              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Role: ${acc.role.toUpperCase()} &bull; Cohort: ${acc.cohort_id || '—'}</div>
-            </div>
-            <button type="button" onclick="useFoundAccount('${acc.masked_email}')" class="btn-secondary" style="font-size:11px;">
-              Use Account →
-            </button>
-          `;
-          resultsMount.appendChild(item);
-        });
-      } catch (err) {
-        showNotification('lookup-alert', err.message, 'error');
-      } finally {
-        btn.classList.remove('btn-loading');
-        btn.disabled = false;
-      }
-    }
-
-    function useFoundAccount(maskedEmail) {
-      switchAuthView('signin');
-      document.getElementById('auth-email').focus();
-    }
-
-    // Trigger Password Reset Link directly from User Profile Modal
-    async function triggerPasswordResetFromProfile() {
-      const user = window.buanaAuth.currentUser;
-      if (!user || !user.email) return;
-      if (confirm(`Send password reset email link to ${user.email}?`)) {
+        // Clean up URL without page reload
         try {
-          await window.buanaAuth.sendPasswordResetEmail(user.email);
-          alert(`Password recovery instructions dispatched to ${user.email}. Check your inbox!`);
-        } catch (err) {
-          alert(err.message);
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (e) { }
+      }
+    }
+
+    function dismissLogoutBanner() {
+      const banner = document.getElementById('logout-success-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    // 3. Dynamic User State Synchronization
+    function syncAuthUserState() {
+      const user = window.buanaAuth ? window.buanaAuth.getUser() : null;
+
+      const loggedInBox = document.getElementById('nav-logged-in-box');
+      const loggedOutBox = document.getElementById('nav-logged-out-box');
+      const heroWelcome = document.getElementById('hero-auth-welcome');
+
+      if (user && user.email) {
+        // Show Logged-In Header Controls
+        if (loggedInBox) {
+          loggedInBox.classList.remove('hidden');
+          loggedInBox.classList.add('flex');
         }
+        if (loggedOutBox) {
+          loggedOutBox.classList.add('hidden');
+        }
+
+        // Hydrate Header User Details
+        const role = user.role || 'student';
+        const fullName = user.full_name || user.name || user.email.split('@')[0];
+
+        const nameEl = document.getElementById('nav-user-fullname');
+        const roleEl = document.getElementById('nav-role-pill');
+        const avatarEl = document.getElementById('nav-avatar-icon');
+        const portalBtn = document.getElementById('nav-portal-btn');
+
+        if (nameEl) nameEl.innerText = fullName;
+        if (roleEl) roleEl.innerText = role;
+        if (avatarEl) avatarEl.innerText = fullName.charAt(0).toUpperCase();
+
+        const dashboardUrl = window.buanaAuth ? window.buanaAuth.getDashboardUrl(role) : 'pages/portal-dashboard.html';
+        if (portalBtn) portalBtn.href = dashboardUrl;
+
+        // Show Hero Welcome Banner
+        if (heroWelcome) {
+          heroWelcome.classList.remove('hidden');
+          const heroName = document.getElementById('hero-user-name');
+          const heroRole = document.getElementById('hero-user-role-badge');
+          const heroLink = document.getElementById('hero-portal-link');
+
+          if (heroName) heroName.innerText = fullName;
+          if (heroRole) heroRole.innerText = role.toUpperCase();
+          if (heroLink) heroLink.href = dashboardUrl;
+        }
+
+      } else {
+        // Show Logged-Out Header Controls
+        if (loggedInBox) loggedInBox.classList.add('hidden');
+        if (loggedOutBox) {
+          loggedOutBox.classList.remove('hidden');
+          loggedOutBox.classList.add('flex');
+        }
+        if (heroWelcome) heroWelcome.classList.add('hidden');
       }
     }
 
-    // Sign Out
-    async function handleSignOut() {
-      await window.buanaAuth.signOut();
-      document.getElementById('auth-view').style.display = 'flex';
-      document.getElementById('dashboard-view').style.display = 'none';
-      document.getElementById('nav-auth-controls').style.display = 'none';
-      document.getElementById('nav-public-link').style.display = 'block';
-      switchAuthView('signin');
-    }
-
-    // Show Dashboard
-    async function showDashboard(user) {
-      document.getElementById('auth-view').style.display = 'none';
-      document.getElementById('dashboard-view').style.display = 'block';
-      document.getElementById('nav-auth-controls').style.display = 'flex';
-      document.getElementById('nav-public-link').style.display = 'none';
-
-      document.getElementById('nav-user-name').innerText = user.full_name || user.email;
-      document.getElementById('nav-avatar-icon').innerText = (user.full_name || user.email).charAt(0).toUpperCase();
-
-      const roleBadge = document.getElementById('nav-role-badge');
-      roleBadge.innerText = user.role;
-      roleBadge.className = `role-badge ${user.role}`;
-
-      document.getElementById('dash-greeting').innerText = `Welcome back, ${user.full_name}!`;
-      document.getElementById('stat-4-val').innerText = user.role;
-
-      await loadLessonsView();
-      await loadSubmissionsTable();
-      await loadCohorts();
-      await loadActivityLogs();
-    }
-
-    // Switch Dashboard Tabs
-    function switchDashboardTab(tabName) {
-      const tabs = ['overview', 'lessons', 'assignments', 'cohorts', 'activity'];
-      tabs.forEach(t => {
-        const btn = document.getElementById(`tab-dash-${t}`);
-        const pane = document.getElementById(`pane-${t}`);
-        if (btn) btn.classList.remove('active');
-        if (pane) pane.style.display = 'none';
-      });
-
-      const activeBtn = document.getElementById(`tab-dash-${tabName}`);
-      const activePane = document.getElementById(`pane-${tabName}`);
-      if (activeBtn) activeBtn.classList.add('active');
-      if (activePane) activePane.style.display = 'block';
-    }
-
-    // Lessons Module
-    async function loadLessonsView() {
-      const lessons = await window.buanaAuth.getLessons();
-      const playlist = document.getElementById('lesson-playlist-container');
-      const select = document.getElementById('sub-lesson-id');
-
-      playlist.innerHTML = '';
-      select.innerHTML = '';
-
-      if (lessons.length === 0) {
-        playlist.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">No lessons found in Supabase lessons table.</div>`;
-        return;
+    // 4. Sign Out Trigger from Navbar
+    async function handleNavbarSignOut() {
+      if (window.buanaAuth) {
+        await window.buanaAuth.signOut();
+      } else {
+        localStorage.removeItem('buana_active_user_v1');
+        localStorage.removeItem('buana_current_user');
+        localStorage.removeItem('zad_current_user');
+        window.location.href = 'index.html?logout=success';
       }
-
-      lessons.forEach(lsn => {
-        const item = document.createElement('div');
-        item.className = `lesson-playlist-item ${lsn.id === activeLessonId ? 'active' : ''}`;
-        item.onclick = () => playLesson(lsn);
-        item.innerHTML = `
-          <div>
-            <div style="font-weight:700; font-size:13px; color:var(--text-main);">${lsn.title}</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${lsn.duration_minutes || 30} mins &bull; ${lsn.video_type || 'IFRAME'}</div>
-          </div>
-          <span>${lsn.id === activeLessonId ? '▶' : '▷'}</span>
-        `;
-        playlist.appendChild(item);
-
-        const opt = document.createElement('option');
-        opt.value = lsn.id;
-        opt.innerText = lsn.title;
-        select.appendChild(opt);
-      });
-
-      const currentLsn = lessons.find(l => l.id === activeLessonId) || lessons[0];
-      if (currentLsn) playLesson(currentLsn);
     }
 
-    function playLesson(lsn) {
-      activeLessonId = lsn.id;
-      const mount = document.getElementById('video-frame-mount');
-      mount.innerHTML = window.buanaAuth.generateVideoEmbedHTML(lsn.video_url, lsn.video_type, lsn.title);
-      document.getElementById('active-lesson-title').innerText = lsn.title;
-      document.getElementById('active-lesson-details').innerText = `${lsn.duration_minutes || 35} mins • Cohort: ${lsn.cohort_id}`;
-      document.getElementById('active-lesson-syllabus').innerText = lsn.syllabus_notes || lsn.description || 'No syllabus notes provided.';
+    // 5. Fast 1-Click Login Presets
+    async function fastLoginAs(role) {
+      const PRESETS = {
+        student: { email: 'student@buana.studio', name: 'Zayd Al-Harithi', role: 'student', cohort_id: 'cohort-ara-2026' },
+        instructor: { email: 'instructor@buana.studio', name: 'Ust. Farhan Iskandar, Lc.', role: 'instructor', cohort_id: 'cohort-ara-2026' },
+        admin: { email: 'admin@buana.studio', name: 'Dr. Tariq Al-Banna', role: 'admin', cohort_id: 'cohort-ara-2026' }
+      };
 
-      document.querySelectorAll('.lesson-playlist-item').forEach(el => el.classList.remove('active'));
+      const preset = PRESETS[role] || PRESETS.student;
+      if (window.buanaAuth) {
+        window.buanaAuth.setCurrentUser(preset);
+        window.buanaAuth.showSignOutToast(`Welcome, ${preset.name}! Launching ${role.toUpperCase()} Cockpit...`);
+        setTimeout(() => {
+          window.buanaAuth.redirectToDashboard(role);
+        }, 500);
+      }
     }
 
-    function triggerAssignmentForCurrentLesson() {
-      switchDashboardTab('assignments');
-      document.getElementById('sub-lesson-id').value = activeLessonId;
-    }
-
-    // Google Drive Assignment Submit
-    async function handleAssignmentSubmit(e) {
+    // 6. Fast Auth Submit (Modal Email/Password)
+    async function handleFastAuthSubmit(e) {
       e.preventDefault();
-      const user = window.buanaAuth.currentUser;
-      if (!user) return alert('Please sign in first.');
-
-      const lessonId = document.getElementById('sub-lesson-id').value;
-      const driveUrl = document.getElementById('sub-drive-url').value.trim();
-      const notes = document.getElementById('sub-notes').value.trim();
-      const btn = document.getElementById('btn-submit-assignment');
+      const email = document.getElementById('fast-auth-email').value.trim();
+      const pass = document.getElementById('fast-auth-pass').value.trim();
+      const alertEl = document.getElementById('fast-auth-alert');
+      const btn = document.getElementById('fast-auth-submit-btn');
 
       try {
-        btn.classList.add('btn-loading');
         btn.disabled = true;
+        btn.innerText = 'Authenticating...';
 
-        await window.buanaAuth.submitAssignment({
-          lessonId,
-          studentId: user.id,
-          studentName: user.full_name,
-          driveUrl,
-          notes
-        });
-
-        alert('Assignment successfully submitted to Supabase submissions table!');
-        document.getElementById('sub-notes').value = '';
-        await loadSubmissionsTable();
+        const res = await window.buanaAuth.signInWithEmail(email, pass);
+        if (res.success) {
+          alertEl.className = 'p-2.5 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300 block';
+          alertEl.innerText = `Welcome, ${res.user.full_name}! Redirecting...`;
+          setTimeout(() => {
+            window.buanaAuth.redirectToDashboard(res.user.role);
+          }, 600);
+        }
       } catch (err) {
-        alert(err.message);
+        alertEl.className = 'p-2.5 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300 block';
+        alertEl.innerText = err.message;
       } finally {
-        btn.classList.remove('btn-loading');
         btn.disabled = false;
+        btn.innerText = 'Sign In to Portal 🚀';
       }
     }
 
-    async function loadSubmissionsTable() {
-      const user = window.buanaAuth.currentUser;
-      if (!user) return;
+    // 7. Enrollment Modal Handlers
+    function openEnrollModal(trackTitle, trackPrice) {
+      document.getElementById('modal-track-title').innerText = trackTitle;
+      document.getElementById('modal-track-price').innerText = `Tuition: ${trackPrice}`;
+      const modal = document.getElementById('enroll-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-      const subs = await window.buanaAuth.getSubmissions(user.id, user.role);
-      const tbody = document.getElementById('submissions-tbody');
-      tbody.innerHTML = '';
+    function closeEnrollModal() {
+      const modal = document.getElementById('enroll-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-      if (subs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">No assignment submissions filed yet.</td></tr>`;
-        return;
+    async function handleEnrollSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const track = document.getElementById('reg-mode').value;
+
+      const userSession = {
+        id: `usr-reg-${Date.now()}`,
+        name: name,
+        full_name: name,
+        email: email,
+        phone: phone,
+        role: 'student',
+        cohort_id: track === 'toefl' ? 'cohort-eng-2026' : 'cohort-ara-2026',
+        studentId: `BUANA-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+        semester: 1,
+        toaflScore: 540,
+        toeflScore: 108
+      };
+
+      if (window.buanaAuth) {
+        window.buanaAuth.setCurrentUser(userSession);
       }
+      localStorage.setItem('buana_current_user', JSON.stringify(userSession));
 
-      subs.forEach(sub => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>
-            <div style="font-weight:700; color:var(--text-main);">${sub.lesson_id}</div>
-            <div style="font-size:10px; color:var(--text-dim);">${new Date(sub.submitted_at).toLocaleDateString()}</div>
-          </td>
-          <td>
-            <a href="${sub.drive_url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; font-size:11px;">
-              Google Drive Link ↗
-            </a>
-            <div style="margin-top:4px;">
-              <span class="status-pill ${sub.status.toLowerCase()}">${sub.status}</span>
-            </div>
-          </td>
-          <td>
-            <div style="font-weight:700; color:${sub.grade ? '#34d399' : 'var(--text-muted)'}; font-size:11px;">
-              ${sub.grade || 'Pending Review'}
-            </div>
-            <div style="font-size:11px; color:var(--text-muted);">${sub.feedback || (sub.notes ? `"${sub.notes}"` : '—')}</div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+      alert(`Alhamdulillah, ${name}! Your enrollment application for the 2026 cohort is confirmed. Entering your Student Cockpit...`);
+      window.location.href = 'pages/portal-dashboard.html';
     }
 
-    async function loadCohorts() {
-      const cohorts = await window.buanaAuth.getCohorts();
-      const grid = document.getElementById('cohorts-cards-grid');
-      grid.innerHTML = '';
-
-      cohorts.forEach(c => {
-        const card = document.createElement('div');
-        card.style.cssText = 'background:var(--bg-card-elevated); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px;';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="role-badge" style="font-size:10px;">${c.code}</span>
-            <span style="font-size:11px; color:var(--text-muted);">Max: ${c.max_capacity} Scholars</span>
-          </div>
-          <h4 style="font-size:14px; font-weight:800; color:var(--text-main); margin-bottom:4px;">${c.name}</h4>
-          <p style="font-size:11px; color:var(--text-muted); line-height:1.4;">${c.description || ''}</p>
-        `;
-        grid.appendChild(card);
-      });
+    // 8. Fast Auth Modal Helpers
+    function openFastAuthModal() {
+      const modal = document.getElementById('fast-auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    async function loadActivityLogs() {
-      const logs = await window.buanaAuth.getActivityLogs();
-      const tbody = document.getElementById('activity-logs-tbody');
-      tbody.innerHTML = '';
-
-      logs.forEach(log => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td style="font-size:10px; color:var(--text-muted);">${new Date(log.timestamp).toLocaleString()}</td>
-          <td><strong style="color:var(--text-main);">${log.user_name || 'User'}</strong></td>
-          <td><span class="role-badge" style="font-size:10px;">${log.action}</span></td>
-          <td style="font-size:11px; color:var(--text-muted);">${log.details || '—'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+    function closeFastAuthModal() {
+      const modal = document.getElementById('fast-auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    // Modal Helpers
-    function openModal(id) { document.getElementById(id)?.classList.add('active'); }
-    function closeModal(id) { document.getElementById(id)?.classList.remove('active'); }
-
+    // 9. Supabase Modal Handlers
     function openSupabaseModal() {
-      const cfg = window.buanaAuth.getConfig();
+      const cfg = window.buanaAuth ? window.buanaAuth.getConfig() : null;
       if (cfg) {
         document.getElementById('cfg-supabase-url').value = cfg.url || '';
         document.getElementById('cfg-supabase-anon').value = cfg.anonKey || '';
       }
-      openModal('modal-supabase');
+      const modal = document.getElementById('supabase-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSupabaseModal() {
+      const modal = document.getElementById('supabase-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function handleSaveSupabaseConfig(e) {
       e.preventDefault();
-      const url = document.getElementById('cfg-supabase-url').value;
-      const anon = document.getElementById('cfg-supabase-anon').value;
-      window.buanaAuth.saveConfig(url, anon);
-      checkSupabaseConnectionStatus();
-      alert('Supabase configuration saved.');
-      closeModal('modal-supabase');
+      const url = document.getElementById('cfg-supabase-url').value.trim();
+      const anon = document.getElementById('cfg-supabase-anon').value.trim();
+      if (window.buanaAuth) {
+        window.buanaAuth.saveConfig(url, anon);
+        updateSupabaseConfigIndicator();
+        alert('Supabase project configuration updated!');
+        closeSupabaseModal();
+      }
     }
 
-    function openProfileModal() {
-      const user = window.buanaAuth.currentUser;
-      if (!user) return;
-      document.getElementById('prof-fullname').value = user.full_name || '';
-      document.getElementById('prof-email').value = user.email || '';
-      document.getElementById('prof-phone').value = user.phone || '';
-      document.getElementById('prof-bio').value = user.bio || '';
-      openModal('modal-profile');
+    function updateSupabaseConfigIndicator() {
+      const cfg = window.buanaAuth ? window.buanaAuth.getConfig() : null;
+      const dot = document.getElementById('supabase-status-dot');
+      const label = document.getElementById('supabase-status-label');
+      if (cfg && cfg.url && !cfg.url.includes('placeholder')) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-white inline-block';
+        if (label) label.innerText = 'Supabase Active';
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-200 inline-block';
+        if (label) label.innerText = 'Supabase Setup';
+      }
     }
 
-    async function handleSaveProfile(e) {
-      e.preventDefault();
-      const user = window.buanaAuth.currentUser;
-      if (!user) return;
-      const fullName = document.getElementById('prof-fullname').value.trim();
-      const phone = document.getElementById('prof-phone').value.trim();
-      const bio = document.getElementById('prof-bio').value.trim();
-
-      await window.buanaAuth.updateProfile(user.id, { full_name: fullName, phone, bio });
-      alert('Profile updated successfully.');
-      closeModal('modal-profile');
-      showDashboard(window.buanaAuth.currentUser);
+    // 10. Semester Tab Switcher
+    function switchSemesterTab(semNum) {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`sem-btn-${i}`);
+        const pane = document.getElementById(`sem-pane-${i}`);
+        if (i === semNum) {
+          if (btn) {
+            btn.className = 'px-5 py-2.5 rounded-xl font-black text-xs theme-btn-primary border border-white/20 shadow-md transition-all';
+          }
+          if (pane) pane.classList.remove('hidden');
+        } else {
+          if (btn) {
+            btn.className = 'px-5 py-2.5 rounded-xl font-black text-xs theme-btn-secondary transition-all';
+          }
+          if (pane) pane.classList.add('hidden');
+        }
+      }
     }
 
-    function copySqlSchema() {
-      const sql = `-- Supabase SQL Migration
-create table if not exists public.profiles (
-  id uuid references auth.users on delete cascade primary key,
-  email text unique not null,
-  full_name text not null,
-  role text not null default 'student',
-  phone text, bio text, cohort_id text,
-  created_at timestamp with time zone default timezone('utc'::text, now()) not null
-);`;
-      navigator.clipboard.writeText(sql);
-      alert('SQL Schema copied to clipboard! Run in Supabase SQL Editor.');
+    // 11. FAQ Accordion Toggle
+    function toggleFaq(card) {
+      const answer = card.querySelector('.faq-answer');
+      const icon = card.querySelector('.faq-icon');
+      if (answer) {
+        const isHidden = answer.classList.contains('hidden');
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.innerText = '+');
+        if (isHidden) {
+          answer.classList.remove('hidden');
+          if (icon) icon.innerText = '−';
+        }
+      }
     }
 
-    function showNotification(elId, msg, type = 'info') {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.style.display = 'flex';
-      el.className = `alert-banner ${type}`;
-      el.innerText = msg;
-    }
+    // 12. Backdrop Click to Close Modals & Mobile Toggle
+    document.getElementById('mobile-nav-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+
+    ['fast-auth-modal', 'enroll-modal', 'supabase-modal'].forEach(modalId => {
+      document.getElementById(modalId)?.addEventListener('click', (e) => {
+        if (e.target === document.getElementById(modalId)) {
+          document.getElementById(modalId).classList.add('hidden');
+          document.getElementById(modalId).classList.remove('flex');
+        }
+      });
+    });
   </script>
-
 </body>
 
 </html>

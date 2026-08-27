@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>TOEFL iBT Reading Section | Buana Academy Studio</title>
+  <meta name="description" content="Official TOEFL iBT Academic Reading Section Simulator with dual-pane passage analysis, vocabulary callouts, and CAT question engine.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/portal-supabase.css">
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+  <link rel="stylesheet" href="../../css/portal-supabase.css">
+
+  <style>
+    :root {
+      --sb-bg-darkest: #121212;
+      --sb-bg-panel: #171717;
+      --sb-bg-card: #1c1c1c;
+      --sb-bg-surface: #222222;
+      --sb-border: #2e2e2e;
+      --sb-border-subtle: #242424;
+      --sb-green: #3ecf8e;
+      --sb-green-hover: #34b27b;
+      --sb-green-bg: rgba(62, 207, 142, 0.12);
+      --sb-green-border: rgba(62, 207, 142, 0.3);
+      --sb-gold: #fbbf24;
+      --sb-gold-bg: rgba(251, 191, 36, 0.12);
+      --sb-gold-border: rgba(251, 191, 36, 0.3);
+      --sb-blue: #3b82f6;
+      --sb-blue-bg: rgba(59, 130, 246, 0.12);
+      --sb-blue-border: rgba(59, 130, 246, 0.3);
+      --sb-rose: #fb7185;
+      --sb-text-bright: #ededed;
+      --sb-text-main: #e0e0e0;
+      --sb-text-muted: #8b8b8b;
+      --sb-text-dim: #606060;
+      --sb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sb-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--sb-bg-darkest) !important;
+      color: var(--sb-text-main) !important;
+      font-family: var(--sb-font) !important;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Top Workspace Header */
+    .sb-global-header {
+      height: 48px;
+      background-color: var(--sb-bg-panel);
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .sb-breadcrumbs-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+    }
+    .sb-logo-bolt { color: var(--sb-green); display: flex; align-items: center; }
+    .sb-nav-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .sb-nav-select-btn:hover { background-color: var(--sb-bg-surface); }
+    
+    .sb-timer-pill {
+      background-color: var(--sb-gold-bg);
+      color: var(--sb-gold);
+      border: 1px solid var(--sb-gold-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sb-timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--sb-gold);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .sb-header-right { display: flex; align-items: center; gap: 10px; }
+    .sb-user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--sb-bg-surface);
+      border: 1px solid var(--sb-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sb-text-bright);
+    }
+    .sb-user-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      color: #121212;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .sb-signout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-signout-btn:hover {
+      border-color: var(--sb-rose);
+      color: var(--sb-rose);
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.2);
+    }
+
+    /* Layout Structure */
+    .sb-app-layout { display: flex; min-height: calc(100vh - 48px); }
+    .sb-icon-dock {
+      width: 52px;
+      background-color: var(--sb-bg-darkest);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-dock-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-dock-btn:hover { background-color: var(--sb-bg-surface); color: var(--sb-text-bright); }
+    .sb-dock-btn.active { background-color: var(--sb-blue-bg); color: #38bdf8; border: 1px solid var(--sb-blue-border); }
+    .sb-dock-logout { margin-top: auto; color: var(--sb-text-dim); }
+    .sb-dock-logout:hover { color: var(--sb-rose); background-color: rgba(251, 113, 133, 0.15); }
+
+    /* Sub-sidebar for Question Matrix */
+    .sb-sub-sidebar {
+      width: 240px;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-sub-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-text-muted);
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+
+    .sb-q-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .sb-q-pill {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      font-weight: 600;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-q-pill:hover { border-color: #38bdf8; color: var(--sb-text-bright); }
+    .sb-q-pill.active { background: #38bdf8; color: #121212; font-weight: 800; border-color: #38bdf8; }
+    .sb-q-pill.answered { border-color: var(--sb-green); color: var(--sb-green); background: var(--sb-green-bg); }
+    .sb-q-pill.flagged { border-color: var(--sb-gold); color: var(--sb-gold); }
+
+    /* Dual Pane Workspace */
+    .sb-reading-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      min-width: 0;
+      height: calc(100vh - 48px);
+      overflow: hidden;
+    }
+
+    .sb-passage-pane {
+      background: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      padding: 24px 28px;
+      overflow-y: auto;
+      line-height: 1.75;
+      font-size: 14.5px;
+      color: #d1d5db;
+    }
+    .sb-passage-pane h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sb-text-bright);
+      margin-bottom: 8px;
+    }
+    .sb-passage-meta {
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      color: var(--sb-text-muted);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .sb-para-tag {
+      display: inline-block;
+      font-family: var(--sb-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--sb-bg-surface);
+      border: 1px solid var(--sb-border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #38bdf8;
+      margin-right: 8px;
+      user-select: none;
+    }
+    .sb-vocab-highlight {
+      background: rgba(56, 189, 248, 0.15);
+      border-bottom: 2px dashed #38bdf8;
+      color: #e0f2fe;
+      padding: 1px 4px;
+      border-radius: 3px;
+      cursor: help;
+      font-weight: 600;
+    }
+
+    .sb-question-pane {
+      background: var(--sb-bg-darkest);
+      padding: 24px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sb-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sb-border);
+    }
+    .sb-q-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sb-q-prompt {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--sb-text-bright);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .sb-options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .sb-option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .sb-option-item:hover {
+      border-color: #38bdf8;
+      background: var(--sb-bg-surface);
+    }
+    .sb-option-item.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .sb-opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      color: var(--sb-text-muted);
+    }
+    .sb-option-item.selected .sb-opt-letter {
+      background: #38bdf8;
+      color: #121212;
+      border-color: #38bdf8;
+    }
+    .sb-opt-text { font-size: 14px; line-height: 1.4; color: var(--sb-text-main); }
+
+    .sb-action-bar {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--sb-border);
+    }
+    .sb-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .sb-btn-secondary {
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+    }
+    .sb-btn-secondary:hover { background: var(--sb-bg-surface); }
+    .sb-btn-primary {
+      background: #38bdf8;
+      color: #121212;
+      border: 1px solid #38bdf8;
+      font-weight: 700;
+    }
+    .sb-btn-primary:hover { background: #7dd3fc; }
+
+    .sb-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--sb-text-bright);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+    .sb-toast.show { display: flex; }
+
+    @media (max-width: 1024px) {
+      .sb-sub-sidebar { display: none; }
+      .sb-reading-container { grid-template-columns: 1fr; height: auto; }
+      .sb-passage-pane, .sb-question-pane { height: auto; overflow: visible; }
+    }
+    @media (max-width: 768px) {
+      .sb-icon-dock { display: none; }
+      .sb-passage-pane, .sb-question-pane { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="sb-global-header">
+    <div class="sb-breadcrumbs-group">
+      <a href="/pages/portal-dashboard.html" class="sb-logo-bolt" title="Buana Academy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </a>
+      <span>/</span>
+      <a href="/pages/toefl/index.html" class="sb-nav-select-btn">TOEFL iBT</a>
+      <span>/</span>
+      <span style="color: var(--sb-text-bright); font-weight: 600;">Reading Section (Passage 1)</span>
+    </div>
+
+    <div class="sb-header-right">
+      <div class="sb-timer-pill" title="Section 1 Time Remaining">
+        <div class="sb-timer-dot"></div>
+        <span>Time Left: </span>
+        <span id="reading-timer">34:18</span>
+      </div>
+
+      <div class="sb-user-chip">
+        <div class="sb-user-avatar" id="header-student-avatar">Z</div>
+        <span id="header-student-name">Zayd Al-Harithi</span>
+      </div>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-signout-btn" title="Sign Out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="sb-app-layout">
+    
+    <!-- Left Icon Dock -->
+    <aside class="sb-icon-dock">
+      <a href="/pages/toefl/index.html" class="sb-dock-btn" title="TOEFL Hub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </a>
+      <a href="/pages/toefl/reading.html" class="sb-dock-btn active" title="Reading Section">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </a>
+      <a href="/pages/toefl/listening.html" class="sb-dock-btn" title="Listening Section">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      </a>
+      <a href="/pages/toefl/speaking.html" class="sb-dock-btn" title="Speaking Section">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </a>
+      <a href="/pages/toefl/writing.html" class="sb-dock-btn" title="Writing Section">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+      </a>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-dock-btn sb-dock-logout" title="Sign Out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </a>
+    </aside>
+
+    <!-- Sub Sidebar Question Jump Matrix -->
+    <aside class="sb-sub-sidebar">
+      <div class="sb-sub-title">Reading Questions (1–30)</div>
+      <div class="sb-q-matrix">
+        <div class="sb-q-pill active" onclick="selectQuestion(1)">01</div>
+        <div class="sb-q-pill answered" onclick="selectQuestion(2)">02</div>
+        <div class="sb-q-pill answered" onclick="selectQuestion(3)">03</div>
+        <div class="sb-q-pill flagged" onclick="selectQuestion(4)">04</div>
+        <div class="sb-q-pill" onclick="selectQuestion(5)">05</div>
+        <div class="sb-q-pill" onclick="selectQuestion(6)">06</div>
+        <div class="sb-q-pill" onclick="selectQuestion(7)">07</div>
+        <div class="sb-q-pill" onclick="selectQuestion(8)">08</div>
+        <div class="sb-q-pill" onclick="selectQuestion(9)">09</div>
+        <div class="sb-q-pill" onclick="selectQuestion(10)">10</div>
+      </div>
+
+      <div class="sb-sub-title" style="margin-top: 16px;">Passage Selector</div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <button style="text-align: left; padding: 8px 10px; border-radius: 6px; background: var(--sb-bg-surface); border: 1px solid #38bdf8; color: var(--sb-text-bright); font-size: 12px; font-weight: 600; cursor: pointer;">
+          1. Synaptic Plasticity & Memory
+        </button>
+        <button style="text-align: left; padding: 8px 10px; border-radius: 6px; background: transparent; border: 1px solid transparent; color: var(--sb-text-muted); font-size: 12px; cursor: pointer;">
+          2. Glacial Geomorphology
+        </button>
+      </div>
+
+      <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--sb-border);">
+        <button onclick="submitReadingSection()" style="width: 100%; padding: 8px; border-radius: 6px; background: #38bdf8; color: #121212; border: none; font-size: 12px; font-weight: 700; cursor: pointer;">
+          Submit Reading Section
+        </button>
+      </div>
+    </aside>
+
+    <!-- Dual Pane Testing Container -->
+    <div class="sb-reading-container">
+      
+      <!-- Left Pane: Academic Reading Passage -->
+      <section class="sb-passage-pane">
+        <h1>Synaptic Plasticity and Memory Consolidation</h1>
+        <div class="sb-passage-meta">
+          <span>Topic: Cognitive Neurobiology</span>
+          <span>Length: 720 Words</span>
+        </div>
+
+        <p style="margin-bottom: 16px;">
+          <span class="sb-para-tag">[P1]</span>
+          Memory formation in biological systems has long been conceptualized as a distributed structural transformation across neural ensembles. Rather than residing within static anatomical repositories, cognitive representations rely on the dynamic reweighting of synaptic junctions, a physiological phenomenon termed <span class="sb-vocab-highlight" title="The ability of synapses to strengthen or weaken over time in response to increases or decreases in their activity.">synaptic plasticity</span>. In the mammalian hippocampus, high-frequency stimulation of presynaptic glutamatergic pathways induces Long-Term Potentiation (LTP), characterized by a sustained amplification of postsynaptic responsiveness.
+        </p>
+
+        <p style="margin-bottom: 16px;">
+          <span class="sb-para-tag">[P2]</span>
+          During initial encoding, N-methyl-D-aspartate (NMDA) receptors act as coincidence detectors. Because magnesium ions (Mg²⁺) sterically impede the receptor pore at resting membrane potentials, substantial postsynaptic depolarization is required to dislodge the block. Upon unblocking, an influx of extracellular calcium (Ca²⁺) initiates intracellular signaling cascades, phosphorylating calcium/calmodulin-dependent protein kinase II (CaMKII). This enzymatic event precipitates the rapid insertion of alpha-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid (AMPA) receptors into the postsynaptic density.
+        </p>
+
+        <p style="margin-bottom: 16px;">
+          <span class="sb-para-tag">[P3]</span>
+          Crucially, transient early-phase LTP decays within hours unless stabilized into late-phase LTP via de novo gene expression and protein synthesis. The transcription factor CREB (cAMP response element-binding protein) orchestrates the expression of structural proteins, including actin and neurofilament networks, which structurally enlarge dendritic spines and stabilize the engram against <span class="sb-vocab-highlight" title="Gradual deterioration or spontaneous loss of fidelity over time.">retrograde interference</span>.
+        </p>
+
+        <p style="margin-bottom: 16px;">
+          <span class="sb-para-tag">[P4]</span>
+          Consequently, modern computational models synthesize empirical neurobiology with neural network architectures, confirming that distributed synaptic weighting provides optimal resistance against localized focal lesions.
+        </p>
+      </section>
+
+      <!-- Right Pane: Active Question & CAT Workbench -->
+      <section class="sb-question-pane">
+        <div class="sb-q-header">
+          <div class="sb-q-title">
+            <span>QUESTION 1 OF 30</span>
+            <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--sb-bg-surface); color: var(--sb-text-muted); font-family: var(--sb-mono);">Factual Inference</span>
+          </div>
+          <button id="flag-btn" onclick="toggleFlag()" style="background: transparent; border: 1px solid var(--sb-border); color: var(--sb-text-muted); font-size: 12px; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+            🚩 Flag
+          </button>
+        </div>
+
+        <div class="sb-q-prompt">
+          According to Paragraph 2, what physiological condition is mandatory for extracellular calcium (Ca²⁺) to enter the postsynaptic neuron via NMDA receptors?
+        </div>
+
+        <div class="sb-options-list" id="reading-options">
+          <div class="sb-option-item" onclick="selectOption(this, 'A')">
+            <div class="sb-opt-letter">A</div>
+            <div class="sb-opt-text">Sufficient postsynaptic membrane depolarization to eliminate the steric magnesium ion (Mg²⁺) blockade.</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'B')">
+            <div class="sb-opt-letter">B</div>
+            <div class="sb-opt-text">Complete dephosphorylation of CaMKII enzymes prior to presynaptic glutamate discharge.</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'C')">
+            <div class="sb-opt-letter">C</div>
+            <div class="sb-opt-text">The immediate degradation of AMPA receptor subunits from the postsynaptic density.</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'D')">
+            <div class="sb-opt-letter">D</div>
+            <div class="sb-opt-text">Transcription of CREB-mediated structural genes within the nuclear chromatin envelope.</div>
+          </div>
+        </div>
+
+        <!-- Explanation Accordion -->
+        <div id="explanation-box" style="margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--sb-bg-panel); border: 1px solid var(--sb-border); display: none;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--sb-green); margin-bottom: 4px;">✓ Correct Analysis (Option A)</div>
+          <div style="font-size: 13px; color: var(--sb-text-muted); line-height: 1.5;">
+            Paragraph 2 states: <em>"Because magnesium ions (Mg²⁺) sterically impede the receptor pore at resting membrane potentials, substantial postsynaptic depolarization is required to dislodge the block. Upon unblocking, an influx of extracellular calcium (Ca²⁺) initiates intracellular signaling cascades..."</em>
+          </div>
+        </div>
+
+        <div class="sb-action-bar">
+          <button class="sb-btn sb-btn-secondary" onclick="toggleExplanation()">
+            💡 Show Answer Breakdown
+          </button>
+          <div style="display: flex; gap: 8px;">
+            <button class="sb-btn sb-btn-secondary" onclick="prevQuestion()">
+              ← Back
+            </button>
+            <button class="sb-btn sb-btn-primary" onclick="nextQuestion()">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="sb-toast" class="sb-toast">
+    <span id="sb-toast-text">Selected Option A</span>
+  </div>
+
+  <script src="/js/supabase-client.js"></script>
+  <script>
+    let currentQ = 1;
+    let isFlagged = false;
+
+    function selectOption(el, letter) {
+      document.querySelectorAll('.sb-option-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      showToast(`Selected Option ${letter}`);
+    }
+
+    function selectQuestion(qNum) {
+      currentQ = qNum;
+      document.querySelectorAll('.sb-q-pill').forEach((pill, idx) => {
+        pill.classList.remove('active');
+        if (idx === qNum - 1) pill.classList.add('active');
+      });
+      showToast(`Navigated to Question ${qNum}`);
+    }
+
+    function nextQuestion() {
+      if (currentQ < 30) selectQuestion(currentQ + 1);
+      else showToast('You are on the last question of Section 1.');
+    }
+
+    function prevQuestion() {
+      if (currentQ > 1) selectQuestion(currentQ - 1);
+    }
+
+    function toggleFlag() {
+      isFlagged = !isFlagged;
+      const btn = document.getElementById('flag-btn');
+      btn.style.color = isFlagged ? 'var(--sb-gold)' : 'var(--sb-text-muted)';
+      btn.style.borderColor = isFlagged ? 'var(--sb-gold)' : 'var(--sb-border)';
+      showToast(isFlagged ? 'Question flagged for review' : 'Flag removed');
+    }
+
+    function toggleExplanation() {
+      const box = document.getElementById('explanation-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function submitReadingSection() {
+      if (confirm('Ready to submit the Reading Section? Your score will be calculated by the CAT engine.')) {
+        alert('Reading Section completed! Score: 29 / 30 (Advanced C1 Academic)');
+        window.location.href = '/pages/toefl/listening.html';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('sb-toast');
+      const text = document.getElementById('sb-toast-text');
+      text.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Timer Countdown
+    let timeLeft = 34 * 60 + 18;
+    setInterval(() => {
+      if (timeLeft > 0) {
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        document.getElementById('reading-timer').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+    }, 1000);
+
+    // Auth profile
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth ? window.buanaAuth.getUser() : null;
+      if (user) {
+        const nameEl = document.getElementById('header-student-name');
+        const avatarEl = document.getElementById('header-student-avatar');
+        if (nameEl) nameEl.innerText = user.full_name || 'Zayd Al-Harithi';
+        if (avatarEl) avatarEl.innerText = (user.full_name || 'Z').charAt(0).toUpperCase();
+      }
+    });
+  </script>
+</body>
+</html>

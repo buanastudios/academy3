@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>TOAFL Qawa'id (القواعد والإعراب) Section | Buana Academy Studio</title>
+  <meta name="description" content="Official TOAFL Arabic Grammar & Morphology Section (قسم القواعد) featuring the interactive I'rab console and syntax tree evaluator.">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/portal-supabase.css">
+  <link rel="stylesheet" href="../css/portal-supabase.css">
+  <link rel="stylesheet" href="../../css/portal-supabase.css">
+
+  <style>
+    :root {
+      --sb-bg-darkest: #121212;
+      --sb-bg-panel: #171717;
+      --sb-bg-card: #1c1c1c;
+      --sb-bg-surface: #222222;
+      --sb-border: #2e2e2e;
+      --sb-border-subtle: #242424;
+      --sb-green: #3ecf8e;
+      --sb-green-hover: #34b27b;
+      --sb-green-bg: rgba(62, 207, 142, 0.12);
+      --sb-green-border: rgba(62, 207, 142, 0.3);
+      --sb-gold: #fbbf24;
+      --sb-rose: #fb7185;
+      --sb-text-bright: #ededed;
+      --sb-text-main: #e0e0e0;
+      --sb-text-muted: #8b8b8b;
+      --sb-text-dim: #606060;
+      --sb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sb-arabic: "Amiri", serif;
+      --sb-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--sb-bg-darkest) !important;
+      color: var(--sb-text-main) !important;
+      font-family: var(--sb-font) !important;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Top Workspace Header (LTR Layout) */
+    .sb-global-header {
+      height: 48px;
+      background-color: var(--sb-bg-panel);
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .sb-breadcrumbs-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sb-text-muted);
+    }
+    .sb-logo-bolt { color: var(--sb-green); display: flex; align-items: center; }
+    .sb-nav-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--sb-text-bright);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .sb-nav-select-btn:hover { background-color: var(--sb-bg-surface); }
+
+    .sb-timer-pill {
+      background-color: var(--sb-green-bg);
+      color: var(--sb-green);
+      border: 1px solid var(--sb-green-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sb-header-right { display: flex; align-items: center; gap: 10px; }
+    .sb-user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--sb-bg-surface);
+      border: 1px solid var(--sb-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sb-text-bright);
+    }
+    .sb-user-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sb-green);
+      color: #121212;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .sb-signout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text-bright);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-signout-btn:hover {
+      border-color: var(--sb-rose);
+      color: var(--sb-rose);
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.2);
+    }
+
+    /* Layout Structure - Icon Dock on the Left */
+    .sb-app-layout { display: flex; min-height: calc(100vh - 48px); }
+    .sb-icon-dock {
+      width: 52px;
+      background-color: var(--sb-bg-darkest);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-dock-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sb-text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-dock-btn:hover { background-color: var(--sb-bg-surface); color: var(--sb-text-bright); }
+    .sb-dock-btn.active { background-color: var(--sb-green-bg); color: var(--sb-green); border: 1px solid var(--sb-green-border); }
+    .sb-dock-logout { margin-top: auto; color: var(--sb-text-dim); }
+    .sb-dock-logout:hover { color: var(--sb-rose); background-color: rgba(251, 113, 133, 0.15); }
+
+    /* Sub-sidebar on the Left */
+    .sb-sub-sidebar {
+      width: 240px;
+      background-color: var(--sb-bg-panel);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .sb-sub-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-text-muted);
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+
+    .sb-q-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .sb-q-pill {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--sb-mono);
+      font-weight: 600;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sb-q-pill:hover { border-color: var(--sb-green); color: var(--sb-text-bright); }
+    .sb-q-pill.active { background: var(--sb-green); color: #121212; font-weight: 800; border-color: var(--sb-green); }
+    .sb-q-pill.answered { border-color: var(--sb-green); color: var(--sb-green); background: var(--sb-green-bg); }
+
+    /* Main Grammar Workspace */
+    .sb-qawaid-container {
+      flex: 1;
+      padding: 24px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .sb-irab-console {
+      background: linear-gradient(135deg, #171717 0%, #1e1e1e 100%);
+      border: 1px solid var(--sb-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sb-sentence-display {
+      font-family: var(--sb-arabic);
+      font-size: 26px;
+      line-height: 2.1;
+      color: var(--sb-text-bright);
+      background: var(--sb-bg-darkest);
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--sb-border);
+      text-align: center;
+      direction: rtl;
+    }
+
+    .sb-target-word {
+      color: var(--sb-green);
+      background: var(--sb-green-bg);
+      border-bottom: 2px solid var(--sb-green);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Arabic Question Card & Choices in RTL */
+    .sb-arabic-card {
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sb-arabic-prompt {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--sb-arabic);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--sb-text-bright);
+      line-height: 1.7;
+    }
+
+    .sb-arabic-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .sb-option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      text-align: right;
+    }
+    .sb-option-item:hover { border-color: var(--sb-green); background: var(--sb-bg-surface); }
+    .sb-option-item.selected { border-color: var(--sb-green); background: var(--sb-green-bg); }
+    
+    .sb-opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--sb-bg-panel);
+      border: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sb-arabic);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      color: var(--sb-text-muted);
+    }
+    .sb-option-item.selected .sb-opt-letter { background: var(--sb-green); color: #121212; border-color: var(--sb-green); }
+
+    .sb-opt-text {
+      font-family: var(--sb-arabic);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--sb-text-main);
+    }
+
+    .sb-arabic-explanation {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--sb-arabic);
+      display: none;
+      padding: 14px;
+      border-radius: 6px;
+      background: var(--sb-bg-darkest);
+      border: 1px solid var(--sb-border);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1024px) {
+      .sb-sub-sidebar { display: none; }
+    }
+    @media (max-width: 768px) {
+      .sb-icon-dock { display: none; }
+      .sb-qawaid-container { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="sb-global-header">
+    <div class="sb-breadcrumbs-group">
+      <a href="/pages/portal-dashboard.html" class="sb-logo-bolt" title="Buana Academy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </a>
+      <span>/</span>
+      <a href="/pages/toafl/index.html" class="sb-nav-select-btn">TOAFL</a>
+      <span>/</span>
+      <span style="color: var(--sb-text-bright); font-weight: 600;">Qawa'id Section (القواعد والإعراب)</span>
+    </div>
+
+    <div class="sb-header-right">
+      <div class="sb-timer-pill">
+        <span>⏱️ Time Left: 38:40</span>
+      </div>
+
+      <div class="sb-user-chip">
+        <div class="sb-user-avatar" id="header-student-avatar">Z</div>
+        <span id="header-student-name">Zayd Al-Harithi</span>
+      </div>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-signout-btn" title="Sign Out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="sb-app-layout">
+    
+    <!-- Left Icon Dock -->
+    <aside class="sb-icon-dock">
+      <a href="/pages/toafl/index.html" class="sb-dock-btn" title="TOAFL Hub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </a>
+      <a href="/pages/toafl/istima.html" class="sb-dock-btn" title="Istima' (الاستماع)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      </a>
+      <a href="/pages/toafl/qawaid.html" class="sb-dock-btn active" title="Qawa'id (القواعد)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+      </a>
+      <a href="/pages/toafl/tarakib.html" class="sb-dock-btn" title="Tarakib (التراكيب)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </a>
+      <a href="/pages/toafl/qiraah.html" class="sb-dock-btn" title="Qira'ah (القراءة)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </a>
+
+      <a href="javascript:void(0)" onclick="if(window.buanaAuth) window.buanaAuth.signOut(); else window.location.href='/pages/login.html';" class="sb-dock-btn sb-dock-logout" title="Sign Out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </a>
+    </aside>
+
+    <!-- Sub Sidebar Question Matrix on the Left -->
+    <aside class="sb-sub-sidebar">
+      <div class="sb-sub-title">Qawa'id Questions (1–40)</div>
+      <div class="sb-q-matrix">
+        <div class="sb-q-pill active" onclick="selectQuestion(1)">01</div>
+        <div class="sb-q-pill answered" onclick="selectQuestion(2)">02</div>
+        <div class="sb-q-pill answered" onclick="selectQuestion(3)">03</div>
+        <div class="sb-q-pill answered" onclick="selectQuestion(4)">04</div>
+        <div class="sb-q-pill" onclick="selectQuestion(5)">05</div>
+        <div class="sb-q-pill" onclick="selectQuestion(6)">06</div>
+        <div class="sb-q-pill" onclick="selectQuestion(7)">07</div>
+        <div class="sb-q-pill" onclick="selectQuestion(8)">08</div>
+        <div class="sb-q-pill" onclick="selectQuestion(9)">09</div>
+        <div class="sb-q-pill" onclick="selectQuestion(10)">10</div>
+      </div>
+
+      <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--sb-border);">
+        <a href="/pages/toafl/tarakib.html" style="width: 100%; display: flex; align-items: center; justify-content: center; padding: 8px; border-radius: 6px; background: var(--sb-green); color: #121212; font-size: 12px; font-weight: 700; text-decoration: none;">
+          Next: Tarakib Section →
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Grammar Workspace -->
+    <main class="sb-qawaid-container">
+      
+      <!-- Interactive Sentence & I'rab Target -->
+      <div class="sb-irab-console">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="font-size: 16px; font-weight: 700; color: var(--sb-text-bright);">
+            QAWA'ID QUESTION 1 • I'RAB & SYNTACTIC CASE ANALYSIS
+          </h2>
+          <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--sb-green-bg); color: var(--sb-green); border: 1px solid var(--sb-green-border); font-family: var(--sb-mono);">
+            باب كان وأخواتها • أفعال المقاربة
+          </span>
+        </div>
+
+        <div class="sb-sentence-display">
+          « كَادَ المَطَرُ <span class="sb-target-word">يَنْهَمِرُ</span> عَلَى رُؤُوسِ السَّائِرِينَ فِي السَّاحَةِ »
+        </div>
+      </div>
+
+      <!-- Question Card (Arabic Content in RTL) -->
+      <div class="sb-arabic-card">
+        <div class="sb-arabic-prompt">
+          ما الموقع الإعرابي الصحيح للجملة الفعلية الملونة (<span style="color: var(--sb-green);">يَنْهَمِرُ</span>) في السياق السابق؟
+        </div>
+
+        <div class="sb-arabic-options">
+          <div class="sb-option-item" onclick="selectOption(this, 'أ')">
+            <div class="sb-opt-letter">أ</div>
+            <div class="sb-opt-text">في محلّ نصب خبر الفعل الناسخ الناقص (كَادَ).</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'ب')">
+            <div class="sb-opt-letter">ب</div>
+            <div class="sb-opt-text">في محلّ رفع نعت لكلمة (المَطَرُ).</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'ج')">
+            <div class="sb-opt-letter">ج</div>
+            <div class="sb-opt-text">في محلّ نصب حال لازمة من الفاعل المستتر.</div>
+          </div>
+          <div class="sb-option-item" onclick="selectOption(this, 'د')">
+            <div class="sb-opt-letter">د</div>
+            <div class="sb-opt-text">في محلّ جزم جواب شرط محذوف تقديره إن حان وقته.</div>
+          </div>
+        </div>
+
+        <!-- Grammatical Breakdown Accordion -->
+        <div id="explanation-box" class="sb-arabic-explanation">
+          <div style="font-weight: 700; color: var(--sb-green); margin-bottom: 4px;">✓ التعليل النحوي المعتمد:</div>
+          <div style="color: var(--sb-text-muted); font-size: 15px;">
+            (كَادَ) فعل ماضٍ ناقص ناسخ من أفعال المقاربة يرفع الاسم وينصب الخبر، وشرط خبره في لسان العرب أن يكون جملة فعلية فعلها مضارع. وعليه، فإن جملة (ينهمر) من الفعل المضارع والفاعل المستتر في محل نصب خبر كاد.
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--sb-border);">
+          <button onclick="toggleExplanation()" style="padding: 8px 14px; border-radius: 6px; background: var(--sb-bg-darkest); border: 1px solid var(--sb-border); color: var(--sb-text-bright); font-size: 13px; font-weight: 600; cursor: pointer;">
+            💡 Show Syntax Explanation (التعليل النحوي)
+          </button>
+          
+          <a href="/pages/toafl/tarakib.html" style="padding: 8px 18px; border-radius: 6px; background: var(--sb-green); color: #121212; font-size: 13px; font-weight: 700; text-decoration: none;">
+            Continue to Tarakib Section →
+          </a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/supabase-client.js"></script>
+  <script>
+    function selectOption(el, letter) {
+      document.querySelectorAll('.sb-option-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function toggleExplanation() {
+      const box = document.getElementById('explanation-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function selectQuestion(qNum) {
+      document.querySelectorAll('.sb-q-pill').forEach((pill, idx) => {
+        pill.classList.remove('active');
+        if (idx === qNum - 1) pill.classList.add('active');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = window.buanaAuth ? window.buanaAuth.getUser() : null;
+      if (user) {
+        const nameEl = document.getElementById('header-student-name');
+        const avatarEl = document.getElementById('header-student-avatar');
+        if (nameEl) nameEl.innerText = user.full_name || 'Zayd Al-Harithi';
+        if (avatarEl) avatarEl.innerText = (user.full_name || 'Z').charAt(0).toUpperCase();
+      }
+    });
+  </script>
+</body>
+</html>

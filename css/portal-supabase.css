@@ -3,62 +3,112 @@
    Pure Vanilla CSS with System Fonts and CSS Variables
    ==================================================================== */
 
-:root {
-  /* Core Color Palette */
-  --bg-app: #060a17;
-  --bg-card: #0b1329;
-  --bg-card-elevated: #0f1b38;
-  --bg-surface: #132247;
-  --bg-input: #091024;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-focus: #10b981;
-  --border-subtle: rgba(255, 255, 255, 0.05);
+:root, [data-theme="topkode"], [data-theme="sunlit"] {
+  /* Optimistic Sunlit Theme (Warm Tangerine, Sunny Ivory & Coral) - Reference: https://topkode.web.id/ */
+  --bg-app: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #fff9f5;
+  --bg-surface: #fff4eb;
+  --bg-input: #ffffff;
+  --border-color: rgba(251, 146, 60, 0.22);
+  --border-focus: #f97316;
+  --border-subtle: rgba(226, 232, 240, 0.8);
 
   /* Brand Accents */
-  --primary: #0d7e63;
-  --primary-hover: #10b981;
-  --primary-glow: rgba(16, 185, 129, 0.25);
-  --accent-gold: #fbbf24;
-  --accent-gold-dark: #c2882b;
-  --accent-purple: #8b5cf6;
-  --accent-blue: #3b82f6;
-  --accent-rose: #f43f5e;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-glow: rgba(249, 115, 22, 0.18);
+  --accent-gold: #f59e0b;
+  --accent-gold-dark: #d97706;
+  --accent-purple: #9333ea;
+  --accent-blue: #2563eb;
+  --accent-rose: #e11d48;
 
   /* Typography Colors */
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --text-inverse: #060a17;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #94a3b8;
+  --text-inverse: #ffffff;
 
   /* System Font Stacks */
-  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-system: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii & Shadows */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.15);
+  --shadow-card: 0 10px 25px -5px rgba(249, 115, 22, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.18);
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Light Theme Variables */
-[data-theme="light"] {
-  --bg-app: #f1f5f9;
+[data-theme="topkode-dark"] {
+  --bg-app: #0c0a09;
+  --bg-card: #171412;
+  --bg-card-elevated: #221d19;
+  --bg-surface: #2c2520;
+  --bg-input: #13100e;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-focus: #f97316;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-glow: rgba(249, 115, 22, 0.25);
+  --accent-gold: #f59e0b;
+  --accent-gold-dark: #d97706;
+  --text-main: #fbfbfb;
+  --text-muted: #a8a29e;
+  --text-dim: #78716c;
+  --text-inverse: #0c0a09;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.2);
+}
+
+[data-theme="emerald"] {
+  --bg-app: #f6faf7;
   --bg-card: #ffffff;
-  --bg-card-elevated: #f8fafc;
-  --bg-surface: #e2e8f0;
+  --bg-card-elevated: #f0fdf4;
+  --bg-surface: #ecfdf5;
   --bg-input: #ffffff;
-  --border-color: rgba(0, 0, 0, 0.1);
-  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-color: rgba(16, 185, 129, 0.22);
+  --border-focus: #10b981;
+  --border-subtle: rgba(226, 232, 240, 0.8);
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-glow: rgba(16, 185, 129, 0.18);
+  --accent-gold: #d97706;
+  --accent-gold-dark: #b45309;
   --text-main: #0f172a;
   --text-muted: #475569;
   --text-dim: #94a3b8;
   --text-inverse: #ffffff;
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 10px 25px -5px rgba(16, 185, 129, 0.08);
+  --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.15);
+}
+
+[data-theme="sapphire"] {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f0f9ff;
+  --bg-surface: #eff6ff;
+  --bg-input: #ffffff;
+  --border-color: rgba(59, 130, 246, 0.22);
+  --border-focus: #3b82f6;
+  --border-subtle: rgba(226, 232, 240, 0.8);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-glow: rgba(37, 99, 235, 0.18);
+  --accent-gold: #0284c7;
+  --accent-gold-dark: #0369a1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #94a3b8;
+  --text-inverse: #ffffff;
+  --shadow-card: 0 10px 25px -5px rgba(37, 99, 235, 0.08);
+  --shadow-glow: 0 0 30px rgba(37, 99, 235, 0.15);
 }
 
 /* CSS Reset & Base */

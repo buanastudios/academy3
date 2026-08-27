@@ -117,9 +117,14 @@ function initNavigation() {
   // Logout Handler
   document.getElementById('btn-logout')?.addEventListener('click', (e) => {
     e.preventDefault();
-    localStorage.removeItem('buana_current_user');
-    localStorage.removeItem('zad_current_user');
-    window.location.href = 'login.html';
+    if (window.buanaAuth) {
+      window.buanaAuth.signOut();
+    } else {
+      localStorage.removeItem('buana_current_user');
+      localStorage.removeItem('zad_current_user');
+      localStorage.removeItem('buana_active_user_v1');
+      window.location.href = 'index.html?logout=success';
+    }
   });
 }
 

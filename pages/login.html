@@ -16,18 +16,27 @@
   <!-- Vanilla CSS Design System -->
   <link rel="stylesheet" href="../css/portal-supabase.css">
   
+  <!-- Inline Instant Theme Applier -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('buana_color_theme') || 'topkode';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
   <style>
     /* Specific Auth Enhancements */
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 10%, #0f1e40 0%, #060a17 60%, #03050c 100%);
+      background: var(--bg-app);
+      color: var(--text-main);
     }
     .auth-glass-card {
-      background: rgba(15, 27, 56, 0.85);
+      background: var(--bg-card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(13, 126, 99, 0.15);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
     }
     .otp-code-input {
       letter-spacing: 0.5em;
@@ -37,9 +46,9 @@
       font-weight: 800;
     }
     .tab-active-glow {
-      background: linear-gradient(135deg, #0d7e63, #10b981) !important;
+      background: var(--primary) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 15px var(--primary-glow);
     }
   </style>
 </head>
@@ -48,11 +57,11 @@
   <!-- Portal Header -->
   <header class="portal-header">
     <div class="header-container">
-      <a href="../index.html" class="brand-link">
+      <a href="../index.html" class="brand-link" title="Buana Academy by Buana Studios Home">
         <div class="brand-logo">📖</div>
         <div>
           <div class="brand-title">BUANA <span>ACADEMY</span></div>
-          <div class="brand-sub">Unified Portal Access</div>
+          <div class="brand-sub">by BUANA STUDIOS</div>
         </div>
       </a>
 
@@ -309,20 +318,28 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+      // Check URL parameters for mode, role, or logout
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      const role = params.get('role');
+      const isLogout = params.get('logout');
+
+      if (isLogout) {
+        showAlert('✓ You have been signed out successfully.', 'success');
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (e) {}
+      }
+
       // Check if user is already logged in
       const activeUser = window.buanaAuth.getSavedUser();
-      if (activeUser && !window.location.search.includes('logout')) {
+      if (activeUser && !window.location.search.includes('logout') && !isLogout) {
         showAlert(`Active session detected for ${activeUser.full_name}. Redirecting...`, 'info');
         setTimeout(() => {
           window.buanaAuth.redirectToDashboard(activeUser.role);
         }, 600);
         return;
       }
-
-      // Check URL parameters for mode or role
-      const params = new URLSearchParams(window.location.search);
-      const mode = params.get('mode');
-      const role = params.get('role');
 
       if (role && PRESETS[role]) {
         selectRolePreset(role);

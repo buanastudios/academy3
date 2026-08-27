@@ -193,10 +193,13 @@ function attachComponentListeners() {
   const btnLogout = document.getElementById('btn-logout');
   if (btnLogout) {
     btnLogout.addEventListener('click', () => {
-      if (confirm('Are you sure you want to sign out of Zad Academy?')) {
+      if (window.buanaAuth) {
+        window.buanaAuth.signOut();
+      } else {
         localStorage.removeItem('zad_current_user');
         localStorage.removeItem('buana_current_user');
-        window.location.href = 'login.html';
+        localStorage.removeItem('buana_active_user_v1');
+        window.location.href = 'index.html?logout=success';
       }
     });
   }

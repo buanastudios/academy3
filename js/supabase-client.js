@@ -201,11 +201,31 @@ class SupabaseAuthService {
 
   // Helper to determine relative page paths based on current location
   getPagePath(pageName) {
-    const isInsidePages = window.location.pathname.includes('/pages/');
-    if (isInsidePages) {
+    const path = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname.replace(/\\/g, '/') : '';
+    if (path.includes('/pages/toefl/') || path.includes('/pages/toafl/')) {
+      return `../${pageName}`;
+    }
+    if (path.includes('/pages/')) {
       return pageName;
     }
     return `pages/${pageName}`;
+  }
+
+  // Helper to determine landing page path (index.html) from any directory depth
+  getLandingPath() {
+    const path = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname.replace(/\\/g, '/') : '';
+    if (path.includes('/pages/toefl/') || path.includes('/pages/toafl/')) {
+      return '../../index.html';
+    }
+    if (path.includes('/pages/')) {
+      return '../index.html';
+    }
+    return 'index.html';
+  }
+
+  // Get active session user
+  getUser() {
+    return this.currentUser || this.getSavedUser();
   }
 
   // Get proper dashboard redirect URL for role
@@ -786,8 +806,10 @@ class SupabaseAuthService {
     };
   }
 
-  // 9. Sign Out
+  // 9. Sign Out with Visual Feedback & Landing Page Redirect
   async signOut() {
+    this.showSignOutToast('Signed out successfully. Redirecting to home...');
+
     if (this.client) {
       try {
         await this.client.auth.signOut();
@@ -795,9 +817,66 @@ class SupabaseAuthService {
         console.warn('Sign out notice:', err);
       }
     }
+
     this.setCurrentUser(null);
-    window.location.href = this.getPagePath('login.html');
+    try {
+      localStorage.removeItem(ACTIVE_SESSION_USER_KEY);
+      localStorage.removeItem('buana_current_user');
+      localStorage.removeItem('zad_current_user');
+      localStorage.removeItem('buana_oauth_intended_role');
+      localStorage.removeItem('buana_oauth_intended_cohort');
+    } catch (e) {}
+
+    setTimeout(() => {
+      const landingUrl = this.getLandingPath() + '?logout=success';
+      window.location.href = landingUrl;
+    }, 600);
+
     return { success: true };
+  }
+
+  // Floating sign out toast notification
+  showSignOutToast(message = 'Signed out successfully. Redirecting...') {
+    if (typeof document === 'undefined') return;
+    let toast = document.getElementById('buana-signout-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'buana-signout-toast';
+      toast.style.cssText = `
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-25px);
+        background: rgba(11, 19, 41, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(16, 185, 129, 0.5);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(16, 185, 129, 0.25);
+        color: #f8fafc;
+        padding: 12px 24px;
+        border-radius: 9999px;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 9999999;
+        opacity: 0;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      `;
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:rgba(16,185,129,0.25); color:#34d399; font-size:12px; font-weight:900;">✓</span>
+      <span>${message}</span>
+      <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block; box-shadow:0 0 8px #10b981;"></span>
+    `;
+    requestAnimationFrame(() => {
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+    });
   }
 
   // Session State
